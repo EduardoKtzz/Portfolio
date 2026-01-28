@@ -1,0 +1,667 @@
+/* configurações gerais da pagina*/
+* {
+    box-sizing: border-box;
+}
+
+/* configurações gerais do body*/
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f172a;
+    color: #e5e7eb;
+    line-height: 1.6;
+    margin-left: 150px; 
+}
+
+/* configurações gerais da do html*/
+html {
+    scroll-behavior: smooth;
+}
+
+/* configurações gerais de todos titulos*/
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+/* home: configurações da tela principal, o home */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-left: 80px;
+    background-image: url("img/background.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* home: configurações da tela principal, o titulo */
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-top: 0px;
+    white-space: normal;
+}
+
+/* home: conteúdo */
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 900px;
+    padding: 0 40px;
+
+    margin-top: 80px;
+}
+
+/* home: cor do destaque nas letras do home */
+.highlight {
+    color: #FFD700;
+}
+
+/* home: subtitulo que fica embaixo das letras maiores  */
+.subtitle {
+    font-size: 1.4rem;
+    color: #cbd5f5;
+}
+
+/* home: configurando o botão de contato */
+.hero-buttons {
+    margin-top: 60px;
+    display: flex;
+    gap: 20px;
+}
+
+/* home: configuração no link do botão */
+.btn {
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+}
+
+/* home: quando passa o mouse em cima, muda a cor */
+.btn:hover {
+    background-color: rgba(253, 236, 4, 0.24);
+}
+
+/* home: embaçado que fica na parte de trás*/
+.overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(15px);
+    z-index: 1;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 100vh;
+    background-color: #1d1d1d;
+    border-right: 0.5px solid rgba(255, 255, 255, 0.007);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    z-index: 20;
+}
+
+/* sidebar: logo da letra "E" */
+.logo {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-letter {
+    position: relative;
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1;
+
+}
+
+.logo-letter .left {
+    color: #eeff00dc;
+}
+
+.logo-letter .right {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #fffb00;
+    clip-path: inset(0 0 0 50%);
+}
+
+/* sidebar: linha que divisoria */
+.logo-divider {
+    width: 150px;
+    height: 1px;
+    margin-top: 30px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Linha em cima da logo */
+.sidebar-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* sidebar: subtitulo em baixo da logo */
+.sidebar-role {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+/* sidebar: titulos */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* sidebar: link dos titulos */
+.sidebar-nav a {
+    font-size: 1rem;
+    color: #94a3b8;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+}
+
+/* sidebar: titulos efeitos */
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #eed70a;
+}
+
+.sidebar-nav a.blog {
+    color: #e9bf06;
+}
+
+/* sidebar: logos do github e linkdin */
+.sidebar-footer {
+    display: flex;
+    gap: 16px;
+}
+
+
+/* sidebar: link das logos do github e linkdin */
+.sidebar-footer a {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* sidebar: logos efeitos */
+.sidebar-footer a:hover {
+    color: #fad504;
+    transform: translateY(-2px);
+}
+
+/* configuração de cada área de conteudo da pagina */
+.section {
+    position: relative;
+    min-height: 100vh;    
+    padding: 48px 30px;
+    background: rgba(0, 8, 26, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow:0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* sobre mim  */
+#sobre {
+    background: linear-gradient(180deg,rgba(15, 23, 42, 0.85),rgba(2, 6, 23, 0.9));
+    display: flex;
+    align-items: center;
+}
+
+/* sobre mim: coonfiguração de layout  */
+.sobre-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0px 24px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 100px;
+    align-items: center;
+}
+
+/* sobre mim: titulo  */
+.sobre-texto h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    border-left: 5px solid #FFD700;
+    padding-left: 18px;
+}
+
+/* sobre mim: texto  */
+.sobre-texto .intro {
+    font-size: 1.25rem;
+    color: #e5e7eb;
+    margin-bottom: 36px;
+    max-width: 600px;
+}
+
+/* sobre mim: área de tecnologias  */
+.sobre-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px 0;
+    display: grid;
+    gap: 16px;
+}
+
+/* sobre mim: lista de coisas sobre mim  */
+.sobre-highlights li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 1.05rem;
+    color: #cbd5f5;
+}
+
+/* sobre mim: cor amarela destaque dos icones  */
+.sobre-highlights i {
+    width: 22px;             
+    text-align: center;
+    flex-shrink: 0;
+    color: #FFD700;
+    font-size: 1.15rem;
+}
+
+/* sobre mim: texto final, com cor mais cinza para dar destaque  */
+.sobre-texto .final {
+    font-size: 1.05rem;
+    color: #94a3b8;
+    max-width: 520px;
+}
+
+/* sobre mim (foto): destaque que fica atrás da foto */
+.sobre-foto {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+/* sobre mim (foto): destaque que fica atrás da foto */
+.sobre-foto::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,rgba(255, 217, 0, 0.185),transparent 60%);
+    z-index: 0;
+}
+
+/* sobre mim (foto): configuraçõoes da foto */
+.sobre-foto img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 215, 0, 0.6);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* projetos: configurando a área de projetos */
+#projetos {
+    padding: 5px 24px;
+    background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(2,6,23,0.9));
+}
+
+/* projetos: titulo */
+#projetos h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    margin-left: 30px;
+    border-left: 5px solid #FFD700;
+    padding-left: 18px;
+}
+
+/* projetos */
+.projetos-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px;
+    padding-top: 15px;
+}
+
+/* projetos: titulo */
+.section-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 48px;
+    border-left: 5px solid #FFD700;
+    padding-left: 18px;
+}
+
+/* projetos: grid do layout dos projetos*/
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* projetos: card de informações dos projetos */
+.project-card {
+    background: rgba(245, 206, 206, 0.041);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
+}
+
+/* projetos: muda o card quando passa o mouse em cima */
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.55);
+}
+
+/* projetos: imagem dos cards */
+.project-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.35s ease;
+}
+
+/* projetos: muda as fotos quando passa o mouse por cima */
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+/* projetos: texto conteudo*/
+.project-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+/* projetos: titulo dos cards*/
+.project-content h3 {
+    font-size: 1.4rem;
+    color: #FFD700;
+    margin: 0;
+}
+
+/* projetos: texto dos cards*/
+.project-content p {
+    font-size: 1rem;
+    color: #cbd5f5;
+    flex: 1;
+    line-height: 1.6;
+}
+
+/* projetos: área das tecnologias dos cards*/
+.project-techs span {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+}
+
+/*  Contato  */
+#contato {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, rgba(2,6,23,0.9), rgba(15,23,42,0.85));
+}
+
+/* Contato: titulo  */
+#contato h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 48px;
+    margin-left: 0; 
+    text-align: center;
+    border-left: none;
+    position: relative;
+}
+
+/* Contato: linha embaixo do titulo */
+#contato h2::after {
+    content: "";
+    width: 80px;
+    height: 4px;
+    background: #FFD700;
+    display: block;
+    margin: 16px auto 0;
+    border-radius: 2px;
+}
+
+/* Wrapper do contato */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+/* /* Contato: formulario  */ 
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Contato: input e área de texto  */
+.contact-form input,
+.contact-form textarea {
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(15,23,42,0.7);
+    color: #e5e7eb;
+    font-size: 1rem;
+}
+
+/* Contato: botão  */
+.contact-form button {
+    margin-top: 10px;
+    padding: 16px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/* Contato: muda quando passa o mouse  */
+.contact-form button:hover {
+    background-color: #e6c200;
+    transform: translateY(-2px);
+}
+
+/* Contatos alternativos */
+.contact-info {
+    color: #cbd5f5;
+}
+
+.contact-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.contact-info p a {
+    color: #38bdf8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.contact-info p a:hover {
+    color: #FFD700;
+}
+
+.contact-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.contact-links a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover {
+    background: rgba(255,215,0,0.3);
+    color: #0f172a;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #020617;
+    margin-top: 40px;
+}
+
+.footer .links a {
+    margin: 0 10px;
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+
+@media (max-width: 900px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .contact-links {
+        justify-content: center;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .contact-wrapper {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .contact-info h3 {
+        margin-top: 20px;
+    }
+}
+
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #projetos h2 {
+        font-size: 2.4rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .container-sobre {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .container-sobre h2 {
+        text-align: center;
+        border-left: none;
+        border-bottom: 4px solid #FFD700;
+        padding-left: 0;
+        padding-bottom: 10px;
+    }
+}
+
+
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+
+    #sobre {
+        display: block;
+    }
+    
+    .sobre-wrapper {
+        grid-template-columns: 1fr;
+        padding: 80px 20px;
+        gap: 60px;
+        text-align: center;
+    }
+
+    .sobre-texto h2 {
+        border-left: none;
+        border-bottom: 4px solid #FFD700;
+        padding-left: 0;
+        padding-bottom: 12px;
+    }
+
+    .sobre-texto .intro,
+    .sobre-texto .final {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .sobre-highlights li {
+        justify-content: center;
+    }
+}
