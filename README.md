@@ -28,15 +28,21 @@ leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O fo
 | Início | O mouse abre no nome uma janela com o código de barras que está por baixo. |
 | Início | A foto aparece por baixo de um QR Code. |
 | Início | Cada clique na abertura solta quadradinhos em volta do mouse. |
+| Todas | O botão do sol troca entre o tema claro e o escuro. |
+| Todas | O botão do globo troca o idioma sem recarregar: português, inglês ou espanhol. |
 | Todas | O menu acompanha a rolagem e um marcador desliza até a página ou a parte em que você está. |
 | Início | O gorila do GES acompanha o mouse com os olhos. |
 | GES | Um galpão 3D compara a ordem do pedido com a rota do sistema: 112 passos contra 56. |
 | GES | Doze pedidos viram lotes, e o segundo clique em imprimir não imprime de novo. |
 | GES | Uma corrida de kart, em que cada clique é um pedido. |
+| Experiência | Uma fita de código de barras mostra os meses de cada trabalho. |
 | Projetos | As etiquetas saem da impressora, com códigos que um leitor lê. |
 | Contato | O WhatsApp ou o e-mail abre com a mensagem pronta. |
 
 ![Demonstração do galpão: seis endereços numerados e a rota entre eles](docs/imagens/galpao.jpg)
+
+Para mandar o site em outro idioma, use [`?idioma=en`](https://eduardoktzz.github.io/Portfolio/?idioma=en) ou
+[`?idioma=es`](https://eduardoktzz.github.io/Portfolio/?idioma=es) no fim do endereço.
 
 O GES é um sistema interno. As telas reais não aparecem, e os dados das demonstrações são inventados.
 
@@ -56,6 +62,7 @@ npm test
 ```
 
 Os testes cobrem o código de barras, a rota do galpão, os lotes, a corrida e os links de contato.
+Também avisam quando uma frase do site fica sem tradução.
 
 ## Estrutura
 
@@ -63,25 +70,27 @@ Os testes cobrem o código de barras, a rota do galpão, os lotes, a corrida e o
 index.html            Página inicial
 ges/                  Página do GES
 projetos/             Página de projetos
+experiencia/          Página de experiência
 sobre/                Página sobre mim
 404.html              Endereço não encontrado
 
 assets/
   css/
     principal.css     Junta os estilos comuns
-    base/             Cores, letras, medidas e movimento
-    componentes/      Cabeçalho, rodapé, botão, etiqueta e lista de projetos
+    base/             Cores, temas, letras, medidas e movimento
+    componentes/      Cabeçalho, rodapé, botão, etiqueta e outras partes repetidas
     paginas/          O que é só de uma página
   js/
     paginas/          Ponto de partida de cada página: só liga as funcionalidades
     funcionalidades/  Uma funcionalidade por arquivo
     componentes/      Cabeçalho e rodapé
     logica/           Regras e contas, sem tocar na página
+    idiomas/          As traduções, um arquivo por idioma
     nucleo/           Ajudas usadas por todos
   logos/              Marca EK, GES e o símbolo de cada projeto
   img/                Foto e desenhos
 
-testes/               Testes da pasta logica/
+testes/               Testes da pasta logica/ e das traduções
 ferramentas/          Servidor local
 docs/                 Guia da estrutura e imagens do README
 ```
