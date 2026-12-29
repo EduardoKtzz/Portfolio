@@ -27,6 +27,7 @@ leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O fo
 | --- | --- |
 | Início | O mouse abre no nome uma janela com o código de barras que está por baixo. |
 | Início | A foto aparece por baixo de um QR Code. |
+| Início | O mouse deixa um rastro de código de barras, com as barras do nome, na foto e na parte laranja. |
 | Início | Cada clique na abertura solta quadradinhos em volta do mouse. |
 | Todas | O botão do sol troca entre o tema claro e o escuro. |
 | Todas | O botão do globo troca o idioma sem recarregar: português, inglês ou espanhol. |

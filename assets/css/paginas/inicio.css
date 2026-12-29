@@ -27,8 +27,12 @@ site-cabecalho {
   background: var(--faixa-forte);
 }
 
-/* A onda de quadradinhos de cada clique, por cima de tudo e sem atrapalhar */
-.abertura__onda {
+/*
+ * Os desenhos do mouse, que não recebem cliques: a onda de quadradinhos fica
+ * por cima de tudo, e o rastro de barras entre a foto e os textos.
+ */
+.abertura__onda,
+.abertura__rastro {
   position: absolute;
   z-index: 2;
   inset: 0;
@@ -37,7 +41,18 @@ site-cabecalho {
   pointer-events: none;
 }
 
+.abertura__rastro {
+  z-index: 1;
+  color: var(--termico);
+}
+
+[data-tema="escuro"] .abertura__rastro {
+  color: var(--laranja);
+}
+
 .abertura__lado {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: clamp(1rem, 3svh, 2rem);
   align-content: center;
