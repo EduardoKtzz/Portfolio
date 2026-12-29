@@ -10,18 +10,23 @@ import { modulos } from '../logica/codigo-de-barras.js';
  *
  * A tela é cortada em fatias verticais. Cada fatia vai de 0 (barra do código)
  * a 1 (pedaço da letra). O código é um só e atravessa as duas linhas do nome,
- * por isso cada linha recebe as mesmas barras. Perto do mouse elas voltam.
+ * por isso cada linha recebe as mesmas barras.
+ *
+ * Depois, o mouse abre uma janela por cima das letras: o pedaço da etiqueta
+ * que está ali embaixo, com a luz do leitor no ponto do mouse.
  *
  * O canvas avisa com o evento "leitura-terminou", para a foto ao lado
  * continuar a mesma passada de luz.
  */
 const FATIA = 1;
-const RAIO = 90;
 const LETRA = '"Sofia Sans Extra Condensed"';
 const DURACAO_LEITURA = 1.1;
 const MARGEM = 10; // módulos claros dos dois lados, como o leitor exige
 const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
 const CANTO = 10;
+const JANELA = 0.3; // largura da janela do mouse, em parte do nome
+const VAO = 6; // entre a janela e as letras
+const BORDA = 8; // papel dos lados do código, dentro da janela
 
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -86,7 +91,6 @@ function montarLinha(texto, { codigo, modulo, inicio }, largura, altura, densida
       barra: codigo[Math.floor((x + FATIA / 2 - inicio) / modulo)] ?? false,
       trechos: trechosDaColuna(data, medida.width, coluna, medida.height),
       agora: 0,
-      alvo: 0,
     };
   });
   return { nitida, fatias };
@@ -121,7 +125,8 @@ export async function iniciarNomeEmBarras(canvas) {
   let alturaLinha = 0;
   let leitor = 0; // 0 a 1 durante a leitura
   let lendo = false;
-  let mouse = null;
+  let mouse = null; // posição na horizontal
+  const janela = { x: 0, abertura: 0 };
   let codigo;
 
   const estilo = getComputedStyle(document.documentElement);
@@ -144,18 +149,19 @@ export async function iniciarNomeEmBarras(canvas) {
     tela.ctx.fillStyle = cor;
   }
 
-  /** A etiqueta com o código inteiro, da posição da luz até o fim. */
-  function desenharEtiqueta(luz) {
-    const { ctx, largura, altura } = tela;
+  /** Um pedaço da etiqueta, de cantos redondos. O código não sai do lugar. */
+  function desenharEtiqueta(x, largura) {
+    const { ctx, altura } = tela;
     const respiro = altura * RESPIRO;
     ctx.save();
     ctx.beginPath();
-    ctx.rect(luz, 0, largura - luz, altura);
+    ctx.roundRect(x, 0, largura, altura, Math.min(CANTO, largura / 2));
     ctx.clip();
     ctx.fillStyle = papel;
+    ctx.fillRect(x, 0, largura, altura);
     ctx.beginPath();
-    ctx.roundRect(0, 0, largura, altura, CANTO);
-    ctx.fill();
+    ctx.rect(x + BORDA, 0, Math.max(0, largura - BORDA * 2), altura);
+    ctx.clip();
     ctx.fillStyle = tinta;
     const { codigo: barras, modulo, inicio } = codigo;
     for (let i = 0; i < barras.length; i++) {
@@ -167,27 +173,46 @@ export async function iniciarNomeEmBarras(canvas) {
     ctx.restore();
   }
 
+  function desenharLuz(x) {
+    const { ctx, altura } = tela;
+    ctx.save();
+    ctx.shadowColor = luzDoLeitor;
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = luzDoLeitor;
+    ctx.fillRect(x - 1.5, 0, 3, altura);
+    ctx.restore();
+  }
+
+  /** Abre a partir da luz, segue o mouse e fecha na luz. Devolve true se mexeu. */
+  function desenharJanela(segundos) {
+    const alvo = mouse === null ? 0 : 1;
+    if (!alvo && !janela.abertura) return false;
+    if (alvo) {
+      // Ao entrar, a janela nasce no mouse em vez de vir de longe
+      if (!janela.abertura) janela.x = mouse;
+      janela.x = mistura(janela.x, mouse, 1 - Math.exp(-segundos * 18));
+      if (Math.abs(mouse - janela.x) < 0.3) janela.x = mouse;
+    }
+    janela.abertura = mistura(janela.abertura, alvo, 1 - Math.exp(-segundos * 12));
+    if (Math.abs(alvo - janela.abertura) < 0.01) janela.abertura = alvo;
+    if (!janela.abertura) return false;
+
+    const largura = tela.largura * JANELA * janela.abertura;
+    // Nas pontas do nome a janela encosta e só a luz continua
+    const x = Math.min(tela.largura - largura, Math.max(0, janela.x - largura / 2));
+    // Recorta as letras em volta, para a janela não encostar nelas
+    const { ctx, altura } = tela;
+    const vao = VAO * janela.abertura;
+    ctx.clearRect(x - vao, 0, largura + vao * 2, altura + 1);
+    desenharEtiqueta(x, largura);
+    desenharLuz(janela.x);
+    return janela.abertura !== alvo || (alvo === 1 && janela.x !== mouse);
+  }
+
   function ler() {
     lendo = true;
     leitor = 0;
-    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.alvo = 0)));
     laco.acordar();
-  }
-
-  function atualizarAlvos() {
-    const luz = suave(leitor) * tela.largura;
-    linhas.forEach(({ topo, fatias }) => {
-      const naLinha = mouse && mouse.y >= topo - 20 && mouse.y <= topo + alturaLinha + 20;
-      for (const fatia of fatias) {
-        if (lendo) {
-          fatia.alvo = fatia.x <= luz ? 1 : 0;
-        } else if (naLinha) {
-          fatia.alvo = suave(Math.min(1, Math.abs(fatia.x - mouse.x) / RAIO));
-        } else {
-          fatia.alvo = 1;
-        }
-      }
-    });
   }
 
   function quadro(segundos) {
@@ -198,14 +223,20 @@ export async function iniciarNomeEmBarras(canvas) {
         canvas.dispatchEvent(new Event('leitura-terminou'));
       }
     }
-    atualizarAlvos();
 
     const { ctx, largura, altura, densidade } = tela;
     const ritmo = 1 - Math.exp(-segundos * 11);
     let mexendo = lendo;
     ctx.clearRect(0, 0, largura + 1, altura + 1);
     const luz = lendo ? suave(leitor) * largura : largura;
-    if (lendo) desenharEtiqueta(luz);
+    if (lendo) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(luz, 0, largura - luz, altura);
+      ctx.clip();
+      desenharEtiqueta(0, largura);
+      ctx.restore();
+    }
 
     for (const { topo, nitida, fatias } of linhas) {
       let prontas = -1; // começo de uma sequência de letras já formadas
@@ -219,8 +250,8 @@ export async function iniciarNomeEmBarras(canvas) {
       for (const fatia of fatias) {
         // À frente da luz quem aparece é a etiqueta
         if (lendo && fatia.x > luz) break;
-        fatia.agora = mistura(fatia.agora, fatia.alvo, ritmo);
-        if (Math.abs(fatia.alvo - fatia.agora) < 0.004) fatia.agora = fatia.alvo;
+        fatia.agora = mistura(fatia.agora, 1, ritmo);
+        if (fatia.agora > 0.996) fatia.agora = 1;
         else mexendo = true;
 
         if (fatia.agora === 1) {
@@ -233,14 +264,8 @@ export async function iniciarNomeEmBarras(canvas) {
       soltar(luz);
     }
 
-    if (lendo) {
-      ctx.save();
-      ctx.shadowColor = luzDoLeitor;
-      ctx.shadowBlur = 20;
-      ctx.fillStyle = luzDoLeitor;
-      ctx.fillRect(luz - 1.5, 0, 3, altura);
-      ctx.restore();
-    }
+    if (lendo) desenharLuz(luz);
+    else if (desenharJanela(segundos)) mexendo = true;
     return mexendo;
   }
 
@@ -250,15 +275,14 @@ export async function iniciarNomeEmBarras(canvas) {
     laco.acordar();
   } else {
     // Um instante parado como código, para dar tempo de ver que é um.
-    desenharEtiqueta(0);
+    desenharEtiqueta(0, tela.largura);
     setTimeout(ler, 650);
   }
 
   if (!menosMovimento()) {
     canvas.addEventListener('pointermove', (evento) => {
       if (evento.pointerType === 'touch') return;
-      const caixa = canvas.getBoundingClientRect();
-      mouse = { x: evento.clientX - caixa.left, y: evento.clientY - caixa.top };
+      mouse = evento.clientX - canvas.getBoundingClientRect().left;
       if (!lendo) laco.acordar();
     });
     canvas.addEventListener('pointerleave', () => {
