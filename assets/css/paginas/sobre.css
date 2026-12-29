@@ -1,6 +1,7 @@
 /* Página sobre: crachá e ferramentas. */
 .perfil {
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  overflow-x: clip; /* o balanço do crachá passa da borda no celular */
 }
 
 .perfil__grade {
