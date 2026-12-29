@@ -1,0 +1,40 @@
+/* Uma família, duas larguras: a condensada nos títulos, a normal no texto. */
+body {
+  font-family: var(--letra-texto);
+  font-size: var(--t-texto);
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--letra-titulo);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--t-grande);
+}
+
+h3 {
+  font-size: var(--t-medio);
+}
+
+p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.destaque {
+  font-size: var(--t-destaque);
+  line-height: 1.3;
+  max-width: 34ch;
+}
+
+.nota {
+  font-size: var(--t-pequeno);
+}

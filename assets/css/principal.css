@@ -1,0 +1,15 @@
+/*
+ * Porta de entrada dos estilos comuns a todas as páginas.
+ * Cada página carrega também o seu arquivo de css/paginas/.
+ */
+@layer base, componentes, paginas;
+
+@import url("base/variaveis.css") layer(base);
+@import url("base/reinicio.css") layer(base);
+@import url("base/tipografia.css") layer(base);
+@import url("base/estrutura.css") layer(base);
+@import url("base/movimento.css") layer(base);
+@import url("componentes/cabecalho.css") layer(componentes);
+@import url("componentes/rodape.css") layer(componentes);
+@import url("componentes/botao.css") layer(componentes);
+@import url("componentes/etiqueta.css") layer(componentes);

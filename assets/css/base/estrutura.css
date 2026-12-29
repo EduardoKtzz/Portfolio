@@ -1,0 +1,51 @@
+/* O esqueleto das páginas: faixas de cor na largura toda, conteúdo na medida. */
+body {
+  background: var(--galpao);
+  overflow-x: clip;
+}
+
+.faixa {
+  padding: var(--secao) var(--margem);
+}
+
+.faixa > * {
+  max-width: var(--largura);
+  margin-inline: auto;
+}
+
+.faixa--laranja {
+  background: var(--laranja);
+}
+
+.faixa--tinta {
+  background: var(--tinta);
+  color: var(--termico);
+}
+
+.faixa--papel {
+  background: var(--termico);
+}
+
+/* Só leitor de tela */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--margem);
+  top: -5rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: var(--termico);
+  color: var(--tinta);
+}
+
+.pular:focus {
+  top: 1rem;
+}

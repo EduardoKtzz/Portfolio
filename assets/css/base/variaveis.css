@@ -1,0 +1,33 @@
+/* Cores, letras e medidas. Mudar aqui muda o site inteiro. */
+:root {
+  /* Cores: o laranja e a tinta são os da marca do GES */
+  --laranja: #ee6833;
+  --laranja-escuro: #b93e10;
+  --tinta: #22242a;
+  --tinta-funda: #17181c;
+  --termico: #fbfbf9;
+  --galpao: #dfe2e3;
+  --chumbo: #565a65;
+  --linha: #c3c8cb;
+  --nevoa: #b9bdc7;
+
+  /* Letras */
+  --letra-titulo: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --letra-texto: "Sofia Sans", system-ui, sans-serif;
+
+  /* Escala: cresce com a tela, sem pontos de quebra */
+  --t-pequeno: 0.9375rem;
+  --t-texto: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --t-destaque: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --t-medio: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --t-grande: clamp(3.25rem, 2rem + 5.6vw, 7rem);
+  --t-gigante: clamp(4.5rem, 2rem + 11vw, 12rem);
+
+  /* Medidas */
+  --margem: clamp(1.25rem, 4vw, 4rem);
+  --secao: clamp(4.5rem, 10vw, 9rem);
+  --largura: 82rem;
+
+  /* Movimento */
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+}

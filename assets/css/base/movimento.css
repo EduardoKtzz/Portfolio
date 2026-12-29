@@ -1,0 +1,69 @@
+/*
+ * Movimentos comuns. A classe .js entra no <html> só quando o JavaScript roda:
+ * sem ele, nada fica escondido.
+ */
+
+/* Título lido por um leitor: a luz passa e o texto aparece atrás dela */
+.js [data-leitura] {
+  position: relative;
+  clip-path: inset(-0.1em 100% -0.15em 0);
+}
+
+.js [data-leitura].lido {
+  animation: ler 0.9s var(--saida) forwards;
+}
+
+@keyframes ler {
+  to {
+    clip-path: inset(-0.1em -0.1em -0.15em -0.1em);
+  }
+}
+
+/* Troca de página: a nova entra varrendo a antiga */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 0.45s ease both parada;
+}
+
+::view-transition-new(root) {
+  animation: 0.45s cubic-bezier(0.7, 0, 0.2, 1) both varrer;
+}
+
+@keyframes parada {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes varrer {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Quem pede menos movimento recebe a página pronta */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js [data-leitura] {
+    clip-path: none;
+  }
+}
