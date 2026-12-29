@@ -1,8 +1,8 @@
 /*
  * Porta de entrada dos estilos comuns a todas as páginas.
- * Cada página carrega também o seu arquivo de css/paginas/.
+ * Cada página carrega também o seu arquivo de css/paginas/, que vence estes.
  */
-@layer base, componentes, paginas;
+@layer base, componentes;
 
 @import url("base/variaveis.css") layer(base);
 @import url("base/reinicio.css") layer(base);
