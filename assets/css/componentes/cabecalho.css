@@ -55,7 +55,7 @@ site-cabecalho {
 .cabecalho__paginas a,
 .cabecalho__botao {
   position: relative;
-  padding: 0.45rem clamp(0.4rem, 1.3vw - 0.35rem, 0.9rem);
+  padding: 0.45rem clamp(0.3rem, 2.4vw - 1.35rem, 0.9rem);
   border: 0;
   border-radius: 6px;
   background: none;
@@ -118,7 +118,7 @@ site-cabecalho {
 }
 
 /* Quando as abas não cabem ao lado dos botões, viram um painel */
-@media (max-width: 72rem) {
+@media (max-width: 78rem) {
   .cabecalho__abrir {
     display: block;
     min-height: 2.75rem;
