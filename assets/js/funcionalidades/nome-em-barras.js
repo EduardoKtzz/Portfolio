@@ -5,17 +5,23 @@ import { modulos } from '../logica/codigo-de-barras.js';
 /**
  * O nome que nasce de um código de barras.
  *
+ * Começa como uma etiqueta branca com um Code 128 real do nome inteiro. O
+ * leitor passa, a etiqueta some atrás da luz e as barras viram letras.
+ *
  * A tela é cortada em fatias verticais. Cada fatia vai de 0 (barra do código)
- * a 1 (pedaço da letra). O leitor passa e leva as fatias para 1; perto do
- * mouse elas voltam a ser barra. O código é um Code 128 real do próprio nome.
+ * a 1 (pedaço da letra). O código é um só e atravessa as duas linhas do nome,
+ * por isso cada linha recebe as mesmas barras. Perto do mouse elas voltam.
  *
  * O canvas avisa com os eventos "leitura-comecou" e "leitura-terminou", para a
  * foto ao lado continuar a mesma passada de luz.
  */
-const FATIA = 2;
+const FATIA = 1;
 const RAIO = 90;
 const LETRA = '"Sofia Sans Extra Condensed"';
 const DURACAO_LEITURA = 1.1;
+const MARGEM = 10; // módulos claros dos dois lados, como o leitor exige
+const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
+const CANTO = 10;
 
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -48,7 +54,15 @@ function trechosDaColuna(dados, larguraImagem, coluna, altura) {
   return trechos;
 }
 
-function montarLinha(texto, largura, altura, densidade, cor) {
+/** As barras ficam em pixels inteiros, para todas saírem nítidas. */
+function medirCodigo(texto, largura, densidade) {
+  const codigo = modulos(texto);
+  const modulo = Math.max(1, Math.floor((largura * densidade) / (codigo.length + MARGEM * 2))) / densidade;
+  const inicio = Math.round(((largura - codigo.length * modulo) / 2) * densidade) / densidade;
+  return { codigo, modulo, inicio };
+}
+
+function montarLinha(texto, { codigo, modulo, inicio }, largura, altura, densidade, cor) {
   // Uma cópia em tamanho de tela para medir e outra nítida para mostrar.
   const medida = document.createElement('canvas');
   medida.width = Math.ceil(largura);
@@ -65,13 +79,12 @@ function montarLinha(texto, largura, altura, densidade, cor) {
   nctx.fillStyle = cor;
   preencherComTexto(nctx, texto, 0, 0, largura, altura);
 
-  const codigo = modulos(texto);
   const fatias = Array.from({ length: Math.ceil(largura / FATIA) }, (_, i) => {
     const x = i * FATIA;
     const coluna = Math.min(medida.width - 1, x + 1);
     return {
       x,
-      barra: codigo[Math.min(codigo.length - 1, Math.floor((x / largura) * codigo.length))],
+      barra: codigo[Math.floor((x + FATIA / 2 - inicio) / modulo)] ?? false,
       trechos: trechosDaColuna(data, medida.width, coluna, medida.height),
       agora: 0,
       alvo: 0,
@@ -83,11 +96,6 @@ function montarLinha(texto, largura, altura, densidade, cor) {
 /** Uma fatia a caminho entre a barra e a letra. */
 function desenharFatia(ctx, { x, barra, trechos, agora }, topo, altura) {
   const t = suave(agora);
-  if (t === 0) {
-    // Parada como código: um traço só, sem emendas.
-    if (barra) ctx.fillRect(x, topo, FATIA + 0.4, altura);
-    return;
-  }
   if (barra && trechos.length === 0) {
     const h = altura * (1 - t);
     ctx.fillRect(x, topo + (altura - h) / 2, FATIA + 0.4, h);
@@ -115,7 +123,12 @@ export async function iniciarNomeEmBarras(canvas) {
   let leitor = 0; // 0 a 1 durante a leitura
   let lendo = false;
   let mouse = null;
+  let codigo;
 
+  const estilo = getComputedStyle(document.documentElement);
+  const tinta = estilo.getPropertyValue('--tinta');
+  const papel = estilo.getPropertyValue('--termico');
+  const luzDoLeitor = estilo.getPropertyValue('--laser');
   const laco = criarLaco(canvas, quadro);
 
   function medir() {
@@ -124,11 +137,31 @@ export async function iniciarNomeEmBarras(canvas) {
     const vao = Math.max(8, tela.altura * 0.045);
     alturaLinha = (tela.altura - vao * (textos.length - 1)) / textos.length;
     const cor = getComputedStyle(canvas).color;
+    codigo = medirCodigo(nome, tela.largura, tela.densidade);
     linhas = textos.map((texto, i) => ({
       topo: i * (alturaLinha + vao),
-      ...montarLinha(texto, tela.largura, alturaLinha, tela.densidade, cor),
+      ...montarLinha(texto, codigo, tela.largura, alturaLinha, tela.densidade, cor),
     }));
     tela.ctx.fillStyle = cor;
+  }
+
+  /** A etiqueta com o código inteiro, da posição da luz até o fim. */
+  function desenharEtiqueta(luz) {
+    const { ctx, largura, altura } = tela;
+    const respiro = altura * RESPIRO;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(luz, 0, largura - luz, altura);
+    ctx.clip();
+    ctx.fillStyle = papel;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, largura, altura, CANTO);
+    ctx.fill();
+    ctx.fillStyle = tinta;
+    codigo.codigo.forEach((barra, i) => {
+      if (barra) ctx.fillRect(codigo.inicio + i * codigo.modulo, respiro, codigo.modulo, altura - respiro * 2);
+    });
+    ctx.restore();
   }
 
   function ler() {
@@ -169,6 +202,8 @@ export async function iniciarNomeEmBarras(canvas) {
     const ritmo = 1 - Math.exp(-segundos * 11);
     let mexendo = lendo;
     ctx.clearRect(0, 0, largura + 1, altura + 1);
+    const luz = lendo ? suave(leitor) * largura : largura;
+    if (lendo) desenharEtiqueta(luz);
 
     for (const { topo, nitida, fatias } of linhas) {
       let prontas = -1; // começo de uma sequência de letras já formadas
@@ -180,6 +215,8 @@ export async function iniciarNomeEmBarras(canvas) {
         prontas = -1;
       };
       for (const fatia of fatias) {
+        // À frente da luz quem aparece é a etiqueta
+        if (lendo && fatia.x > luz) break;
         fatia.agora = mistura(fatia.agora, fatia.alvo, ritmo);
         if (Math.abs(fatia.alvo - fatia.agora) < 0.004) fatia.agora = fatia.alvo;
         else mexendo = true;
@@ -191,16 +228,15 @@ export async function iniciarNomeEmBarras(canvas) {
           desenharFatia(ctx, fatia, topo, alturaLinha);
         }
       }
-      soltar(largura);
+      soltar(luz);
     }
 
     if (lendo) {
-      const x = suave(leitor) * largura;
       ctx.save();
-      ctx.shadowColor = '#fff';
-      ctx.shadowBlur = 24;
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(x - 1.5, 0, 3, altura);
+      ctx.shadowColor = luzDoLeitor;
+      ctx.shadowBlur = 20;
+      ctx.fillStyle = luzDoLeitor;
+      ctx.fillRect(luz - 1.5, 0, 3, altura);
       ctx.restore();
     }
     return mexendo;
@@ -212,7 +248,7 @@ export async function iniciarNomeEmBarras(canvas) {
     laco.acordar();
   } else {
     // Um instante parado como código, para dar tempo de ver que é um.
-    linhas.forEach((l) => l.fatias.forEach((f) => desenharFatia(tela.ctx, f, l.topo, alturaLinha)));
+    desenharEtiqueta(0);
     setTimeout(ler, 650);
   }
 
