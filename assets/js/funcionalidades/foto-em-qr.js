@@ -30,6 +30,7 @@ export function iniciarFotoEmQr(moldura, nome) {
   const estilo = getComputedStyle(document.documentElement);
   const escuro = estilo.getPropertyValue('--tinta');
   const claro = estilo.getPropertyValue('--termico');
+  const luzDoLeitor = estilo.getPropertyValue('--laser');
   const codigo = qrCode(ENDERECO);
   let quadradinhos = [];
   let lado = 0; // de cada quadradinho, em pixels do canvas
@@ -95,7 +96,7 @@ export function iniciarFotoEmQr(moldura, nome) {
 
     if (tempo > 0 && tempo < DESCIDA) {
       ctx.save();
-      ctx.shadowColor = ctx.fillStyle = '#fff';
+      ctx.shadowColor = ctx.fillStyle = luzDoLeitor;
       ctx.shadowBlur = 24;
       ctx.fillRect(0, (tempo / DESCIDA) * canvas.height - 2, canvas.width, 4);
       ctx.restore();
