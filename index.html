@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eduardo Klitzke, desenvolvedor full stack</title>
+    <meta name="description" content="Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão." />
+    <meta property="og:title" content="Eduardo Klitzke, desenvolvedor full stack" />
+    <meta property="og:description" content="Faço o GES, o sistema do galpão da GShield, e outros projetos web." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eduardoktzz.github.io/Portfolio/" />
+    <meta name="theme-color" content="#ee6833" />
+    <link rel="icon" href="assets/logos/ek.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="assets/css/principal.css" />
+    <link rel="stylesheet" href="assets/css/paginas/inicio.css" />
+    <script type="module" src="assets/js/paginas/inicio.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <site-cabecalho><a href="./">Eduardo Klitzke</a></site-cabecalho>
+
+    <main id="conteudo">
+      <!-- Abertura: o nome sai do código de barras -->
+      <section class="abertura">
+        <div class="abertura__nome">
+          <h1>Eduardo Klitzke</h1>
+          <canvas data-nome="EDUARDO KLITZKE" aria-hidden="true"></canvas>
+        </div>
+        <div class="abertura__texto">
+          <p class="destaque">
+            Desenvolvedor full stack na GShield. Faço o sistema que diz ao galpão onde está cada
+            produto, o que imprimir e o que falta conferir.
+          </p>
+          <div class="abertura__lado">
+            <div class="acoes">
+              <a class="botao" href="ges/">Conhecer o GES</a>
+              <a class="botao botao--contorno" href="#contato">Falar comigo</a>
+            </div>
+            <p class="nota abertura__dica">
+              O código no meu nome é um Code 128 de verdade, como o das etiquetas do galpão.
+              Passe o mouse para ver as barras.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GES: o trabalho principal -->
+      <section class="faixa faixa--tinta" aria-labelledby="titulo-ges">
+        <div class="ges">
+          <div class="gorila">
+            <img src="assets/logos/ges/marca-fundo-escuro.svg" width="512" height="512" alt="Marca do GES: um gorila segurando uma etiqueta com código de barras" />
+          </div>
+          <div class="ges__texto">
+            <h2 id="titulo-ges" data-leitura>GES, o sistema do galpão</h2>
+            <p>
+              O GES cuida do pedido desde a importação até o caminhão. Comecei o projeto em
+              dezembro de 2025 e sou o autor de 7 em cada 10 commits dele. O resto é do time que
+              trabalha comigo.
+            </p>
+            <ul class="ges__partes">
+              <li><strong>Endereçamento</strong> do estoque, com mapa 3D das ruas e inventário</li>
+              <li><strong>Impressão</strong> de lotes de separação que nunca saem repetidos</li>
+              <li><strong>Conferência</strong> de cada pedido por leitura do código</li>
+              <li><strong>Produtividade</strong> na TV, em forma de corrida</li>
+            </ul>
+            <a class="botao botao--laranja" href="ges/">Ver o GES por dentro</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projetos: o rolo de etiquetas -->
+      <section class="faixa" aria-labelledby="titulo-projetos">
+        <div class="projetos">
+          <div class="projetos__titulo">
+            <h2 id="titulo-projetos" data-leitura>Outros projetos</h2>
+            <p>Dois da GShield e dois meus. Os códigos funcionam: aponte um leitor de código de barras do celular.</p>
+            <a class="ligacao" href="projetos/">Ver todos os projetos</a>
+          </div>
+          <div>
+            <div class="impressora" aria-hidden="true"><span class="impressora__luz"></span></div>
+            <div class="rolo">
+              <article class="etiqueta">
+                <img class="etiqueta__logo" src="assets/logos/projetos/marketplaces.svg" width="96" height="96" alt="" />
+                <div class="etiqueta__texto">
+                  <h3>Painel de marketplaces</h3>
+                  <p>Atendimento, produtos e cupons da GShield em seis marketplaces, num painel só.</p>
+                  <p class="nota etiqueta__feito">Na GShield, em equipe. Node.js, Express e JavaScript.</p>
+                </div>
+                <div class="etiqueta__codigo" data-codigo="MARKETPLACES"></div>
+              </article>
+              <article class="etiqueta">
+                <img class="etiqueta__logo" src="assets/logos/projetos/conversas.svg" width="96" height="96" alt="" />
+                <div class="etiqueta__texto">
+                  <h3>Plataforma de conversas</h3>
+                  <p>O lugar onde a empresa conversa com os clientes pelo WhatsApp e guarda o que sabe na wiki.</p>
+                  <p class="nota etiqueta__feito">Na GShield, em equipe. TypeScript e React.</p>
+                </div>
+                <div class="etiqueta__codigo" data-codigo="CONVERSAS"></div>
+              </article>
+              <article class="etiqueta">
+                <img class="etiqueta__logo" src="assets/logos/projetos/fixcell.svg" width="96" height="96" alt="" />
+                <div class="etiqueta__texto">
+                  <h3>FixCell</h3>
+                  <p>Sistema para assistência técnica. O cliente acompanha o conserto sem login, porque o celular dele está na bancada.</p>
+                  <p class="nota etiqueta__feito">Projeto meu. TypeScript e Supabase.</p>
+                  <a class="ligacao" href="https://fixcell-self.vercel.app">Abrir o FixCell</a>
+                </div>
+                <div class="etiqueta__codigo" data-codigo="FIXCELL"></div>
+              </article>
+              <article class="etiqueta">
+                <img class="etiqueta__logo" src="assets/logos/projetos/lar-doce-jogo.svg" width="96" height="96" alt="" />
+                <div class="etiqueta__texto">
+                  <h3>Lar Doce Jogo</h3>
+                  <p>Aplicativo que transforma as tarefas de casa em jogo para o casal. O placar principal é dos dois.</p>
+                  <p class="nota etiqueta__feito">Projeto meu. React Native, Expo e Supabase.</p>
+                  <a class="ligacao" href="https://github.com/EduardoKtzz/ProjectGameHouse">Ver o código</a>
+                </div>
+                <div class="etiqueta__codigo" data-codigo="LAR DOCE JOGO"></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato: o formulário preenche uma etiqueta -->
+      <section class="faixa faixa--laranja" id="contato" aria-labelledby="titulo-contato">
+        <div class="contato">
+          <div>
+            <h2 id="titulo-contato" data-leitura>Vamos conversar</h2>
+            <form class="formulario">
+              <label>
+                Seu nome
+                <input name="nome" type="text" autocomplete="name" maxlength="60" required />
+              </label>
+              <label>
+                Assunto
+                <select name="assunto">
+                  <option>Projeto novo</option>
+                  <option>Vaga de trabalho</option>
+                  <option>Só conversar</option>
+                </select>
+              </label>
+              <label>
+                Mensagem
+                <textarea name="texto" rows="4" maxlength="600" required></textarea>
+              </label>
+              <div class="acoes">
+                <button class="botao" type="submit" value="whatsapp">Abrir no WhatsApp</button>
+                <button class="botao botao--contorno" type="submit" value="email">Abrir no e-mail</button>
+              </div>
+              <p class="nota">A mensagem abre pronta no aplicativo. Você confere e envia por lá.</p>
+            </form>
+          </div>
+          <!-- Prévia só visual: o leitor de tela já tem o formulário -->
+          <div class="envio" aria-hidden="true">
+            <div class="envio__para">
+              <span>Para</span>
+              <strong>Eduardo Klitzke</strong>
+              <span>Serra, Espírito Santo</span>
+            </div>
+            <div class="envio__de">
+              <span>De</span>
+              <strong data-envio="nome">Seu nome</strong>
+              <span data-envio="assunto">Projeto novo</span>
+            </div>
+            <p class="envio__texto" data-envio="texto">Sua mensagem aparece aqui.</p>
+            <div class="envio__codigo" data-envio="codigo"></div>
+            <div class="envio__carimbo">Pronto para enviar</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <site-rodape><p>Eduardo Klitzke, <a href="mailto:eduardoklitzkee@gmail.com">eduardoklitzkee@gmail.com</a></p></site-rodape>
+  </body>
+</html>

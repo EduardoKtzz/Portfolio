@@ -1,0 +1,264 @@
+/* Página inicial: abertura, GES, projetos e contato. */
+
+/* ---------- Abertura ---------- */
+.abertura {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(1.75rem, 4vh, 3rem);
+  min-height: calc(100svh - 5.5rem);
+  padding: 0.75rem var(--margem) clamp(2rem, 5vh, 3.5rem);
+  background: var(--laranja);
+}
+
+.abertura__nome {
+  position: relative;
+  min-height: 15rem;
+}
+
+/* Sem o canvas, o nome aparece como título comum */
+.abertura__nome h1 {
+  font-size: var(--t-gigante);
+  font-weight: 900;
+}
+
+.abertura__nome.em-barras h1 {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.abertura__nome canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--tinta);
+}
+
+.abertura__nome:not(.em-barras) canvas {
+  visibility: hidden;
+}
+
+.abertura__texto {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.abertura__texto .destaque {
+  max-width: 36ch;
+  font-weight: 600;
+}
+
+.abertura__lado {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.abertura__dica {
+  max-width: 44ch;
+}
+
+/* ---------- GES ---------- */
+.ges {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.gorila :is(img, svg) {
+  width: 100%;
+  height: auto;
+}
+
+.ges__texto {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+}
+
+.ges__partes {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ges__partes li {
+  color: var(--nevoa);
+}
+
+.ges__partes strong {
+  color: var(--termico);
+}
+
+/* ---------- Projetos ---------- */
+.projetos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.projetos__titulo {
+  position: sticky;
+  top: 3rem;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+/* ---------- Contato ---------- */
+.contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.formulario :is(input, select, textarea) {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  background: var(--termico);
+  font-weight: 400;
+  resize: vertical;
+}
+
+.envio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--termico);
+  border-radius: 12px;
+  rotate: 2.5deg;
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(80 25 0 / 0.55);
+  overflow: hidden;
+}
+
+.envio > div:not(.envio__carimbo) {
+  padding: 1.25rem 1.5rem;
+}
+
+.envio__para,
+.envio__de {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  border-bottom: 3px solid var(--tinta);
+}
+
+.envio__de {
+  border-left: 3px solid var(--tinta);
+}
+
+.envio__para strong,
+.envio__de strong {
+  font-family: var(--letra-titulo);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.envio__texto {
+  grid-column: 1 / -1;
+  min-height: 9rem;
+  max-height: 15rem;
+  overflow: hidden;
+  padding: 1.25rem 1.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.envio__codigo {
+  grid-column: 1 / -1;
+  height: 7.5rem;
+  border-top: 3px solid var(--tinta);
+}
+
+.envio__codigo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.envio__carimbo {
+  position: absolute;
+  right: 1.5rem;
+  top: 48%;
+  padding: 0.35rem 1rem;
+  border: 4px solid var(--laranja-escuro);
+  border-radius: 6px;
+  color: var(--laranja-escuro);
+  font-family: var(--letra-titulo);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  rotate: -9deg;
+  opacity: 0;
+}
+
+.carimbada .envio__carimbo {
+  animation: carimbar 0.32s var(--saida) forwards;
+}
+
+@keyframes carimbar {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 56rem) {
+  .abertura {
+    min-height: 0;
+  }
+
+  .abertura__nome {
+    height: clamp(17rem, 46svh, 26rem);
+  }
+
+  .abertura__texto,
+  .ges,
+  .projetos,
+  .contato {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gorila {
+    max-width: 18rem;
+  }
+
+  .projetos__titulo {
+    position: static;
+  }
+
+  .envio {
+    rotate: none;
+  }
+}
+
+/* A dica fala do mouse: some onde não há um */
+@media (hover: none) {
+  .abertura__dica {
+    display: none;
+  }
+}
