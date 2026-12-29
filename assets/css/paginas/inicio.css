@@ -72,6 +72,32 @@ site-cabecalho {
   border-bottom: 2px solid var(--tinta);
 }
 
+/* As linhas saem uma a uma, na cola do leitor que passa pelo nome */
+.js .abertura__ficha > div {
+  animation: linha 0.7s var(--saida) calc(0.9s + var(--ordem, 0) * 0.12s) both;
+}
+
+.abertura__ficha > :nth-child(2) {
+  --ordem: 1;
+}
+
+.abertura__ficha > :nth-child(3) {
+  --ordem: 2;
+}
+
+.abertura__ficha > :nth-child(4) {
+  --ordem: 3;
+}
+
+@keyframes linha {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 .abertura__ficha dd {
   font-weight: 600;
 }
