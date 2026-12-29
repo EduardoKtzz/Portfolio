@@ -307,6 +307,7 @@ export async function iniciarNomeEmBarras(canvas) {
     lendo = false;
     medir();
     linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    quadro(0); // já, para o nome não piscar enquanto a janela muda de tamanho
     laco.acordar();
   }).observe(canvas);
 }
