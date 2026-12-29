@@ -25,9 +25,9 @@ export default {
   'Eduardo Klitzke, desenvolvedor Full Stack': 'Eduardo Klitzke, Full Stack developer',
   'Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Full Stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
-  'Desenvolvedor Full Stack': 'Full Stack Developer',
-  'Engenheiro de software e especialista em IA': 'Software engineer and AI specialist',
-  'Cuido do processo do fornecedor à empresa e ao cliente.': 'I run the process from supplier to company to customer.',
+  'Engenheiro de Software Full Stack': 'Full Stack Software Engineer',
+  'Responsável pelos processos de uma ponta à outra,': 'In charge of the whole process, end to end,',
+  'do fornecedor à empresa, da empresa ao cliente.': 'from supplier to company, from company to customer.',
   'Testes automáticos com IA': 'Automated testing with AI',
   'Agentes de IA': 'AI agents',
   'Revisão de código com IA': 'AI code review',
