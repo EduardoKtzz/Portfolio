@@ -123,25 +123,56 @@ site-cabecalho {
   object-position: 50% 30%;
 }
 
-/* A emenda: o laranja entra na foto em tiras de código de barras */
+/*
+ * A borda ondulada: duas ondas laranja por cima da foto, uma mais clara e
+ * mais lenta por trás. Cada uma é mais comprida que a foto e desliza o
+ * tamanho de uma onda, para a volta não aparecer.
+ */
+.abertura__foto::before,
 .abertura__foto::after {
-  --l: var(--laranja);
-  --n: transparent;
+  --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 320' preserveAspectRatio='none'%3E%3Cpath d='M81 0H40C75 53 75 107 40 160S5 267 40 320H81z'/%3E%3C/svg%3E");
+  --passo: 20rem;
   content: "";
   position: absolute;
-  inset: 0 auto 0 -1px;
-  width: 6rem;
-  background: linear-gradient(
-    var(--rumo, to right),
-    var(--l) 12%, var(--n) 0 17%,
-    var(--l) 0 29%, var(--n) 0 33%,
-    var(--l) 0 38%, var(--n) 0 46%,
-    var(--l) 0 54%, var(--n) 0 63%,
-    var(--l) 0 67%, var(--n) 0 78%,
-    var(--l) 0 82%, var(--n) 0 96%,
-    var(--l) 0
-  );
+  z-index: 1;
+  top: calc(var(--passo) * -1);
+  right: -1px;
+  bottom: 0;
+  width: 4.5rem;
+  background: var(--laranja);
+  -webkit-mask: var(--onda) 0 0 / 100% var(--passo) repeat-y;
+  mask: var(--onda) 0 0 / 100% var(--passo) repeat-y;
   pointer-events: none;
+}
+
+.abertura__foto::before {
+  --passo: 27rem;
+  width: 6.5rem;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .abertura__foto::before,
+  .abertura__foto::after {
+    animation: ondular 16s linear infinite;
+  }
+
+  .abertura__foto::before {
+    animation-duration: 25s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes ondular {
+  to {
+    transform: translateY(var(--passo));
+  }
+}
+
+@keyframes ondular-deitada {
+  to {
+    transform: translateX(var(--passo));
+  }
 }
 
 /* ---------- GES ---------- */
@@ -308,15 +339,25 @@ site-cabecalho {
   }
 
   .abertura__foto {
-    height: max(clamp(20rem, 52svh, 34rem), 86vw); /* a emenda fica abaixo do queixo */
+    height: max(clamp(20rem, 52svh, 34rem), 86vw); /* a onda fica abaixo do queixo */
   }
 
-  /* A emenda desce para a borda de baixo */
+  /* A onda passa para a borda de baixo */
+  .abertura__foto::before,
   .abertura__foto::after {
-    --rumo: to top;
-    inset: auto 0 -1px;
+    --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 80' preserveAspectRatio='none'%3E%3Cpath d='M0 81V40C53 75 107 75 160 40S267 5 320 40V81z'/%3E%3C/svg%3E");
+    --passo: 15rem;
+    inset: auto 0 -1px calc(var(--passo) * -1);
     width: auto;
-    height: 3.5rem;
+    height: 2.25rem;
+    -webkit-mask: var(--onda) 0 0 / var(--passo) 100% repeat-x;
+    mask: var(--onda) 0 0 / var(--passo) 100% repeat-x;
+    animation-name: ondular-deitada;
+  }
+
+  .abertura__foto::before {
+    --passo: 21rem;
+    height: 3.25rem;
   }
 
   .abertura__lado {
