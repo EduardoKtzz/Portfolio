@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-eduardo-klitzke",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio de Eduardo Klitzke, desenvolvedor full stack na GShield. HTML, CSS e JavaScript puros, sem build.",
+  "scripts": {
+    "dev": "node ferramentas/servidor.js",
+    "test": "node --test testes/*.test.js"
+  },
+  "engines": { "node": ">=20" }
+}
