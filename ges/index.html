@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GES, o sistema do galpão da GShield, por Eduardo Klitzke</title>
+    <meta name="description" content="Como funciona o GES: endereçamento com mapa 3D, lotes de separação, conferência e corrida da produção. Com demonstrações para mexer." />
+    <meta property="og:title" content="GES, o sistema do galpão da GShield" />
+    <meta property="og:description" content="Endereçamento, lotes de separação e corrida da produção, com demonstrações para mexer." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://eduardoktzz.github.io/Portfolio/ges/" />
+    <meta name="theme-color" content="#22242a" />
+    <link rel="icon" href="../assets/logos/ek.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Sofia+Sans:wght@400;600;700;800&display=swap" />
+    <link rel="stylesheet" href="../assets/css/principal.css" />
+    <link rel="stylesheet" href="../assets/css/paginas/ges.css" />
+    <script type="module" src="../assets/js/paginas/ges.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <site-cabecalho pagina="ges"><a href="../">Eduardo Klitzke</a></site-cabecalho>
+
+    <main id="conteudo">
+      <section class="faixa faixa--papel apresentacao">
+        <div class="apresentacao__topo">
+          <h1>
+            <img src="../assets/logos/ges/logo.svg" width="1370" height="620" alt="GES" />
+          </h1>
+          <div class="apresentacao__texto">
+            <p class="destaque">
+              O sistema de gestão do galpão da GShield. Nele o pedido entra, é separado, impresso,
+              conferido e embarcado.
+            </p>
+            <p>
+              Fiz o primeiro commit em dezembro de 2025 e sigo como o principal autor. O GES é de
+              uso interno, então as telas reais não aparecem aqui: as demonstrações abaixo foram
+              feitas para esta página, com dados inventados.
+            </p>
+          </div>
+        </div>
+        <dl class="ficha">
+          <div>
+            <dt>Meu papel</dt>
+            <dd>Desenvolvedor full stack, da regra de negócio à tela</dd>
+          </div>
+          <div>
+            <dt>Participação</dt>
+            <dd>1.967 dos 2.844 commits, até 28 de dezembro de 2026</dd>
+          </div>
+          <div>
+            <dt>Feito com</dt>
+            <dd>TypeScript, Node.js, Express, PostgreSQL e SQL Server</dd>
+          </div>
+          <div>
+            <dt>Tamanho</dt>
+            <dd>58 módulos no servidor, cada um com rota, controle, regra e acesso a dados</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Demonstração 1: endereçamento -->
+      <section class="faixa faixa--tinta rota" aria-labelledby="titulo-rota">
+        <div class="rota__grade">
+          <div class="rota__texto">
+            <h2 id="titulo-rota" data-leitura>Cada produto tem um endereço</h2>
+            <p>
+              Rua, prédio e nível. O código fica na etiqueta da prateleira, e o mapa 3D mostra
+              onde ela está. Com o endereço, o sistema põe as tarefas na ordem do caminho.
+            </p>
+            <fieldset class="escolha">
+              <legend class="oculto">Ordem da separação</legend>
+              <label><input type="radio" name="ordem" value="pedido" checked /> <span>Ordem do pedido</span></label>
+              <label><input type="radio" name="ordem" value="rota" /> <span>Rota do sistema</span></label>
+            </fieldset>
+            <ol class="rota__lista"></ol>
+            <button class="botao botao--laranja" type="button" data-bipar>Bipar o próximo</button>
+            <p class="rota__aviso" role="status"></p>
+          </div>
+          <div class="rota__mapa">
+            <canvas aria-hidden="true"></canvas>
+            <p class="nota">Arraste para girar o galpão.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demonstração 2: lotes -->
+      <section class="faixa lotes" aria-labelledby="titulo-lotes">
+        <div class="lotes__topo">
+          <div>
+            <h2 id="titulo-lotes" data-leitura>Pedidos iguais saem juntos</h2>
+            <p>
+              Montar os lotes de separação era trabalho manual. O GES junta os pedidos de um item
+              pela loja e pelo frete, imprime a folha e lembra o que já saiu.
+            </p>
+          </div>
+          <div class="lotes__controles">
+            <div class="acoes">
+              <button class="botao" type="button" data-montar>Montar lotes</button>
+              <button class="botao botao--contorno" type="button" data-imprimir disabled>Imprimir lotes</button>
+            </div>
+            <p class="lotes__aviso" role="status"></p>
+          </div>
+        </div>
+        <div class="mesa"></div>
+      </section>
+
+      <!-- Demonstração 3: corrida -->
+      <section class="faixa faixa--laranja corrida" aria-labelledby="titulo-corrida">
+        <div class="corrida__topo">
+          <div>
+            <h2 id="titulo-corrida" data-leitura>A produção virou corrida</h2>
+            <p>
+              Na TV do galpão, cada pedido conferido faz a banca andar. Tem ultrapassagem, meta do
+              dia e campeão. Aqui, você confere clicando.
+            </p>
+          </div>
+          <div class="corrida__controles">
+            <button class="botao" type="button" data-conferir>Largar</button>
+            <p class="corrida__aviso" role="status">A meta é de 25 pedidos.</p>
+          </div>
+        </div>
+        <ol class="pista"></ol>
+      </section>
+
+      <!-- Como foi feito -->
+      <section class="faixa faixa--papel" aria-labelledby="titulo-decisoes">
+        <div class="decisoes">
+          <h2 id="titulo-decisoes" data-leitura>Decisões que seguram o galpão</h2>
+          <div class="decisoes__lista">
+            <article>
+              <h3>Repetir é seguro</h3>
+              <p>
+                Cada gravação leva um código próprio. Se a rede cai e o pedido é enviado de novo, o
+                outro lado reconhece o código e não aplica duas vezes.
+              </p>
+            </article>
+            <article>
+              <h3>O estoque mora num lugar só</h3>
+              <p>
+                O GES mostra e altera o estoque pela API do sistema que já cuidava dele. Uma cópia
+                no GES acabaria diferente do original.
+              </p>
+            </article>
+            <article>
+              <h3>Ler tudo uma vez, depois só o que mudou</h3>
+              <p>
+                Essa API tem limite de chamadas por minuto. O servidor guarda uma fotografia da
+                lista na memória e busca só as mudanças, então a tela abre sem gastar o limite.
+              </p>
+            </article>
+            <article>
+              <h3>Nada vai ao ar sem conferência</h3>
+              <p>
+                Toda mudança do time passa por testes, build e revisão por IA. Se o sistema não
+                responde depois de publicado, ele volta sozinho para a versão anterior.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- O que existe hoje -->
+      <section class="faixa faixa--tinta" aria-labelledby="titulo-partes">
+        <h2 id="titulo-partes" data-leitura>O que o GES já faz</h2>
+        <div class="partes">
+          <div>
+            <h3>Estoque</h3>
+            <ul>
+              <li>Endereçamento e mapa 3D</li>
+              <li>Recebimento</li>
+              <li>Reabastecimento</li>
+              <li>Inventário</li>
+              <li>Insumos</li>
+              <li>Retirada de estoque</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pedidos</h3>
+            <ul>
+              <li>Importação</li>
+              <li>Impressão em lote</li>
+              <li>Conferência</li>
+              <li>Atacado</li>
+              <li>Etiquetas</li>
+              <li>Cortes de película</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Saída e retorno</h3>
+            <ul>
+              <li>Romaneio</li>
+              <li>Rastreio</li>
+              <li>Veículos</li>
+              <li>Devoluções</li>
+              <li>Máquinas em garantia</li>
+              <li>Atendimento</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Gestão</h3>
+            <ul>
+              <li>Painel da logística</li>
+              <li>Produtividade</li>
+              <li>Painéis de TV</li>
+              <li>Relatórios</li>
+              <li>Acessos por usuário</li>
+              <li>Avisos no Slack</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acoes fecho">
+          <a class="botao botao--laranja" href="../projetos/">Ver outros projetos</a>
+          <a class="botao botao--contorno fecho__contato" href="../#contato">Falar comigo</a>
+        </div>
+      </section>
+    </main>
+
+    <site-rodape><p>Eduardo Klitzke, <a href="mailto:eduardoklitzkee@gmail.com">eduardoklitzkee@gmail.com</a></p></site-rodape>
+  </body>
+</html>

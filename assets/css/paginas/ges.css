@@ -1,0 +1,413 @@
+/* Página do GES: apresentação, três demonstrações e decisões. */
+site-cabecalho {
+  --cabecalho-fundo: var(--termico);
+}
+
+/* ---------- Apresentação ---------- */
+.apresentacao {
+  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.apresentacao__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.apresentacao h1 img {
+  width: 100%;
+  height: auto;
+}
+
+.apresentacao__texto {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.apresentacao__texto .destaque {
+  font-weight: 600;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 1.75rem;
+  border-top: 3px solid var(--tinta);
+}
+
+.ficha dt {
+  color: var(--chumbo);
+}
+
+.ficha dd {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ---------- Endereçamento ---------- */
+.rota__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.rota__texto {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.rota__mapa canvas {
+  width: 100%;
+  aspect-ratio: 1.22;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.rota__mapa canvas:active {
+  cursor: grabbing;
+}
+
+.rota__mapa p {
+  margin-inline: auto;
+  width: fit-content;
+  color: var(--nevoa);
+}
+
+.escolha {
+  display: flex;
+  padding: 0;
+  border: 2px solid var(--chumbo);
+  border-radius: 6px;
+}
+
+.escolha input {
+  position: absolute;
+  opacity: 0;
+}
+
+.escolha span {
+  display: block;
+  padding: 0.7rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.escolha input:checked + span {
+  background: var(--termico);
+  color: var(--tinta);
+}
+
+.escolha input:focus-visible + span {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.rota__lista {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.35rem 2.25rem;
+  counter-reset: parada;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rota__lista li {
+  counter-increment: parada;
+  color: var(--nevoa);
+}
+
+.rota__lista li::before {
+  content: counter(parada);
+  display: inline-block;
+  width: 1.5rem;
+  color: var(--laranja);
+}
+
+.rota__lista li[aria-current] {
+  color: var(--termico);
+}
+
+.rota__lista .feito {
+  text-decoration: line-through;
+  text-decoration-color: var(--laranja);
+  text-decoration-thickness: 2px;
+}
+
+.rota__aviso {
+  min-height: 3.1em;
+}
+
+/* ---------- Lotes ---------- */
+.lotes__topo,
+.corrida__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.lotes__topo p,
+.corrida__topo p {
+  margin-top: 1.25rem;
+}
+
+.lotes__aviso,
+.corrida__aviso {
+  min-height: 1.6em;
+  font-weight: 700;
+}
+
+.mesa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+  min-height: 27rem;
+  margin-top: 3rem;
+}
+
+.lote__nome {
+  margin-bottom: 0.8rem;
+  font-size: 1.75rem;
+}
+
+.lote__pedidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.lote--solto {
+  width: 100%;
+}
+
+.lote:not(.lote--solto) {
+  padding-top: 0.9rem;
+  border-top: 4px solid var(--laranja);
+}
+
+.lote--avulso:not(.lote--solto) {
+  border-top-color: var(--chumbo);
+}
+
+.pedido {
+  position: relative;
+  display: grid;
+  width: 9.75rem;
+  padding: 0.8rem 0.95rem;
+  border-radius: 8px;
+  background: var(--termico);
+  font-size: var(--t-pequeno);
+  line-height: 1.4;
+}
+
+.pedido strong {
+  font-family: var(--letra-titulo);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+/* A tarja preta de quem já passou pela impressora */
+.pedido::after {
+  content: "";
+  position: absolute;
+  right: 0.9rem;
+  top: 0.9rem;
+  width: 2.6rem;
+  height: 1.35rem;
+  background: repeating-linear-gradient(90deg, var(--tinta) 0 3px, transparent 3px 5px, var(--tinta) 5px 6px, transparent 6px 9px);
+  clip-path: inset(0 100% 0 0);
+}
+
+.pedido.impresso::after {
+  clip-path: inset(0);
+  transition: clip-path 0.3s steps(8) calc(var(--vez, 0) * 60ms);
+}
+
+/* ---------- Corrida ---------- */
+.corrida__controles {
+  display: grid;
+  gap: 0;
+  justify-items: start;
+}
+
+.corrida__controles .botao {
+  min-width: 13rem;
+  min-height: 4rem;
+  font-size: 1.25rem;
+  touch-action: manipulation;
+  --botao-sombra: var(--tinta-funda);
+}
+
+.pista {
+  position: relative;
+  overflow: hidden;
+  margin-top: 3rem;
+  padding: 1rem clamp(1rem, 2.5vw, 2rem);
+  border-radius: 14px;
+  background: var(--tinta);
+  color: var(--termico);
+}
+
+.raia {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 3rem 2.5rem;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.4rem;
+}
+
+.raia__nome {
+  font-weight: 700;
+}
+
+.raia--sua .raia__nome,
+.raia--sua .raia__total {
+  color: var(--laranja);
+}
+
+/* A linha tracejada da pista e, no fim, a bandeirada */
+.raia__trilho {
+  --piloto: clamp(3rem, 7vw, 4.75rem);
+  position: relative;
+  height: var(--piloto);
+  background:
+    repeating-conic-gradient(var(--termico) 0 25%, var(--tinta-funda) 0 50%) right / 14px 14px repeat-y,
+    linear-gradient(90deg, #4b4f5a 60%, transparent 0) left calc(100% - 4px) / 2.5rem 3px repeat-x;
+}
+
+.raia__piloto {
+  position: absolute;
+  left: calc(var(--andou, 0) * (100% - var(--piloto)));
+  width: var(--piloto);
+  height: var(--piloto);
+  transition: left 0.25s ease-out;
+}
+
+.raia__total {
+  font-family: var(--letra-titulo);
+  font-size: 2.5rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.raia__lugar {
+  color: var(--nevoa);
+}
+
+.campea .raia__piloto {
+  animation: pular 0.5s ease-in-out 4;
+}
+
+@keyframes pular {
+  50% {
+    translate: 0 -0.9rem;
+    rotate: 8deg;
+  }
+}
+
+.papelzinho {
+  position: absolute;
+  top: 0;
+  width: 2.1rem;
+  height: 1.3rem;
+  border: 4px solid var(--termico);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, var(--termico) 2px 5px);
+  pointer-events: none;
+}
+
+/* ---------- Decisões ---------- */
+.decisoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.decisoes h2 {
+  position: sticky;
+  top: 3rem;
+}
+
+.decisoes__lista {
+  display: grid;
+  gap: 3.25rem;
+}
+
+.decisoes__lista p {
+  margin-top: 0.9rem;
+}
+
+/* ---------- O que já faz ---------- */
+.partes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 3rem;
+}
+
+.partes h3 {
+  margin-bottom: 1rem;
+  color: var(--laranja);
+}
+
+.partes li {
+  padding-block: 0.25rem;
+}
+
+.fecho {
+  margin-top: 4rem;
+}
+
+.fecho__contato {
+  --botao-cor: var(--termico);
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 56rem) {
+  .apresentacao__topo,
+  .rota__grade,
+  .lotes__topo,
+  .corrida__topo,
+  .decisoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .decisoes h2 {
+    position: static;
+  }
+
+  .pedido {
+    width: calc(50% - 0.3rem);
+  }
+
+  .lote {
+    width: 100%;
+  }
+}
+
+@media (max-width: 34rem) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .raia {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 0.75rem;
+  }
+
+  .raia__trilho {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
