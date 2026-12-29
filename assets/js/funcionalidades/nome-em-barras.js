@@ -300,6 +300,7 @@ export async function iniciarNomeEmBarras(canvas) {
 
   let larguraAnterior = tela.largura;
   new ResizeObserver(() => {
+    if (!canvas.clientWidth) return; // escondido, não há o que medir
     // No celular a barra do navegador muda só a altura da janela: ignora.
     if (Math.abs(canvas.clientWidth - larguraAnterior) < 1) return;
     larguraAnterior = canvas.clientWidth;

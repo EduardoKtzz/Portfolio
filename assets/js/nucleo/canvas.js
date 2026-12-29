@@ -24,7 +24,8 @@ export function criarLaco(canvas, quadro) {
 
   function passo(agora) {
     pedido = 0;
-    const segundos = Math.min((agora - anterior) / 1000, 0.05);
+    // A hora do quadro pode vir um pouco antes da que acordar() anotou
+    const segundos = Math.max(0, Math.min((agora - anterior) / 1000, 0.05));
     anterior = agora;
     pendente = quadro(menosMovimento() ? 10 : segundos);
     if (pendente) acordar();
