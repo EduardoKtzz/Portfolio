@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Portfólio de Eduardo Klitzke, desenvolvedor full stack na GShield. HTML, CSS e JavaScript puros, sem build.",
+  "description": "Portfólio de Eduardo Klitzke, desenvolvedor full stack na GShield. Site interativo sobre o GES e outros projetos, em HTML, CSS e JavaScript puros.",
   "scripts": {
     "dev": "node ferramentas/servidor.js",
     "test": "node --test testes/*.test.js"
