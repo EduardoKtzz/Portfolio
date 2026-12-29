@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Treinamentos: a película sendo aplicada na tela -->
+  <rect x="14" y="8" width="46" height="80" rx="9" fill="#22242a"/>
+  <rect x="20" y="16" width="34" height="64" rx="3" fill="#8b5cf6"/>
+  <path d="M36 80V34c0-8 4-14 12-16l34-9v53c0 7-4 12-10 14z" fill="#c4b5fd" opacity=".88"/>
+  <path d="M82 9v20L64 14z" fill="#ede9fe"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EK">
+  <!-- Etiqueta -->
+  <rect width="64" height="64" rx="9" fill="#ee6833"/>
+  <g fill="#22242a">
+    <!-- E: a haste são duas barras de código, a grossa e a fina -->
+    <path d="M10 14h7v36h-7z M19 14h2.5v36h-2.5z M21.5 14H31v7h-9.500z M21.500 28.500H29v7h-7.500z M21.500 43H31v7h-9.500z"/>
+    <!-- K: a mesma haste, e as duas pernas -->
+    <path d="M35 14h2.500v36H35z M39.500 14h5v36h-5z M44.500 28.200 L51 14h7.500L49.800 32 58.500 50H51L44.500 35.800z"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Plataforma de conversas: dois balões, um dentro do outro -->
+  <path d="M14 10h54a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H36L20 70V56h-6a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" fill="#0f766e"/>
+  <path d="M44 38h38a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8h-2v12L66 78H44a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z" fill="#22242a"/>
+  <g fill="#fff"><circle cx="51" cy="58" r="4"/><circle cx="63" cy="58" r="4"/><circle cx="75" cy="58" r="4"/></g>
+</svg>

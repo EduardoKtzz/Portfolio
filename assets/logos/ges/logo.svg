@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1370 620" width="1370" height="620">
+    <g transform="translate(40 40) scale(1.05)"><g transform="translate(0 -14)"><g transform="translate(256 214) scale(0.74) translate(-256 -270)">
+  <g>
+    <!-- orelhas -->
+    <circle cx="80" cy="276" r="40" fill="#34363e"/>
+    <circle cx="432" cy="276" r="40" fill="#34363e"/>
+    <circle cx="84" cy="278" r="19" fill="#e9ded4" opacity=".7"/>
+    <circle cx="428" cy="278" r="19" fill="#e9ded4" opacity=".7"/>
+    <!-- cabeça: crista baixa (testa curta) e queixo largo -->
+    <path fill="#34363e" d="M256,86 C314,86 360,110 382,152 C392,168 400,184 404,198 C446,222 468,284 452,342 C436,426 362,480 256,480 C150,480 76,426 60,342 C44,284 66,222 108,198 C112,184 120,168 130,152 C152,110 198,86 256,86 Z"/>
+    <!-- o brilho no alto da cabeça -->
+    <path fill="#4a4d58" d="M256,100 C296,100 332,116 352,142 C324,128 290,124 256,130 C222,124 188,128 160,142 C180,116 216,100 256,100 Z"/>
+    <!-- máscara do rosto: mais reta que a do mascote fofo -->
+    <path fill="#e9ded4" d="M256,222 C292,200 352,198 374,228 C386,256 374,282 354,298 C394,320 406,380 378,422 C348,462 302,470 256,470 C210,470 164,462 134,422 C106,380 118,320 158,298 C138,282 126,256 138,228 C160,198 220,200 256,222 Z"/>
+    <!-- o nariz vem antes da sobrancelha: a ponte some embaixo dela -->
+    <g transform="translate(0 8)">
+    <!-- ponte que desce da sobrancelha e abre nas duas asas -->
+    <path fill="#4a4d58" d="M244,236 H268 C268,262 272,282 284,296 C306,302 322,318 318,338 C314,356 294,362 280,355 C272,351 264,352 256,357 C248,352 240,351 232,355 C218,362 198,356 194,338 C190,318 206,302 228,296 C240,282 244,262 244,236 Z"/>
+    <!-- o brilho da ponte, para ela ter volume -->
+    <path fill="#fff" opacity=".13" d="M251,244 C251,266 253,282 256,298 C259,282 261,266 261,244 Z"/>
+    <!-- o vinco de cada asa -->
+    <path d="M228,304 C214,312 207,323 209,334 M284,304 C298,312 305,323 303,334" fill="none" stroke="#22242a" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    <!-- narinas embaixo das asas, em meia-lua -->
+    <path fill="#22242a" d="M207,340 C214,328 234,326 246,340 C240,348 222,350 212,348 Z"/>
+    <path fill="#22242a" d="M305,340 C298,328 278,326 266,340 C272,348 290,350 300,348 Z"/>
+  </g>
+    <!-- olhos estreitos, íris pequena -->
+    <path fill="#fff" d="M174,276 C186,258 222,254 238,268 C228,286 190,292 174,276 Z"/>
+    <path fill="#fff" d="M338,276 C326,258 290,254 274,268 C284,286 322,292 338,276 Z"/>
+    <circle cx="214" cy="272" r="11" fill="#22242a"/>
+    <circle cx="298" cy="272" r="11" fill="#22242a"/>
+    <circle cx="217" cy="268" r="3.2" fill="#fff"/>
+    <circle cx="301" cy="268" r="3.2" fill="#fff"/>
+    <!-- sobrancelha franzida: desce em V e cobre o canto de dentro dos olhos -->
+    <path fill="#22242a" d="M104,240 C122,178 210,172 256,212 C302,172 390,178 408,240 C386,226 332,226 288,262 C276,274 236,274 224,262 C180,226 126,226 104,240 Z"/>    <!-- boca fechada e reta: firme, não triste (caída nos cantos vira choro) -->
+    <path d="M212,414 C238,409 274,409 300,414" fill="none" stroke="#22242a" stroke-width="11" stroke-linecap="round"/>
+    <path d="M232,432 C248,437 264,437 280,432" fill="none" stroke="#4a4d58" stroke-width="6" stroke-linecap="round" opacity=".45"/>
+  </g></g>
+  <g>
+    <rect x="76" y="300" width="360" height="176" rx="28.16" fill="#ee6833"/>
+    <rect x="112" y="335.2" width="288" height="105.6" rx="14.08" fill="#ffffff"/>
+    <rect x="148.0" y="356.32" width="9.0" height="70.4" rx="1.5" fill="#22242a"/><rect x="162.5" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="172.6" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="182.7" y="356.32" width="11.2" height="70.4" rx="1.5" fill="#22242a"/><rect x="199.5" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="209.6" y="356.32" width="6.7" height="70.4" rx="1.5" fill="#22242a"/><rect x="221.9" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="231.9" y="356.32" width="11.2" height="70.4" rx="1.5" fill="#22242a"/><rect x="248.7" y="356.32" width="6.7" height="70.4" rx="1.5" fill="#22242a"/><rect x="261.0" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="271.1" y="356.32" width="9.0" height="70.4" rx="1.5" fill="#22242a"/><rect x="285.7" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="295.7" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="305.8" y="356.32" width="11.2" height="70.4" rx="1.5" fill="#22242a"/><rect x="322.6" y="356.32" width="6.7" height="70.4" rx="1.5" fill="#22242a"/><rect x="334.9" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="345.0" y="356.32" width="4.5" height="70.4" rx="1.5" fill="#22242a"/><rect x="355.0" y="356.32" width="9.0" height="70.4" rx="1.5" fill="#22242a"/>
+  </g><g transform="translate(150 306)">
+    <rect x="-40" y="-30" width="80" height="62" rx="31" fill="#34363e"/>
+    <path d="M-14,-4 V22 M8,-4 V22" stroke="#4a4d58" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  </g><g transform="translate(362 306)">
+    <rect x="-40" y="-30" width="80" height="62" rx="31" fill="#34363e"/>
+    <path d="M-14,-4 V22 M8,-4 V22" stroke="#4a4d58" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  </g></g></g>
+    <g transform="translate(620 30) scale(1.05)"><g><path d="M188.6,211.4 A97,97 0 1 0 217,280 H139.4" fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" stroke="#ee6833"/><path d="M418.2,183 H303 V377 H418.2 M303,280 H402.1" fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" stroke="#22242a"/><path d="M630.8,203.7 A69.6,48.5 0 1 0 573.8,280 A69.6,48.5 0 1 1 516.8,356.3" fill="none" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" stroke="#22242a"/></g></g></svg>

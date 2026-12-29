@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Gift cards: o cartão com o laço -->
+  <rect x="6" y="24" width="84" height="54" rx="8" fill="#b91c3c"/>
+  <path d="M30 24h9v54h-9z M6 46h84v9H6z" fill="#ffd9df"/>
+  <path d="M34.500 50C20 48 14 36 20 32s14 6 14.500 18c.5-12 8.500-22 14.500-18s0 16-14.500 18z" fill="#22242a"/>
+</svg>
