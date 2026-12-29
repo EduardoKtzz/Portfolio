@@ -16,16 +16,16 @@ site-cabecalho {
 
 .abertura__lado {
   display: grid;
-  gap: clamp(1.25rem, 3svh, 2rem);
+  gap: clamp(1rem, 3svh, 2rem);
   align-content: center;
   width: min(100%, 38rem + var(--margem) * 2);
   margin-inline: auto;
-  padding: calc(var(--altura-cabecalho) + 0.5rem) var(--margem) 2.5rem;
+  padding: calc(var(--altura-cabecalho) + 0.5rem) var(--margem) clamp(1.25rem, 4svh, 2.5rem);
 }
 
 .abertura__nome {
   position: relative;
-  height: clamp(8rem, 27svh, 16rem);
+  height: clamp(7rem, 31svh - 3.5rem, 16rem);
 }
 
 /* Sem o canvas, o nome aparece como título comum */
@@ -53,6 +53,7 @@ site-cabecalho {
 
 .abertura__frase {
   max-width: 38ch;
+  text-wrap: balance;
   font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);
   font-weight: 600;
   line-height: 1.35;
@@ -63,7 +64,7 @@ site-cabecalho {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
-  padding-block: 0.5rem;
+  padding-block: clamp(0.25rem, 0.9svh, 0.5rem);
   border-top: 2px solid var(--tinta);
 }
 
@@ -103,7 +104,7 @@ site-cabecalho {
   inset: 0 auto 0 -1px;
   width: 6rem;
   background: linear-gradient(
-    to right,
+    var(--rumo, to right),
     var(--l) 12%, var(--n) 0 17%,
     var(--l) 0 29%, var(--n) 0 33%,
     var(--l) 0 38%, var(--n) 0 46%,
@@ -281,16 +282,19 @@ site-cabecalho {
 
   /* A emenda desce para a borda de baixo */
   .abertura__foto::after {
-    inset: auto auto -1px 0;
-    width: 4rem;
-    height: 100vw;
-    rotate: -90deg;
-    transform-origin: 0 100%;
-    translate: 4rem 0;
+    --rumo: to top;
+    inset: auto 0 -1px;
+    width: auto;
+    height: 3.5rem;
   }
 
   .abertura__lado {
     padding-block: 1.25rem 2.5rem;
+  }
+
+  .abertura__ficha > div {
+    grid-template-columns: 5.75rem minmax(0, 1fr);
+    padding-block: 0.5rem;
   }
 
   .abertura__nome {
