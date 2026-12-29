@@ -27,6 +27,7 @@
   --margem: clamp(1.25rem, 4vw, 4rem);
   --secao: clamp(4rem, 7vw, 6.5rem);
   --largura: 82rem;
+  --altura-cabecalho: 5rem;
 
   /* Movimento */
   --saida: cubic-bezier(0.16, 1, 0.3, 1);
