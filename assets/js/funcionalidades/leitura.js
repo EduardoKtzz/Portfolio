@@ -12,6 +12,6 @@ export function iniciarLeitura() {
   quandoAparecer(
     [...porPai.keys()],
     (pai) => porPai.get(pai).forEach((titulo) => titulo.classList.add('lido')),
-    { rootMargin: '0px 0px -15% 0px' },
+    { threshold: 0, rootMargin: '0px 0px -20% 0px' },
   );
 }
