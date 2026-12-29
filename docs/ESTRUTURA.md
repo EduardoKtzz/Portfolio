@@ -17,6 +17,7 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 | Arquivo | O que faz |
 | --- | --- |
 | `nome-em-barras.js` | O nome da abertura, entre código de barras e letra |
+| `secao-atual.js` | O item do menu que acende conforme a página inicial rola |
 | `foto-em-barras.js` | A foto da abertura, revelada pelo mesmo leitor |
 | `olhar-do-gorila.js` | Os olhos do gorila do GES |
 | `rolo-de-etiquetas.js` | A impressora de projetos e os códigos de barras |
