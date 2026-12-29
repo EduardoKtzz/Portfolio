@@ -1,3 +1,4 @@
+import { rotular } from '../nucleo/idioma.js';
 import { busca, criar, menosMovimento } from '../nucleo/pagina.js';
 
 /**
@@ -49,7 +50,10 @@ export function criarBotaoDeTema() {
   const botao = criar('button', 'cabecalho__botao tema');
   botao.type = 'button';
   botao.innerHTML = DESENHO;
-  const nomear = () => botao.setAttribute('aria-label', escuro() ? 'Usar tema claro' : 'Usar tema escuro');
+  function nomear() {
+    if (escuro()) rotular(botao, 'Usar tema claro');
+    else rotular(botao, 'Usar tema escuro');
+  }
   botao.addEventListener('click', trocar);
   document.addEventListener('tema-mudou', nomear);
   nomear();

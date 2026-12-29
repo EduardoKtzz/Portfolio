@@ -1,0 +1,54 @@
+/* O botão de idioma e a lista que desce dele. */
+.idioma {
+  position: relative;
+}
+
+.idioma__botao {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.4rem;
+  padding-inline: 0.6rem;
+}
+
+.idioma__lista {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 10rem;
+  padding: 0.4rem;
+  border-radius: 9px;
+  background: var(--barra);
+  box-shadow: 0 0 0 1px rgb(34 36 42 / 0.14), 0 1.25rem 2rem -1rem rgb(23 24 28 / 0.6);
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.3s var(--saida), visibility 0s 0.3s;
+}
+
+.idioma__lista.aberto {
+  visibility: visible;
+  clip-path: inset(-1px -2rem -3rem);
+  transition: clip-path 0.45s var(--saida);
+}
+
+.idioma__opcao {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+}
+
+.idioma__opcao:hover {
+  background: rgb(125 130 140 / 0.2);
+}
+
+.idioma__opcao[aria-pressed="true"] {
+  background: var(--marca);
+  color: var(--marca-texto);
+}

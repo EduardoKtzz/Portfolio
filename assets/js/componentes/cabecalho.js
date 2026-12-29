@@ -1,4 +1,6 @@
+import { escrever, rotular } from '../nucleo/idioma.js';
 import { criar, doSite } from '../nucleo/pagina.js';
+import { criarSeletorDeIdioma } from '../funcionalidades/idioma.js';
 import { criarBotaoDeTema } from '../funcionalidades/tema.js';
 import { iniciarMenuSuspenso } from '../funcionalidades/menu-suspenso.js';
 
@@ -16,7 +18,7 @@ const PAGINAS = [
  * É uma etiqueta que acompanha a rolagem, alinhada à coluna do conteúdo. Um
  * marcador desliza até a página atual ou até o link sob o mouse. Quando as
  * abas não cabem, elas vão para um painel que o botão Menu abre.
- * À direita ficam os ajustes: o tema.
+ * À direita ficam os ajustes, idioma e tema.
  * O link que vem dentro do elemento no HTML é o que aparece sem JavaScript.
  */
 class Cabecalho extends HTMLElement {
@@ -36,7 +38,7 @@ class Cabecalho extends HTMLElement {
     iniciarMenuSuspenso(abrir, nav);
 
     const ajustes = criar('div', 'cabecalho__ajustes');
-    ajustes.append(criarBotaoDeTema());
+    ajustes.append(criarSeletorDeIdioma(), criarBotaoDeTema());
 
     barra.append(abrir, nav, ajustes);
     medida.append(barra);
@@ -54,7 +56,7 @@ class Cabecalho extends HTMLElement {
   #criarNav() {
     const nav = criar('nav', 'cabecalho__paginas');
     nav.id = 'paginas';
-    nav.setAttribute('aria-label', 'Páginas');
+    rotular(nav, 'Páginas');
     nav.append(this.#marcador, ...PAGINAS.map((pagina) => this.#criarLink(pagina)));
 
     nav.addEventListener('pointerover', (evento) => {
@@ -68,7 +70,8 @@ class Cabecalho extends HTMLElement {
   }
 
   #criarLink({ id, nome, caminho }) {
-    const link = criar('a', '', nome);
+    const link = criar('a');
+    escrever(link, nome);
     link.href = doSite(caminho);
     if (link.href === location.origin + location.pathname) link.setAttribute('aria-current', 'page');
     this.#links.set(id, link);

@@ -3,6 +3,11 @@
  * sem ele, nada fica escondido.
  */
 
+/* Enquanto a tradução chega (js/antes-de-pintar.js) */
+.traduzindo body {
+  visibility: hidden;
+}
+
 /* Título lido por um leitor: a luz passa e o texto aparece atrás dela */
 .js [data-leitura] {
   position: relative;

@@ -1,3 +1,4 @@
+import { escrever, t } from '../nucleo/idioma.js';
 import { busca } from '../nucleo/pagina.js';
 import { linkEmail, linkWhatsApp } from '../logica/mensagem.js';
 import { normalizar, svgDoCodigo } from '../logica/codigo-de-barras.js';
@@ -20,9 +21,11 @@ export function iniciarContato(formulario) {
 
   function atualizar() {
     const dados = ler();
-    lugares.nome.textContent = dados.nome.trim() || 'Seu nome';
+    if (dados.nome.trim()) lugares.nome.textContent = dados.nome.trim();
+    else escrever(lugares.nome, 'Seu nome');
     lugares.assunto.textContent = dados.assunto;
-    lugares.texto.textContent = dados.texto.trim() || 'Sua mensagem aparece aqui.';
+    if (dados.texto.trim()) lugares.texto.textContent = dados.texto.trim();
+    else escrever(lugares.texto, 'Sua mensagem aparece aqui.');
     const remetente = normalizar(dados.nome.trim()).toUpperCase().slice(0, 18) || 'EDUARDO KLITZKE';
     lugares.codigo.innerHTML = svgDoCodigo(remetente);
   }
@@ -35,8 +38,9 @@ export function iniciarContato(formulario) {
     etiqueta.classList.remove('carimbada');
     void etiqueta.offsetWidth; // reinicia a animação do carimbo
     etiqueta.classList.add('carimbada');
-    if (porEmail) location.href = linkEmail(dados);
-    else open(linkWhatsApp(dados), '_blank', 'noopener');
+    if (porEmail) location.href = linkEmail(dados, t);
+    else open(linkWhatsApp(dados, t), '_blank', 'noopener');
   });
+  document.addEventListener('idioma-mudou', atualizar);
   atualizar();
 }

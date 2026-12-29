@@ -1,8 +1,11 @@
 import { busca, criar, doSite, menosMovimento } from '../nucleo/pagina.js';
+import { escrever, idiomaAtual } from '../nucleo/idioma.js';
+import { ordinal } from '../logica/frase.js';
 import { classificar, progresso, ultrapassagens } from '../logica/corrida.js';
 
 const META = 25;
 const NOMES = ['Você', 'Colega 1', 'Colega 2', 'Colega 3'];
+const lugarDe = (posicao) => ordinal(posicao + 1, idiomaAtual());
 
 /**
  * Corrida da produção: cada pedido conferido anda um pouco na pista.
@@ -32,7 +35,10 @@ export function iniciarCorrida(secao) {
     trilho.append(kart);
     const total = criar('strong', 'raia__total', '0');
     const lugar = criar('span', 'raia__lugar');
-    raia.append(criar('span', 'raia__nome', nome), trilho, total, lugar);
+    const quem = criar('span', 'raia__nome');
+    if (nome === 'Você') escrever(quem, 'Você');
+    else escrever(quem, 'Colega {n}', { n: nome.at(-1) });
+    raia.append(quem, trilho, total, lugar);
     return { nome, pedidos: 0, raia, kart, total, lugar };
   }
 
@@ -42,12 +48,12 @@ export function iniciarCorrida(secao) {
     agora.forEach((piloto, i) => {
       piloto.raia.style.setProperty('--andou', progresso(piloto, META));
       piloto.total.textContent = piloto.pedidos;
-      piloto.lugar.textContent = `${i + 1}º`;
+      piloto.lugar.textContent = lugarDe(i);
     });
     for (const nome of ultrapassagens(ordem, nomes)) {
       const { kart } = pilotos.find((p) => p.nome === nome);
       if (!menosMovimento()) kart.animate([{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], 320);
-      if (nome === 'Você') aviso.textContent = `Você passou para ${nomes.indexOf('Você') + 1}º.`;
+      if (nome === 'Você') escrever(aviso, 'Você passou para {lugar}.', () => ({ lugar: lugarDe(nomes.indexOf('Você')) }));
     }
     ordem = nomes;
   }
@@ -63,10 +69,16 @@ export function iniciarCorrida(secao) {
     estado = 'encerrada';
     relogios.forEach(clearTimeout);
     campeao.raia.classList.add('campea');
-    aviso.textContent = campeao.nome === 'Você'
-      ? 'Você bateu a meta primeiro.'
-      : `${campeao.nome} bateu a meta primeiro. Você ficou em ${ordem.indexOf('Você') + 1}º.`;
-    botao.textContent = 'Correr de novo';
+    if (campeao.nome === 'Você') {
+      escrever(aviso, 'Você bateu a meta primeiro.');
+    } else {
+      const final = ordem.indexOf('Você');
+      escrever(aviso, 'Colega {n} bateu a meta primeiro. Você ficou em {lugar}.', () => ({
+        n: campeao.nome.at(-1),
+        lugar: lugarDe(final),
+      }));
+    }
+    escrever(botao, 'Correr de novo');
     // Evita que um clique de conferência atrasado recomece a corrida.
     botao.disabled = true;
     setTimeout(() => (botao.disabled = false), 900);
@@ -92,8 +104,8 @@ export function iniciarCorrida(secao) {
 
   function largar() {
     estado = 'correndo';
-    botao.textContent = 'Conferir pedido';
-    aviso.textContent = `Valendo. A meta é de ${META} pedidos.`;
+    escrever(botao, 'Conferir pedido');
+    escrever(aviso, 'Valendo. A meta é de {meta} pedidos.', { meta: META });
     relogios = [];
     pilotos.slice(1).forEach((piloto, i) => {
       const proximo = () => {
@@ -118,6 +130,10 @@ export function iniciarCorrida(secao) {
     if (estado === 'correndo') return conferir(pilotos[0]);
     if (estado === 'encerrada') preparar();
     largar();
+  });
+  // 1º vira 1st ao trocar de idioma
+  document.addEventListener('idioma-mudou', () => {
+    classificar(pilotos).forEach((piloto, i) => (piloto.lugar.textContent = lugarDe(i)));
   });
   preparar();
 }

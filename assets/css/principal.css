@@ -12,6 +12,7 @@
 @import url("base/movimento.css") layer(base);
 @import url("componentes/cabecalho.css") layer(componentes);
 @import url("componentes/tema.css") layer(componentes);
+@import url("componentes/idioma.css") layer(componentes);
 @import url("componentes/rodape.css") layer(componentes);
 @import url("componentes/botao.css") layer(componentes);
 @import url("componentes/etiqueta.css") layer(componentes);

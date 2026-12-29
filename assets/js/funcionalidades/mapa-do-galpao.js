@@ -1,6 +1,7 @@
 import { ajustarCanvas, criarLaco } from '../nucleo/canvas.js';
+import { escrever } from '../nucleo/idioma.js';
 import { busca, criar } from '../nucleo/pagina.js';
-import { DOCA, GALPAO, distancia, escrever, ler, ordenarRota, trajeto } from '../logica/endereco.js';
+import { DOCA, GALPAO, distancia, escrever as escreverEndereco, ler, ordenarRota, trajeto } from '../logica/endereco.js';
 
 /**
  * Mapa 3D do galpão com a rota de separação.
@@ -207,16 +208,16 @@ export function iniciarMapa(secao) {
       else item.removeAttribute('aria-current');
     });
     botao.disabled = andando;
-    botao.textContent = feitos === ordem.length ? 'Recomeçar' : 'Bipar o próximo';
+    if (feitos === ordem.length) escrever(botao, 'Recomeçar');
+    else escrever(botao, 'Bipar o próximo');
   }
 
   function chegar() {
     andando = false;
     feitos++;
     atualizarLista();
-    aviso.textContent = feitos === ordem.length
-      ? `Pedido separado em ${distancia(ordem)} passos.`
-      : `${escrever(ordem[feitos - 1])} conferido.`;
+    if (feitos === ordem.length) escrever(aviso, 'Pedido separado em {passos} passos.', { passos: distancia(ordem) });
+    else escrever(aviso, '{endereco} conferido.', { endereco: escreverEndereco(ordem[feitos - 1]) });
   }
 
   function recomecar() {
@@ -226,12 +227,11 @@ export function iniciarMapa(secao) {
     andando = false;
     caminho = [];
     pessoa = noChao(DOCA);
-    lista.replaceChildren(...ordem.map((e) => criar('li', '', escrever(e))));
+    lista.replaceChildren(...ordem.map((e) => criar('li', '', escreverEndereco(e))));
     const outra = distancia(PEDIDO);
     const rota = distancia(ordenarRota(PEDIDO));
-    aviso.textContent = naRota
-      ? `Esta rota tem ${rota} passos. Na ordem do pedido seriam ${outra}.`
-      : `Nesta ordem são ${outra} passos. Pela rota seriam ${rota}.`;
+    if (naRota) escrever(aviso, 'Esta rota tem {rota} passos. Na ordem do pedido seriam {outra}.', { rota, outra });
+    else escrever(aviso, 'Nesta ordem são {outra} passos. Pela rota seriam {rota}.', { rota, outra });
     atualizarLista();
     laco.acordar();
   }
