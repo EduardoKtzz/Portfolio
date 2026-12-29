@@ -18,7 +18,7 @@
 ## A ideia
 
 Trabalho com etiquetas, leitores e prateleiras, então o site é feito disso. O nome da abertura é um
-código de barras Code 128 de verdade, e a foto começa como um QR Code que abre o próprio site. Um
+código de barras Code 128 de verdade, numa etiqueta, e a foto começa como um QR Code que abre o próprio site. Um
 leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O formulário de contato preenche uma etiqueta de envio.
 
 ## O que dá para fazer nele
