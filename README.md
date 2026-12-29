@@ -26,6 +26,7 @@ leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O fo
 | Onde | O que acontece |
 | --- | --- |
 | Início | O mouse abre no nome uma janela com o código de barras que está por baixo. |
+| Início | De tempos em tempos o nome falha por meio segundo e deixa ver o código de barras. |
 | Início | A foto aparece por baixo de um QR Code. |
 | Início | As tecnologias passam num letreiro, que para com o mouse em cima. |
 | Início | O mouse esquenta a página, e ela marca como papel de impressora térmica. |
