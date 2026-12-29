@@ -13,19 +13,20 @@
   <a href="https://eduardoktzz.github.io/Portfolio/"><strong>Abrir o site</strong></a>
 </p>
 
-![Página inicial: à esquerda, no laranja, o nome Eduardo Klitzke e o que ele usa; à direita a foto de ponta a ponta](docs/imagens/inicio.jpg)
+![Página inicial: à esquerda a foto com a borda ondulada; à direita, no laranja, o nome Eduardo Klitzke e o que ele usa](docs/imagens/inicio.jpg)
 
 ## A ideia
 
 Trabalho com etiquetas, leitores e prateleiras, então o site é feito disso. O nome da abertura é um
-código de barras Code 128 de verdade: um leitor o transforma em letras e depois revela a foto. Os projetos saem
-de uma impressora térmica. O formulário de contato preenche uma etiqueta de envio.
+código de barras Code 128 de verdade, e a foto começa como um QR Code que abre o próprio site. Um
+leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O formulário de contato preenche uma etiqueta de envio.
 
 ## O que dá para fazer nele
 
 | Onde | O que acontece |
 | --- | --- |
-| Início | O nome e a foto viram código de barras perto do mouse. Um clique no nome lê de novo. |
+| Início | O nome vira código de barras perto do mouse. Um clique lê de novo. |
+| Início | A foto aparece por baixo de um QR Code. Um clique nela mostra o código outra vez. |
 | Todas | O menu acompanha a rolagem e um marcador desliza até a página ou a parte em que você está. |
 | Início | O gorila do GES acompanha o mouse com os olhos. |
 | GES | Um galpão 3D compara a ordem do pedido com a rota do sistema: 112 passos contra 56. |

@@ -34,6 +34,7 @@ Regras sem nada de tela, por isso rodam nos testes.
 | Arquivo | O que faz |
 | --- | --- |
 | `codigo-de-barras.js` | Escreve Code 128 |
+| `qr-code.js` | Escreve QR Code |
 | `endereco.js` | Lê endereços, ordena a rota e conta os passos |
 | `lotes.js` | Agrupa pedidos e lembra o que já foi impresso |
 | `corrida.js` | Classificação e ultrapassagem |
