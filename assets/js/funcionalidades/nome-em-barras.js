@@ -54,12 +54,11 @@ function trechosDaColuna(dados, larguraImagem, coluna, altura) {
   return trechos;
 }
 
-/** As barras ficam em pixels inteiros, para todas saírem nítidas. */
-function medirCodigo(texto, largura, densidade) {
+/** O código ocupa a etiqueta toda, menos a margem clara. */
+function medirCodigo(texto, largura) {
   const codigo = modulos(texto);
-  const modulo = Math.max(1, Math.floor((largura * densidade) / (codigo.length + MARGEM * 2))) / densidade;
-  const inicio = Math.round(((largura - codigo.length * modulo) / 2) * densidade) / densidade;
-  return { codigo, modulo, inicio };
+  const modulo = largura / (codigo.length + MARGEM * 2);
+  return { codigo, modulo, inicio: MARGEM * modulo };
 }
 
 function montarLinha(texto, { codigo, modulo, inicio }, largura, altura, densidade, cor) {
@@ -137,7 +136,7 @@ export async function iniciarNomeEmBarras(canvas) {
     const vao = Math.max(8, tela.altura * 0.045);
     alturaLinha = (tela.altura - vao * (textos.length - 1)) / textos.length;
     const cor = getComputedStyle(canvas).color;
-    codigo = medirCodigo(nome, tela.largura, tela.densidade);
+    codigo = medirCodigo(nome, tela.largura);
     linhas = textos.map((texto, i) => ({
       topo: i * (alturaLinha + vao),
       ...montarLinha(texto, codigo, tela.largura, alturaLinha, tela.densidade, cor),
@@ -158,9 +157,13 @@ export async function iniciarNomeEmBarras(canvas) {
     ctx.roundRect(0, 0, largura, altura, CANTO);
     ctx.fill();
     ctx.fillStyle = tinta;
-    codigo.codigo.forEach((barra, i) => {
-      if (barra) ctx.fillRect(codigo.inicio + i * codigo.modulo, respiro, codigo.modulo, altura - respiro * 2);
-    });
+    const { codigo: barras, modulo, inicio } = codigo;
+    for (let i = 0; i < barras.length; i++) {
+      if (!barras[i]) continue;
+      const comeco = i;
+      while (barras[i + 1]) i++; // vizinhas viram um traço só, sem emenda
+      ctx.fillRect(inicio + comeco * modulo, respiro, (i + 1 - comeco) * modulo, altura - respiro * 2);
+    }
     ctx.restore();
   }
 
