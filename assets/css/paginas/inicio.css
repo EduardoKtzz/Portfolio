@@ -7,7 +7,7 @@ site-cabecalho {
   margin: 0;
 }
 
-/* Metade laranja com o nome, metade foto, de ponta a ponta */
+/* Metade foto, de ponta a ponta, e metade laranja com o nome */
 .abertura {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -104,6 +104,7 @@ site-cabecalho {
 }
 
 .abertura__foto {
+  order: -1; /* no HTML o nome vem antes, por ser o título da página */
   position: relative;
   overflow: hidden;
   background: #4a5a34; /* o verde do fundo, enquanto a foto carrega */
@@ -296,14 +297,17 @@ site-cabecalho {
 
 /* ---------- Telas menores ---------- */
 @media (max-width: 56rem) {
-  /* A foto vem primeiro, por trás do cabeçalho */
+  /* A foto vem primeiro, logo abaixo do cabeçalho */
+  site-cabecalho {
+    height: var(--altura-cabecalho);
+  }
+
   .abertura {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
 
   .abertura__foto {
-    order: -1;
     height: max(clamp(20rem, 52svh, 34rem), 86vw); /* a emenda fica abaixo do queixo */
   }
 
