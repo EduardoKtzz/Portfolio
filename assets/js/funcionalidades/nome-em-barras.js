@@ -12,8 +12,8 @@ import { modulos } from '../logica/codigo-de-barras.js';
  * a 1 (pedaço da letra). O código é um só e atravessa as duas linhas do nome,
  * por isso cada linha recebe as mesmas barras. Perto do mouse elas voltam.
  *
- * O canvas avisa com os eventos "leitura-comecou" e "leitura-terminou", para a
- * foto ao lado continuar a mesma passada de luz.
+ * O canvas avisa com o evento "leitura-terminou", para a foto ao lado
+ * continuar a mesma passada de luz.
  */
 const FATIA = 1;
 const RAIO = 90;
@@ -170,7 +170,6 @@ export async function iniciarNomeEmBarras(canvas) {
   function ler() {
     lendo = true;
     leitor = 0;
-    canvas.dispatchEvent(new Event('leitura-comecou'));
     linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.alvo = 0)));
     laco.acordar();
   }

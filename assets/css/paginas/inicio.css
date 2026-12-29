@@ -107,7 +107,6 @@ site-cabecalho {
   order: -1; /* no HTML o nome vem antes, por ser o título da página */
   position: relative;
   overflow: hidden;
-  cursor: pointer; /* um clique mostra o QR Code de novo */
   background: #2f434b; /* o azul do fundo, enquanto a foto carrega */
 }
 
