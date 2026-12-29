@@ -13,7 +13,7 @@
   <a href="https://eduardoktzz.github.io/Portfolio/"><strong>Abrir o site</strong></a>
 </p>
 
-![Página inicial: o nome Eduardo Klitzke à esquerda e a foto à direita, com tiras de código de barras perto do mouse](docs/imagens/inicio.jpg)
+![Página inicial: à esquerda, no laranja, o nome Eduardo Klitzke e o que ele usa; à direita a foto de ponta a ponta](docs/imagens/inicio.jpg)
 
 ## A ideia
 
@@ -26,6 +26,7 @@ de uma impressora térmica. O formulário de contato preenche uma etiqueta de en
 | Onde | O que acontece |
 | --- | --- |
 | Início | O nome e a foto viram código de barras perto do mouse. Um clique no nome lê de novo. |
+| Todas | O menu acompanha a rolagem e um marcador desliza até a página ou a parte em que você está. |
 | Início | O gorila do GES acompanha o mouse com os olhos. |
 | GES | Um galpão 3D compara a ordem do pedido com a rota do sistema: 112 passos contra 56. |
 | GES | Doze pedidos viram lotes, e o segundo clique em imprimir não imprime de novo. |
