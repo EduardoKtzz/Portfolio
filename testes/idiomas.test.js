@@ -9,7 +9,7 @@ import { PAGINAS, arquivosJs, frasesDoCodigo, frasesDoHtml, lerArquivo } from '.
 // Iguais nos três idiomas: nomes próprios e listas sem palavra em português
 const IGUAIS = new Set([
   'Eduardo Klitzke', 'Eduardo Klitzke,', 'eduardoklitzkee@gmail.com', 'GES', 'FixCell', 'Lar Doce Jogo',
-  'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Java', 'Supabase', 'React Native', 'Laravel', 'SQL Server', 'ZPL',
+  'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Java', 'Supabase', 'React Native', 'PHP', 'Laravel', 'SQL Server',
 ]);
 
 const nomesDosMenus = ['cabecalho', 'rodape'].flatMap((arquivo) =>

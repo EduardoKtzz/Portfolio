@@ -24,7 +24,7 @@ site-cabecalho {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: min(100svh, 72rem);
-  overflow-x: clip; /* a esteira vai até a borda e passa por baixo da barra de rolagem */
+  overflow-x: clip; /* o letreiro vai até a borda e passa por baixo da barra de rolagem */
   background: var(--faixa-forte);
 }
 
@@ -57,10 +57,10 @@ site-cabecalho {
   z-index: 2;
   display: grid;
   gap: clamp(1rem, 3svh, 2rem);
-  align-content: space-between; /* o nome fica perto da navbar e a esteira, no chão */
+  align-content: space-between; /* o letreiro fica embaixo */
   width: min(100%, 38rem + var(--margem) * 2);
   margin-inline: auto;
-  padding: calc(var(--altura-cabecalho) + 0.75rem) var(--margem) 0;
+  padding: calc(var(--altura-cabecalho) + clamp(0.75rem, 4.5svh, 3.25rem)) var(--margem) clamp(1.5rem, 5svh, 3.5rem);
 }
 
 .abertura__nome {
@@ -98,387 +98,94 @@ site-cabecalho {
   visibility: hidden;
 }
 
+/* Centralizado e mais estreito que o nome, para o conjunto não virar um bloco */
 .abertura__texto {
   display: grid;
-  gap: 0.75rem;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
 }
 
-/* O tamanho daqui é o maior: texto-na-medida.js diminui até encher a largura */
-.abertura__texto p {
+.abertura__texto p,
+.abertura__texto span {
   max-width: none;
-  font-size: 1.375rem;
-  line-height: 1.45;
   text-wrap: balance;
 }
 
+/* Cada frase começa na sua linha */
+.abertura__texto span {
+  display: block;
+}
+
 .abertura__texto .abertura__frase {
-  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.9rem);
+  max-width: 28ch;
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
-.abertura__texto .na-medida {
-  text-align: justify;
-  text-align-last: justify;
-}
-
-/* ---------- Bilhete ---------- */
-/* Papel de etiqueta com canhoto. O mouse destaca a parte em que está */
-.bilhete {
-  --furo: 0.5rem;
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-}
-
-.bilhete a {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.7rem 1.5rem;
-  border-radius: 10px;
-  text-decoration: none;
-  line-height: 1.25;
-  transition: translate 0.35s var(--saida), rotate 0.35s var(--saida);
-}
-
-.bilhete a:focus-visible {
-  outline: 3px solid currentcolor;
-  outline-offset: -7px; /* por dentro, porque o furo recorta o que passa da borda */
-}
-
-.bilhete strong {
-  display: block;
-  font-family: var(--letra-titulo);
-  font-size: 1.875rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.bilhete span span {
-  display: block;
-  margin-top: 0.2rem;
-  font-size: var(--t-pequeno);
-  font-weight: 600;
-}
-
-.bilhete__corpo {
-  background: var(--termico);
-  color: var(--tinta);
-  transform-origin: 0 100%;
-  -webkit-mask: radial-gradient(circle at 100% 0, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle at 100% 0, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
-}
-
-/* O desenho tem folga em volta: a margem negativa deixa o gorila maior */
-.bilhete__corpo img {
-  width: 5rem;
-  height: auto;
-  margin: -0.9rem -0.6rem -0.9rem -1rem;
-}
-
-.bilhete__canhoto {
-  position: relative;
-  background: var(--titulo-forte);
-  color: var(--texto-inverso);
-  transform-origin: 0 100%;
-  -webkit-mask: radial-gradient(circle at 0 0, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 0 100%, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
-  mask: radial-gradient(circle at 0 0, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 0 100%, #0000 var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
-}
-
-/* O picote */
-.bilhete__canhoto::before {
-  content: "";
-  position: absolute;
-  inset: 0.75rem auto 0.75rem 0;
-  border-left: 2px dashed currentcolor;
-  opacity: 0.6;
-}
-
-.bilhete__corpo:hover {
-  translate: -0.35rem -0.15rem;
-  rotate: -1deg;
-}
-
-.bilhete__canhoto:hover {
-  translate: 0.5rem 0;
-  rotate: 3deg;
-}
-
-.bilhete a:active {
-  translate: 0;
-  rotate: 0deg;
-}
-
-/* ---------- Esteira ---------- */
-/* Parada: a lista inteira, para quem pede menos movimento ou está sem JavaScript */
-.esteira {
-  --caixa: 8.5rem;
-  --caixa-alta: 5.25rem;
-  --vao: 1.25rem;
-  --passo: calc(var(--caixa) + var(--vao));
-  --chao: 1.9rem; /* do piso até a esteira */
-  --caminhao: 8rem; /* a altura; a largura sai do desenho, de 220 por 132 */
-  --caminhao-fim: calc(var(--caminhao-x) + var(--caminhao) * 220 / 132);
-  --caminhao-x: 0rem;
-  --leitor: 62%;
-  --volta: calc(var(--quantas, 10) * 2.6s);
-  position: relative;
-  padding-bottom: clamp(1.25rem, 4svh, 2.5rem);
-}
-
-.esteira__caixas {
+.abertura__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.75rem;
+  margin-top: 0.75rem;
 }
 
-.caixa {
-  flex: none;
-  width: var(--caixa);
-  height: var(--caixa-alta);
-  padding: 0.95rem 0.45rem 0.45rem;
-  border-radius: 6px;
-  /* a fita que fecha a caixa */
-  background: linear-gradient(rgb(255 255 255 / 0.28) 0 0) 50% 0 / 2rem 0.95rem no-repeat var(--titulo-forte);
-}
-
-.caixa__etiqueta {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.2rem;
-  height: 100%;
-  padding: 0.3rem;
-  border-radius: 3px;
-  background: var(--termico);
-  color: var(--tinta);
-  text-align: center;
+/* ---------- Letreiro ---------- */
+/* Sem JavaScript, ou com menos movimento: a lista parada, em linhas */
+.letreiro__nomes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.75rem;
+  font-family: var(--letra-titulo);
+  font-size: clamp(2rem, 1.5rem + 1.1vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.caixa__etiqueta svg {
-  width: 100%;
-  height: 2.6rem;
+/* Um nome cheio e um em contorno, com o miolo na cor do fundo. A lista precisa
+   ter número par de nomes, para a volta não trocar um pelo outro */
+.letreiro__nomes li:nth-child(even) {
+  color: var(--faixa-forte);
+  -webkit-text-stroke: 2px var(--texto);
+  paint-order: stroke fill;
 }
 
-.caixa__nome {
-  font-family: var(--letra-titulo);
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 0.95;
+/* Andando: atravessa a metade inteira e some aos poucos nas pontas */
+.letreiro.andando {
+  --metade: 50vw;
+  --sangria: calc((min(var(--metade), 38rem + var(--margem) * 2) - var(--metade)) / 2 - var(--margem));
+  display: flex;
+  margin-inline: var(--sangria);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, #0000 2%, #000 22%, #000 78%, #0000 98%);
+  mask: linear-gradient(90deg, #0000 2%, #000 22%, #000 78%, #0000 98%);
 }
 
-.caixa__onde {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--chumbo);
+.andando .letreiro__nomes {
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: space-around;
+  min-width: 100%;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  animation: passar 45s linear infinite;
 }
 
-.esteira__caminhao {
-  display: none;
+.andando:hover .letreiro__nomes {
+  animation-play-state: paused;
 }
 
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  /* Do começo do nome até a borda da tela. O tamanho já vale antes do JavaScript */
-  .esteira {
-    --metade: 50vw;
-    height: calc(var(--chao) + var(--caixa-alta) + 2.9rem);
-    margin-right: calc((min(var(--metade), 38rem + var(--margem) * 2) - var(--metade)) / 2 - var(--margem));
-    padding: 0;
-    overflow-x: clip;
-    border-bottom: 3px solid var(--maquina);
+@keyframes passar {
+  to {
+    transform: translateX(-100%);
   }
-
-  .esteira:not(.ligada) .esteira__caixas {
-    visibility: hidden;
-  }
-
-  .esteira__caminhao {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    left: var(--caminhao-x);
-    bottom: 0;
-    width: auto;
-    height: var(--caminhao);
-  }
-
-  .esteira__lidas,
-  .esteira__fechadas {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-  }
-
-  .esteira__lidas {
-    clip-path: inset(0 calc(100% - var(--leitor)) 0 calc(var(--caminhao-fim) - 1rem));
-  }
-
-  .esteira__fechadas {
-    clip-path: inset(0 0 0 var(--leitor));
-  }
-
-  .esteira__fila {
-    position: absolute;
-    bottom: var(--chao);
-    left: 0;
-    display: flex;
-    animation: andar var(--volta) linear infinite;
-    will-change: transform;
-  }
-
-  .esteira__fila .esteira__caixas {
-    flex: none;
-    flex-wrap: nowrap;
-    gap: var(--vao);
-    padding-right: var(--vao);
-  }
-
-  /* A correia, que anda na velocidade das caixas, e os roletes */
-  .esteira::before,
-  .esteira::after {
-    content: "";
-    position: absolute;
-    left: calc(var(--caminhao-fim) - 0.25rem);
-    right: 0;
-  }
-
-  .esteira::before {
-    bottom: calc(var(--chao) - 0.5rem);
-    height: 0.5rem;
-    background: repeating-linear-gradient(90deg, rgb(251 251 249 / 0.35) 0 3px, #0000 3px calc(var(--passo) / 8)) var(--maquina);
-    animation: correr var(--volta) linear infinite;
-  }
-
-  .esteira::after {
-    bottom: 0;
-    height: calc(var(--chao) - 0.5rem);
-    background:
-      radial-gradient(circle at 50% 0.45rem, var(--maquina) 0.32rem, #0000 0.36rem) 0 0 / 1.25rem 100% repeat-x,
-      linear-gradient(90deg, #0000 2.5rem, var(--maquina) 2.5rem 3rem, #0000 3rem) 0 0 / 10rem 100% repeat-x;
-  }
-
-  @keyframes andar {
-    to {
-      transform: translateX(calc(var(--quantas, 10) * var(--passo) * -1));
-    }
-  }
-
-  @keyframes correr {
-    to {
-      background-position-x: calc(var(--quantas, 10) * var(--passo) * -1);
-    }
-  }
-
-  /* O leitor: um poste atrás das caixas, a cabeça em cima e a luz na frente */
-  .esteira__leitor {
-    position: absolute;
-    z-index: 3;
-    left: var(--leitor);
-    bottom: var(--chao);
-    height: calc(100% - var(--chao));
-    width: 0;
-  }
-
-  .esteira__leitor::before {
-    content: "";
-    position: absolute;
-    inset: 2.2rem auto 0 -1.5px;
-    width: 3px;
-    background: var(--laser);
-    box-shadow: 0 0 14px 1px var(--laser);
-  }
-
-  /* A cabeça é o botão de parada, como o de emergência das máquinas */
-  .esteira__parar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4.5rem;
-    height: 2.4rem;
-    padding: 0;
-    border: 0;
-    translate: -50%;
-    cursor: pointer;
-    background:
-      linear-gradient(var(--maquina) 0 0) 0 100% / 100% 1.35rem no-repeat;
-    border-radius: 0 0 6px 6px;
-  }
-
-  .esteira__parar::before,
-  .esteira__parar::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    translate: -50%;
-  }
-
-  /* A base amarela e o botão vermelho, que afunda quando a esteira para */
-  .esteira__parar::before {
-    bottom: 1.35rem;
-    width: 2.25rem;
-    height: 0.3rem;
-    border-radius: 3px 3px 0 0;
-    background: #f5b919;
-  }
-
-  .esteira__parar::after {
-    bottom: 1.65rem;
-    width: 1.6rem;
-    height: 0.7rem;
-    border-radius: 0.6rem 0.6rem 0 0;
-    background: #d3190f;
-    transition: height 0.15s;
-  }
-
-  .esteira__parar:hover::after {
-    background: var(--laser);
-  }
-
-  .parada .esteira__parar::after {
-    height: 0.3rem;
-  }
-
-  .parada .esteira__fila,
-  .esteira.parada::before {
-    animation-play-state: paused;
-  }
-
-  .parada .esteira__leitor::before {
-    opacity: 0.35;
-    box-shadow: none;
-  }
-}
-
-.caminhao__bau {
-  fill: var(--termico);
-}
-
-.caminhao__cabine {
-  fill: var(--titulo-forte);
-}
-
-.caminhao__vidro {
-  fill: #a9c3cc;
-}
-
-.caminhao__farol {
-  fill: #f5b919;
-}
-
-.caminhao__maquina,
-.caminhao__rodas {
-  fill: var(--maquina);
-}
-
-.caminhao__calotas {
-  fill: var(--nevoa);
 }
 
 .abertura__foto {
@@ -748,12 +455,11 @@ site-cabecalho {
   }
 
   .abertura__lado {
-    gap: 1.5rem;
-    padding-block: 1.25rem 0;
+    gap: 2rem;
+    padding-block: 1.25rem 2.5rem;
   }
 
-  /* O caminhão sai pela esquerda, para sobrar esteira na tela estreita */
-  .esteira {
+  .letreiro.andando {
     --metade: 100vw;
   }
 
@@ -772,70 +478,5 @@ site-cabecalho {
 
   .envio {
     rotate: none;
-  }
-}
-
-/* Notebook com tela baixa: tudo encolhe um pouco para a esteira caber */
-@media (min-width: 56.01rem) and (max-height: 46rem) {
-  .abertura__lado {
-    gap: 0.9rem;
-    padding-top: var(--altura-cabecalho);
-  }
-
-  .abertura__nome {
-    height: clamp(6rem, 35svh - 5.25rem, 11rem);
-  }
-
-  .abertura__texto {
-    gap: 0.4rem;
-  }
-
-  .esteira {
-    --caixa-alta: 4.5rem;
-    --chao: 1.5rem;
-    --caminhao: 7rem;
-  }
-}
-
-@media (max-width: 40rem) {
-  .esteira {
-    --caixa: 7.25rem;
-    --caixa-alta: 4.75rem;
-    --vao: 1rem;
-    --chao: 1.6rem;
-    --caminhao: 7rem;
-    --caminhao-x: -5.5rem;
-    --leitor: 66%;
-    margin-left: calc(var(--margem) * -1);
-  }
-
-  .caixa__nome {
-    font-size: 1.5rem;
-  }
-
-  .bilhete {
-    width: 100%;
-  }
-
-  .bilhete a {
-    padding: 0.7rem 0.9rem;
-    gap: 0.6rem;
-  }
-
-  .bilhete__corpo {
-    flex: 1;
-  }
-
-  .bilhete__corpo img {
-    width: 4rem;
-    margin-left: -0.75rem;
-  }
-
-  .bilhete strong {
-    font-size: 1.625rem;
-  }
-
-  .bilhete span span {
-    display: none;
   }
 }

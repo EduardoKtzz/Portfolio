@@ -27,13 +27,10 @@ export default {
     'Desarrollador full stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
   'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
     'Desarrollador full stack, responsable de los procesos de una punta a la otra.',
-  'Acompanho o produto do fornecedor à empresa, e da empresa ao cliente. Vejo de perto onde o trabalho emperra e escrevo o sistema que destrava.':
-    'Sigo el producto del proveedor a la empresa, y de la empresa al cliente. Veo de cerca dónde se frena el trabajo y escribo el sistema que lo resuelve.',
-  'O sistema do galpão, por dentro': 'El sistema del almacén, por dentro',
-  'WhatsApp ou e-mail': 'WhatsApp o correo',
+  'Do fornecedor à empresa, da empresa ao cliente.': 'Del proveedor a la empresa, de la empresa al cliente.',
+  'Vejo onde o trabalho emperra e escrevo o sistema que destrava.':
+    'Veo dónde se frena el trabajo y escribo el sistema que lo resuelve.',
   'Tecnologias que uso': 'Tecnologías que uso',
-  'Parar a esteira': 'Detener la cinta',
-  'Ligar a esteira': 'Encender la cinta',
   'Na tela': 'En pantalla',
   'No servidor': 'En el servidor',
   'Nos dados': 'En los datos',

@@ -27,13 +27,10 @@ export default {
     'Full stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
   'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
     'Full stack developer in charge of the whole process, end to end.',
-  'Acompanho o produto do fornecedor à empresa, e da empresa ao cliente. Vejo de perto onde o trabalho emperra e escrevo o sistema que destrava.':
-    'I follow the product from supplier to company, and from company to customer. I look closely at where the work gets stuck and write the system that fixes it.',
-  'O sistema do galpão, por dentro': 'The warehouse system, from the inside',
-  'WhatsApp ou e-mail': 'WhatsApp or email',
+  'Do fornecedor à empresa, da empresa ao cliente.': 'From supplier to company, from company to customer.',
+  'Vejo onde o trabalho emperra e escrevo o sistema que destrava.':
+    'I find where the work gets stuck and write the system that fixes it.',
   'Tecnologias que uso': 'Technologies I use',
-  'Parar a esteira': 'Stop the conveyor',
-  'Ligar a esteira': 'Start the conveyor',
   'Na tela': 'Front end',
   'No servidor': 'Back end',
   'Nos dados': 'Data',

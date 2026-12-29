@@ -23,8 +23,7 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 | `menu-suspenso.js` | Abre e fecha o menu do celular e a lista de idiomas |
 | `secao-atual.js` | O item do menu que acende conforme a página inicial rola |
 | `foto-em-qr.js` | A foto da abertura, que começa como QR Code do site |
-| `texto-na-medida.js` | O texto da abertura, que se ajusta para terminar onde o nome termina |
-| `esteira-de-caixas.js` | A esteira da abertura, em que o leitor troca o código de cada caixa pelo nome da tecnologia |
+| `letreiro.js` | O letreiro de tecnologias da abertura |
 | `onda-de-quadradinhos.js` | Os quadradinhos que saem de cada clique na abertura |
 | `rastro-termico.js` | As marcas de impressora térmica que aparecem por onde o mouse passa na abertura |
 | `olhar-do-gorila.js` | Os olhos do gorila do GES |
@@ -63,7 +62,7 @@ canvas para quando sai da tela.
 | Cores, letras e espaços | `assets/css/base/variaveis.css` |
 | Cores do tema escuro | `assets/css/base/temas.css` |
 | Traduções | `assets/js/idiomas/en.js` e `es.js` |
-| Tecnologias da esteira | A lista `esteira__caixas`, em `index.html`. Nome novo entra também em `IGUAIS`, em `testes/idiomas.test.js` |
+| Tecnologias do letreiro | A lista `letreiro__nomes`, em `index.html`. Nome novo entra também em `IGUAIS`, em `testes/idiomas.test.js` |
 | Trabalhos e datas | `experiencia/index.html` |
 | Telefone, e-mail e redes | `assets/js/logica/mensagem.js`, mais o e-mail no rodapé de cada HTML |
 | Itens do menu | `assets/js/componentes/cabecalho.js` |

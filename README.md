@@ -27,7 +27,7 @@ leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O fo
 | --- | --- |
 | Início | O mouse abre no nome uma janela com o código de barras que está por baixo. |
 | Início | A foto aparece por baixo de um QR Code. |
-| Início | As tecnologias andam numa esteira: o leitor troca o código de cada caixa pelo nome, e elas entram no caminhão. O botão vermelho para tudo. |
+| Início | As tecnologias passam num letreiro, que para com o mouse em cima. |
 | Início | O mouse esquenta a página, e ela marca como papel de impressora térmica. |
 | Início | Cada clique na abertura solta quadradinhos em volta do mouse. |
 | Todas | O botão do sol troca entre o tema claro e o escuro. |
