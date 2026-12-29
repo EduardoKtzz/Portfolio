@@ -64,7 +64,7 @@ export function iniciarFotoEmBarras(moldura, nome) {
     const { ctx, largura, altura } = tela;
     const ritmo = 1 - Math.exp(-segundos * 9);
     let mexendo = estado === 'lendo';
-    ctx.clearRect(0, 0, largura, altura);
+    ctx.clearRect(0, 0, largura + 1, altura + 1);
 
     for (const tira of tiras) {
       const alvo = alvoDa(tira);

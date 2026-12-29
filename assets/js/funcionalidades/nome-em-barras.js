@@ -168,7 +168,7 @@ export async function iniciarNomeEmBarras(canvas) {
     const { ctx, largura, altura, densidade } = tela;
     const ritmo = 1 - Math.exp(-segundos * 11);
     let mexendo = lendo;
-    ctx.clearRect(0, 0, largura, altura);
+    ctx.clearRect(0, 0, largura + 1, altura + 1);
 
     for (const { topo, nitida, fatias } of linhas) {
       let prontas = -1; // começo de uma sequência de letras já formadas

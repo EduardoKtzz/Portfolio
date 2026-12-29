@@ -141,7 +141,7 @@ export function iniciarMapa(secao) {
 
   function desenhar() {
     const { ctx, largura, altura } = tela;
-    ctx.clearRect(0, 0, largura, altura);
+    ctx.clearRect(0, 0, largura + 1, altura + 1);
     const fim = (GALPAO.ruas - 1) * RUA + 3;
     poligono([[-1.6, -1, 0], [GALPAO.predios + 1.6, -1, 0], [GALPAO.predios + 1.6, fim, 0], [-1.6, fim, 0]], COR.chao);
 
