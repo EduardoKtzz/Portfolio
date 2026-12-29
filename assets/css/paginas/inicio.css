@@ -106,7 +106,7 @@ site-cabecalho {
 .abertura__foto {
   position: relative;
   overflow: hidden;
-  background: #353338; /* o fundo do estúdio, enquanto a foto carrega */
+  background: #4a5a34; /* o verde do fundo, enquanto a foto carrega */
 }
 
 /* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
@@ -119,7 +119,7 @@ site-cabecalho {
 
 .abertura__foto img {
   object-fit: cover;
-  object-position: 50% 0;
+  object-position: 50% 30%;
 }
 
 /* A emenda: o laranja entra na foto em tiras de código de barras */
