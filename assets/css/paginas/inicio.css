@@ -4,6 +4,7 @@
 /* O cabeçalho flutua sobre a abertura, sem ocupar espaço */
 site-cabecalho {
   height: 0;
+  margin: 0;
 }
 
 /* Metade laranja com o nome, metade foto, de ponta a ponta */
