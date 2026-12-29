@@ -80,6 +80,11 @@ function montarLinha(texto, largura, altura, densidade, cor) {
 /** Uma fatia a caminho entre a barra e a letra. */
 function desenharFatia(ctx, { x, barra, trechos, agora }, topo, altura) {
   const t = suave(agora);
+  if (t === 0) {
+    // Parada como código: um traço só, sem emendas.
+    if (barra) ctx.fillRect(x, topo, FATIA + 0.4, altura);
+    return;
+  }
   if (barra && trechos.length === 0) {
     const h = altura * (1 - t);
     ctx.fillRect(x, topo + (altura - h) / 2, FATIA + 0.4, h);
