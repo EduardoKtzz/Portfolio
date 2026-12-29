@@ -58,6 +58,23 @@ site-cabecalho {
   line-height: 1.35;
 }
 
+/* Linhas como as de uma etiqueta: campo e valor */
+.abertura__ficha > div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-top: 2px solid var(--tinta);
+}
+
+.abertura__ficha > div:last-child {
+  border-bottom: 2px solid var(--tinta);
+}
+
+.abertura__ficha dd {
+  font-weight: 600;
+}
+
 .abertura__foto {
   position: relative;
   overflow: hidden;
