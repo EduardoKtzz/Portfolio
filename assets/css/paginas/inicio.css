@@ -103,16 +103,23 @@ site-cabecalho {
   gap: 0.75rem;
 }
 
+/* O tamanho daqui é o maior: texto-na-medida.js diminui até encher a largura */
 .abertura__texto p {
-  max-width: 54ch;
+  max-width: none;
+  font-size: 1.375rem;
+  line-height: 1.45;
+  text-wrap: balance;
 }
 
 .abertura__texto .abertura__frase {
-  max-width: 30ch;
-  text-wrap: balance;
-  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.9rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+.abertura__texto .na-medida {
+  text-align: justify;
+  text-align-last: justify;
 }
 
 /* ---------- Bilhete ---------- */
@@ -781,10 +788,6 @@ site-cabecalho {
 
   .abertura__texto {
     gap: 0.4rem;
-  }
-
-  .abertura__texto .abertura__frase {
-    font-size: 1.375rem;
   }
 
   .esteira {

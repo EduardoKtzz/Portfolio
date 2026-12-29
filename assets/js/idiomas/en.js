@@ -25,10 +25,10 @@ export default {
   'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, full stack developer',
   'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Full stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
-  'Desenvolvedor full stack, responsável pelos processos do galpão da GShield.':
-    'Full stack developer in charge of the warehouse processes at GShield.',
-  'Acompanho o trabalho de perto, acho o que trava e escrevo o sistema que resolve, da importação do pedido até o caminhão.':
-    'I follow the work up close, find what gets stuck and write the system that fixes it, from order import to the truck.',
+  'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
+    'Full stack developer in charge of the whole process, end to end.',
+  'Acompanho o produto do fornecedor à empresa, e da empresa ao cliente. Vejo de perto onde o trabalho emperra e escrevo o sistema que destrava.':
+    'I follow the product from supplier to company, and from company to customer. I look closely at where the work gets stuck and write the system that fixes it.',
   'O sistema do galpão, por dentro': 'The warehouse system, from the inside',
   'WhatsApp ou e-mail': 'WhatsApp or email',
   'Tecnologias que uso': 'Technologies I use',

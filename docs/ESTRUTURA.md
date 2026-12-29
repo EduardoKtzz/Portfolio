@@ -23,6 +23,7 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 | `menu-suspenso.js` | Abre e fecha o menu do celular e a lista de idiomas |
 | `secao-atual.js` | O item do menu que acende conforme a página inicial rola |
 | `foto-em-qr.js` | A foto da abertura, que começa como QR Code do site |
+| `texto-na-medida.js` | O texto da abertura, que se ajusta para terminar onde o nome termina |
 | `esteira-de-caixas.js` | A esteira da abertura, em que o leitor troca o código de cada caixa pelo nome da tecnologia |
 | `onda-de-quadradinhos.js` | Os quadradinhos que saem de cada clique na abertura |
 | `rastro-termico.js` | As marcas de impressora térmica que aparecem por onde o mouse passa na abertura |

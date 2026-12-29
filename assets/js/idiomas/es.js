@@ -25,10 +25,10 @@ export default {
   'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, desarrollador full stack',
   'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Desarrollador full stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
-  'Desenvolvedor full stack, responsável pelos processos do galpão da GShield.':
-    'Desarrollador full stack, responsable de los procesos del almacén de GShield.',
-  'Acompanho o trabalho de perto, acho o que trava e escrevo o sistema que resolve, da importação do pedido até o caminhão.':
-    'Sigo el trabajo de cerca, encuentro lo que lo frena y escribo el sistema que lo resuelve, desde la importación del pedido hasta el camión.',
+  'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
+    'Desarrollador full stack, responsable de los procesos de una punta a la otra.',
+  'Acompanho o produto do fornecedor à empresa, e da empresa ao cliente. Vejo de perto onde o trabalho emperra e escrevo o sistema que destrava.':
+    'Sigo el producto del proveedor a la empresa, y de la empresa al cliente. Veo de cerca dónde se frena el trabajo y escribo el sistema que lo resuelve.',
   'O sistema do galpão, por dentro': 'El sistema del almacén, por dentro',
   'WhatsApp ou e-mail': 'WhatsApp o correo',
   'Tecnologias que uso': 'Tecnologías que uso',
