@@ -29,7 +29,7 @@ site-cabecalho {
 
 /*
  * Os desenhos do mouse, que não recebem cliques: a onda de quadradinhos fica
- * por cima de tudo, e o rastro de barras entre a foto e os textos.
+ * por cima de tudo, e o rastro térmico entre a foto e os textos.
  */
 .abertura__onda,
 .abertura__rastro {
@@ -42,12 +42,13 @@ site-cabecalho {
 }
 
 .abertura__rastro {
+  --marca-na-foto: rgb(251 251 249 / 0.8);
+  --marca-no-fundo: var(--laranja-escuro);
   z-index: 1;
-  color: var(--termico);
 }
 
 [data-tema="escuro"] .abertura__rastro {
-  color: var(--laranja);
+  --marca-no-fundo: var(--laranja);
 }
 
 .abertura__lado {

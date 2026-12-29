@@ -24,7 +24,7 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 | `secao-atual.js` | O item do menu que acende conforme a página inicial rola |
 | `foto-em-qr.js` | A foto da abertura, que começa como QR Code do site |
 | `onda-de-quadradinhos.js` | Os quadradinhos que saem de cada clique na abertura |
-| `rastro-de-barras.js` | A fita de código de barras que segue o mouse na abertura |
+| `rastro-termico.js` | As marcas de impressora térmica que aparecem por onde o mouse passa na abertura |
 | `olhar-do-gorila.js` | Os olhos do gorila do GES |
 | `rolo-de-etiquetas.js` | A impressora de projetos e os códigos de barras |
 | `etiqueta-de-contato.js` | O formulário que preenche a etiqueta de envio |
