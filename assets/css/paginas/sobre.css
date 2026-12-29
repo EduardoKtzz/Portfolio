@@ -1,0 +1,129 @@
+/* Página sobre: crachá, caminho e ferramentas. */
+.perfil {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.perfil__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.perfil__texto {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.perfil h1 {
+  font-size: var(--t-grande);
+  font-weight: 900;
+}
+
+.perfil .destaque {
+  max-width: 40ch;
+  font-weight: 600;
+}
+
+/* Crachá: foto e código, que balança preso pelo topo */
+.cracha {
+  max-width: 25rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--termico);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgb(80 25 0 / 0.55);
+  transform-origin: 50% -4rem;
+  animation: balancar 3.2s ease-in-out both;
+}
+
+.cracha img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cracha__codigo {
+  height: 3.5rem;
+  margin-top: 1rem;
+}
+
+.cracha__codigo svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes balancar {
+  0% {
+    rotate: 7deg;
+  }
+  22% {
+    rotate: -5deg;
+  }
+  46% {
+    rotate: 3deg;
+  }
+  70% {
+    rotate: -2.2deg;
+  }
+  100% {
+    rotate: -1.5deg;
+  }
+}
+
+.caminho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.caminho h2 {
+  position: sticky;
+  top: 3rem;
+}
+
+/* A fita que liga as paradas */
+.caminho__lista {
+  display: grid;
+  gap: 2.5rem;
+  padding-left: 2rem;
+  border-left: 6px solid var(--laranja);
+}
+
+.caminho__lista p {
+  margin-top: 0.6rem;
+}
+
+.uso {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.uso dt {
+  font-family: var(--letra-titulo);
+  font-size: var(--t-medio);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.uso dd {
+  margin-top: 0.4rem;
+  color: var(--nevoa);
+}
+
+@media (max-width: 56rem) {
+  .perfil__grade,
+  .caminho {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cracha {
+    max-width: 18rem;
+  }
+
+  .caminho h2 {
+    position: static;
+  }
+}
