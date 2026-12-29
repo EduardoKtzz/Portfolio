@@ -39,16 +39,26 @@ export function iniciarFotoEmQr(moldura, nome) {
 
   const laco = criarLaco(canvas, quadro);
 
-  /** Cobre a foto inteira com uma malha alinhada ao código, que fica no meio. */
+  /** A onda cobre a direita da foto ou, no celular, a borda de baixo. */
+  function areaLivre(densidade) {
+    const onda = getComputedStyle(moldura, '::before');
+    const deLado = parseFloat(onda.width) < parseFloat(onda.height);
+    return {
+      largura: canvas.width - (deLado ? parseFloat(onda.width) * densidade : 0),
+      altura: canvas.height - (deLado ? 0 : parseFloat(onda.height) * densidade),
+    };
+  }
+
+  /** Cobre a foto inteira com uma malha alinhada ao código, que fica no meio da área livre. */
   function medir() {
-    ajustarCanvas(canvas);
+    const { largura, altura } = areaLivre(ajustarCanvas(canvas).densidade);
     // Tudo em pixels inteiros do canvas, para não abrir fresta entre vizinhos
     canvas.getContext('2d').setTransform(1, 0, 0, 1, 0, 0);
     const { width, height } = canvas;
     const total = TAMANHO + MARGEM * 2;
-    lado = Math.max(2, Math.floor(Math.min(width, height) / total));
-    const x0 = Math.floor((width - lado * TAMANHO) / 2);
-    const y0 = Math.floor((height - lado * TAMANHO) / 2);
+    lado = Math.max(2, Math.floor(Math.min(largura, altura) / total));
+    const x0 = Math.floor((largura - lado * TAMANHO) / 2);
+    const y0 = Math.floor((altura - lado * TAMANHO) / 2);
 
     quadradinhos = [];
     for (let l = -Math.ceil(y0 / lado); y0 + l * lado < height; l++) {
