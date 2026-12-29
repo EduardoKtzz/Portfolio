@@ -21,8 +21,8 @@ import { modulos } from '../logica/codigo-de-barras.js';
 const FATIA = 1;
 const LETRA = '"Sofia Sans Extra Condensed"';
 const FONTE = `900 200px ${LETRA}, "Arial Narrow", sans-serif`;
-const ENTRE_LETRAS = 0.005; // espaço mínimo entre letras, em parte da largura
-const ALARGAR = 1.07; // quanto a linha curta pode alargar as letras
+const ENTRE_LETRAS = 0.012; // espaço mínimo entre letras, em parte da largura
+const ALARGAR = 1.09; // quanto a linha curta pode alargar as letras
 const DURACAO_LEITURA = 1.1;
 const MARGEM = 10; // módulos claros dos dois lados, como o leitor exige
 const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
