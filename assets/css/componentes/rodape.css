@@ -1,0 +1,30 @@
+/* Rodapé com os contatos e as páginas. */
+site-rodape {
+  display: block;
+  padding: 3rem var(--margem);
+  background: var(--tinta-funda);
+  color: var(--termico);
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  max-width: var(--largura);
+  margin-inline: auto;
+}
+
+.rodape__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+}
+
+.rodape a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--laranja);
+}

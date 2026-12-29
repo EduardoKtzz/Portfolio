@@ -1,0 +1,45 @@
+/* Cabeçalho: marca à esquerda, páginas à direita. Herda a cor da página. */
+site-cabecalho {
+  display: block;
+  background: var(--cabecalho-fundo, var(--laranja));
+  color: var(--cabecalho-texto, var(--tinta));
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem var(--margem);
+  max-width: calc(var(--largura) + var(--margem) * 2);
+  margin-inline: auto;
+}
+
+.cabecalho__marca img {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* No laranja a marca precisa de contorno para não sumir */
+.cabecalho__marca {
+  border-radius: 9px;
+  box-shadow: 0 0 0 2px var(--cabecalho-texto, var(--tinta));
+}
+
+.cabecalho__paginas {
+  display: flex;
+  gap: clamp(0.9rem, 3vw, 2.25rem);
+}
+
+.cabecalho__paginas a {
+  padding-block: 0.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.35rem) / 0 2px no-repeat;
+  transition: background-size 0.35s var(--saida);
+}
+
+.cabecalho__paginas a:hover,
+.cabecalho__paginas a[aria-current="page"] {
+  background-size: 100% 2px;
+}

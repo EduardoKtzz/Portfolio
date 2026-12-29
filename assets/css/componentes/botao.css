@@ -1,0 +1,61 @@
+/* Botões. O principal é de tinta cheia; o de contorno acompanha. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--botao-cor, var(--tinta));
+  border-radius: 6px;
+  background: var(--botao-cor, var(--tinta));
+  color: var(--botao-texto, var(--termico));
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Tecla: levanta ao passar o mouse e afunda ao apertar */
+.botao:hover {
+  translate: 0 -3px;
+  box-shadow: 0 3px 0 var(--botao-sombra, var(--laranja-escuro));
+}
+
+.botao:active {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  translate: none;
+  box-shadow: none;
+}
+
+.botao--contorno {
+  background: transparent;
+  color: var(--botao-cor, var(--tinta));
+}
+
+.botao--laranja {
+  --botao-cor: var(--laranja);
+  --botao-texto: var(--tinta-funda);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.ligacao {
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+
+.ligacao:hover {
+  text-decoration-thickness: 4px;
+}
