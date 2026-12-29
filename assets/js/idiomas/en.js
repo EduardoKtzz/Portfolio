@@ -14,21 +14,24 @@ export default {
   'Usar tema claro': 'Use light theme',
   'Usar tema escuro': 'Use dark theme',
   'Pular para o conteúdo': 'Skip to content',
-  'Eduardo Klitzke, desenvolvedor full stack em Serra, Espírito Santo.':
-    'Eduardo Klitzke, full stack developer in Serra, Espírito Santo, Brazil.',
+  'Eduardo Klitzke, desenvolvedor Full Stack em Serra, Espírito Santo.':
+    'Eduardo Klitzke, Full Stack developer in Serra, Espírito Santo, Brazil.',
   'E-mail': 'Email',
   'Falar comigo': 'Get in touch',
   'Ver o código': 'View the code',
   'Ver o GES por dentro': 'See inside GES',
 
   // Página inicial
-  'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, full stack developer',
-  'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
-    'Full stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
-  'Desenvolvedor full stack': 'Full stack developer',
-  'Responsável pelos processos de uma ponta à outra,': 'In charge of the whole process, end to end,',
-  'do fornecedor à empresa, da empresa ao cliente.': 'from supplier to company, from company to customer.',
-  'Tecnologias que uso': 'Technologies I use',
+  'Eduardo Klitzke, desenvolvedor Full Stack': 'Eduardo Klitzke, Full Stack developer',
+  'Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
+    'Full Stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
+  'Desenvolvedor Full Stack': 'Full Stack Developer',
+  'Engenheiro de software e especialista em IA': 'Software engineer and AI specialist',
+  'Cuido do processo do fornecedor à empresa e ao cliente.': 'I run the process from supplier to company to customer.',
+  'Testes automáticos com IA': 'Automated testing with AI',
+  'Agentes de IA': 'AI agents',
+  'Revisão de código com IA': 'AI code review',
+  'Engenharia de prompt': 'Prompt engineering',
   'Na tela': 'Front end',
   'No servidor': 'Back end',
   'Nos dados': 'Data',
@@ -102,8 +105,8 @@ export default {
   'Fiz o primeiro commit em dezembro de 2025 e sigo como o principal autor. O GES é de uso interno, então as telas reais não aparecem aqui: as demonstrações abaixo foram feitas para esta página, com dados inventados.':
     'I made the first commit in December 2025 and I am still its main author. GES is an internal system, so the real screens are not shown here: the demos below were built for this page, with made-up data.',
   'Meu papel': 'My role',
-  'Desenvolvedor full stack, da regra de negócio à tela':
-    'Full stack developer, from business rules to the interface',
+  'Desenvolvedor Full Stack, da regra de negócio à tela':
+    'Full Stack developer, from business rules to the interface',
   'Participação': 'Contribution',
   '1.967 dos 2.844 commits, até 28 de dezembro de 2026': '1,967 of 2,844 commits, as of December 28, 2026',
   'Feito com': 'Built with',
@@ -263,8 +266,8 @@ export default {
   'Experiência de Eduardo Klitzke': "Eduardo Klitzke's experience",
   'O trabalho de Eduardo Klitzke na GShield: o GES, o painel de marketplaces, a plataforma de conversas e os treinamentos das lojas.':
     "Eduardo Klitzke's work at GShield: GES, the marketplace dashboard, the conversations platform and store training.",
-  'Sou desenvolvedor full stack na GShield e curso Engenharia de Software. Escrevo a regra, o banco e a tela.':
-    'I am a full stack developer at GShield and a Software Engineering student. I write the rules, the database and the interface.',
+  'Sou desenvolvedor Full Stack na GShield e curso Engenharia de Software. Escrevo a regra, o banco e a tela.':
+    'I am a Full Stack developer at GShield and a Software Engineering student. I write the rules, the database and the interface.',
   'Comecei pelo galpão e hoje trabalho também nos sistemas de venda, atendimento e lojas.':
     'I started with the warehouse and now also work on the sales, support and store systems.',
   'Dezembro de 2025': 'December 2025',
@@ -305,13 +308,13 @@ export default {
 
   // Sobre
   'Sobre Eduardo Klitzke': 'About Eduardo Klitzke',
-  'Desenvolvedor full stack em Serra, Espírito Santo. Trabalho na GShield e curso Engenharia de Software.':
-    'Full stack developer in Serra, Espírito Santo, Brazil. I work at GShield and study Software Engineering.',
+  'Desenvolvedor Full Stack em Serra, Espírito Santo. Trabalho na GShield e curso Engenharia de Software.':
+    'Full Stack developer in Serra, Espírito Santo, Brazil. I work at GShield and study Software Engineering.',
   'Eduardo Klitzke, de óculos e camisa clara, com plantas ao fundo':
     'Eduardo Klitzke wearing glasses and a light shirt, with plants behind him',
   'Transformo papel e planilha em sistema': 'I turn paper and spreadsheets into systems',
-  'Sou o Eduardo, desenvolvedor full stack em Serra, Espírito Santo. Trabalho na GShield e curso Engenharia de Software.':
-    "I'm Eduardo, a full stack developer in Serra, Espírito Santo, Brazil. I work at GShield and study Software Engineering.",
+  'Sou o Eduardo, desenvolvedor Full Stack em Serra, Espírito Santo. Trabalho na GShield e curso Engenharia de Software.':
+    "I'm Eduardo, a Full Stack developer in Serra, Espírito Santo, Brazil. I work at GShield and study Software Engineering.",
   'Gosto de ver o trabalho acontecer antes de escrever o código: como a pessoa separa, onde ela perde tempo, o que ela anota à mão. Depois faço a regra, o banco e a tela, e volto para ver se ficou mais fácil.':
     'I like to watch the work happen before writing any code: how people pick orders, where they lose time, what they write down by hand. Then I build the rules, the database and the interface, and go back to see if it got easier.',
   'Ver minha experiência': 'See my experience',

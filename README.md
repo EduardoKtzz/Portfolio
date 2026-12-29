@@ -5,7 +5,7 @@
 <h1 align="center">Portfólio de Eduardo Klitzke</h1>
 
 <p align="center">
-  Desenvolvedor full stack na GShield. Faço o GES, o sistema que diz ao galpão onde está cada
+  Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que diz ao galpão onde está cada
   produto, o que imprimir e o que falta conferir.
 </p>
 

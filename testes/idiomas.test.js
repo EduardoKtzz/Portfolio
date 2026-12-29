@@ -10,6 +10,7 @@ import { PAGINAS, arquivosJs, frasesDoCodigo, frasesDoHtml, lerArquivo } from '.
 const IGUAIS = new Set([
   'Eduardo Klitzke', 'Eduardo Klitzke,', 'eduardoklitzkee@gmail.com', 'GES', 'FixCell', 'Lar Doce Jogo',
   'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Java', 'Supabase', 'React Native', 'PHP', 'Laravel', 'SQL Server',
+  'Claude Code',
 ]);
 
 const nomesDosMenus = ['cabecalho', 'rodape'].flatMap((arquivo) =>

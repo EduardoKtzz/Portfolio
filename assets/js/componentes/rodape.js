@@ -14,7 +14,7 @@ class Rodape extends HTMLElement {
   connectedCallback() {
     const rodape = criar('footer', 'rodape');
     const nome = criar('p');
-    escrever(nome, 'Eduardo Klitzke, desenvolvedor full stack em Serra, Espírito Santo.');
+    escrever(nome, 'Eduardo Klitzke, desenvolvedor Full Stack em Serra, Espírito Santo.');
     const links = criar('div', 'rodape__links');
     for (const { nome: texto, href } of LINKS) {
       const link = criar('a');

@@ -106,23 +106,22 @@ site-cabecalho {
   text-align: center;
 }
 
-.abertura__texto p,
-.abertura__texto span {
+.abertura__texto p {
   max-width: none;
+  font-size: 1rem;
   text-wrap: balance;
-}
-
-/* Onde cabe, uma linha para cada parte da frase */
-@media (min-width: 30rem) {
-  .abertura__texto span {
-    display: block;
-  }
 }
 
 .abertura__texto .abertura__frase {
   font-size: clamp(1.625rem, 1.1rem + 1.7vw, 2.75rem);
   font-weight: 700;
   line-height: 1.2;
+}
+
+.abertura__texto .abertura__foco {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .abertura__links {
@@ -504,6 +503,7 @@ site-cabecalho {
 /* Notebook com tela baixa: menos espaço, para o letreiro caber */
 @media (min-width: 56.01rem) and (max-height: 43rem) {
   .abertura__lado {
+    gap: 1.5rem;
     padding-bottom: 1.5rem;
   }
 }
