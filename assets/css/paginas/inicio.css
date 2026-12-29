@@ -108,7 +108,7 @@ site-cabecalho {
   position: relative;
   overflow: hidden;
   cursor: pointer; /* um clique mostra o QR Code de novo */
-  background: #4a5a34; /* o verde do fundo, enquanto a foto carrega */
+  background: #2f434b; /* o azul do fundo, enquanto a foto carrega */
 }
 
 /* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
