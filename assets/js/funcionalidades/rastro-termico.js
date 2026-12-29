@@ -6,18 +6,19 @@ import { criar, menosMovimento } from '../nucleo/pagina.js';
  *
  * Uma malha fina cobre a abertura inteira. Cada ponto guarda o seu calor: sobe
  * quando o mouse passa perto e esfria sozinho. Onde há calor aparece um
- * risquinho deitado, e vizinhos quentes se juntam numa linha, como na etiqueta
- * que sai da impressora. Cada ponto também tem uma falha sorteada, que deixa a
- * marca irregular e faz ela sumir aos pedaços.
+ * risquinho fino e deitado, como na etiqueta que sai da impressora. Cada ponto
+ * também tem uma falha sorteada, que deixa a marca irregular e faz ela sumir
+ * aos pedaços.
  *
  * O canvas fica por cima da foto e por trás dos textos. As cores vêm do CSS.
  * Em cima do nome nada esquenta, porque ali o mouse já abre a janela do código.
  * Medidas em pixels da tela e tempos em segundos.
  */
 const PONTO = 5; // distância entre um ponto da malha e o próximo
-const RAIO = 70; // até onde o calor do mouse chega
+const RAIO = 50; // até onde o calor do mouse chega
 const VELOCIDADE_CHEIA = 260; // pixels por segundo; mais devagar, esquenta menos
-const ESFRIAR = 1.6; // quanto maior, mais rápido some
+const ESFRIAR = 2; // quanto maior, mais rápido some
+const GROSSURA = 1.5; // do risquinho mais forte
 const FRIO = 0.02; // abaixo disso o ponto apaga
 const MANCHA = 5; // tamanho das falhas grandes, em pontos
 
@@ -112,13 +113,12 @@ export function iniciarRastroTermico(area, foto, nome) {
         continue;
       }
       quente = true;
-      const tinta = limitar((calor[i] * 1.15 - falha[i]) * 1.8);
+      const tinta = limitar((calor[i] * 1.1 - falha[i]) * 1.7);
       if (tinta < 0.04) continue;
       const coluna = i % colunas;
-      const grossura = PONTO * 0.42 * Math.min(1, tinta * 1.5);
+      const grossura = GROSSURA * Math.min(1, tinta * 1.5);
       const y = ((i - coluna) / colunas) * PONTO + (PONTO - grossura) / 2;
-      // Com bastante tinta o risco encosta no vizinho e vira linha
-      marcas[naFoto[i]].rect(coluna * PONTO, y, PONTO * Math.min(1, 0.35 + tinta), grossura);
+      marcas[naFoto[i]].rect(coluna * PONTO, y, PONTO * Math.min(0.8, 0.3 + tinta), grossura);
     }
 
     ctx.clearRect(0, 0, largura + 1, altura + 1);

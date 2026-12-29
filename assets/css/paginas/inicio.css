@@ -42,13 +42,13 @@ site-cabecalho {
 }
 
 .abertura__rastro {
-  --marca-na-foto: rgb(251 251 249 / 0.8);
+  --marca-na-foto: rgb(251 251 249 / 0.6);
   --marca-no-fundo: var(--laranja-escuro);
   z-index: 1;
 }
 
 [data-tema="escuro"] .abertura__rastro {
-  --marca-no-fundo: var(--laranja);
+  --marca-no-fundo: rgb(238 104 51 / 0.75);
 }
 
 .abertura__lado {
