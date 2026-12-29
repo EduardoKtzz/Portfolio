@@ -2,11 +2,11 @@ import { busca, criar, doSite, menosMovimento } from '../nucleo/pagina.js';
 import { classificar, progresso, ultrapassagens } from '../logica/corrida.js';
 
 const META = 25;
-const NOMES = ['Você', 'Banca 1', 'Banca 2', 'Banca 3'];
+const NOMES = ['Você', 'Colega 1', 'Colega 2', 'Colega 3'];
 
 /**
  * Corrida da produção: cada pedido conferido anda um pouco na pista.
- * A pessoa confere no botão; as outras bancas andam sozinhas.
+ * A pessoa confere no botão; os colegas andam sozinhos.
  */
 export function iniciarCorrida(secao) {
   if (!secao) return;
@@ -21,15 +21,19 @@ export function iniciarCorrida(secao) {
 
   function criarRaia(nome) {
     const raia = criar('li', `raia ${nome === 'Você' ? 'raia--sua' : ''}`);
-    const gorila = criar('img', 'raia__piloto');
-    gorila.src = doSite('assets/logos/ges/marca-fundo-escuro.svg');
-    gorila.alt = '';
+    const kart = criar('div', 'raia__kart');
+    for (const arquivo of ['assets/logos/ges/marca-fundo-escuro.svg', 'assets/img/kart.svg']) {
+      const parte = criar('img');
+      parte.src = doSite(arquivo);
+      parte.alt = '';
+      kart.append(parte);
+    }
     const trilho = criar('div', 'raia__trilho');
-    trilho.append(gorila);
+    trilho.append(kart);
     const total = criar('strong', 'raia__total', '0');
     const lugar = criar('span', 'raia__lugar');
     raia.append(criar('span', 'raia__nome', nome), trilho, total, lugar);
-    return { nome, pedidos: 0, raia, gorila, total, lugar };
+    return { nome, pedidos: 0, raia, kart, total, lugar };
   }
 
   function mostrar() {
@@ -41,8 +45,8 @@ export function iniciarCorrida(secao) {
       piloto.lugar.textContent = `${i + 1}º`;
     });
     for (const nome of ultrapassagens(ordem, nomes)) {
-      const { gorila } = pilotos.find((p) => p.nome === nome);
-      if (!menosMovimento()) gorila.animate([{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], 320);
+      const { kart } = pilotos.find((p) => p.nome === nome);
+      if (!menosMovimento()) kart.animate([{ scale: 1 }, { scale: 1.35 }, { scale: 1 }], 320);
       if (nome === 'Você') aviso.textContent = `Você passou para ${nomes.indexOf('Você') + 1}º.`;
     }
     ordem = nomes;

@@ -48,6 +48,10 @@ site-cabecalho {
 }
 
 /* ---------- Endereçamento ---------- */
+.rota h2 {
+  font-size: clamp(3rem, 2rem + 3.2vw, 5rem);
+}
+
 .rota__grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
@@ -273,20 +277,26 @@ site-cabecalho {
 
 /* A linha tracejada da pista e, no fim, a bandeirada */
 .raia__trilho {
-  --piloto: clamp(3rem, 7vw, 4.75rem);
+  --kart: clamp(4rem, 8vw, 6rem);
   position: relative;
-  height: var(--piloto);
+  height: calc(var(--kart) * 0.78);
   background:
     repeating-conic-gradient(var(--termico) 0 25%, var(--tinta-funda) 0 50%) right / 14px 14px repeat-y,
     linear-gradient(90deg, #4b4f5a 60%, transparent 0) left calc(100% - 4px) / 2.5rem 3px repeat-x;
 }
 
-.raia__piloto {
+.raia__kart {
   position: absolute;
-  left: calc(var(--andou, 0) * (100% - var(--piloto)));
-  width: var(--piloto);
-  height: var(--piloto);
+  left: calc(var(--andou, 0) * (100% - var(--kart)));
+  bottom: 0;
+  width: var(--kart);
   transition: left 0.25s ease-out;
+}
+
+/* O gorila vai atrás do kart, com a etiqueta escondida pela carroceria */
+.raia__kart img:first-child {
+  width: 58%;
+  margin: 0 auto -30%;
 }
 
 .raia__total {
@@ -300,7 +310,7 @@ site-cabecalho {
   color: var(--nevoa);
 }
 
-.campea .raia__piloto {
+.campea .raia__kart {
   animation: pular 0.5s ease-in-out 4;
 }
 

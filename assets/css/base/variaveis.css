@@ -25,7 +25,7 @@
 
   /* Medidas */
   --margem: clamp(1.25rem, 4vw, 4rem);
-  --secao: clamp(4.5rem, 10vw, 9rem);
+  --secao: clamp(4rem, 7vw, 6.5rem);
   --largura: 82rem;
 
   /* Movimento */

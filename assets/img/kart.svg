@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 52">
+  <!-- Kart da corrida, desenhado para este portfólio -->
+  <path d="M4 14h16v6h-5l3 12H8L10 20H4z" fill="#b9bdc7"/>
+  <path d="M10 28h22l6-8h32l8 8 34 6c4 1 6 4 6 8H8c-3 0-4-3-3-6z" fill="#ee6833"/>
+  <path d="M78 28l34 6c3 .7 5 2.600 5.700 5H84z" fill="#c44d1c"/>
+  <circle cx="58" cy="32" r="8" fill="#fbfbf9"/>
+  <g><circle cx="26" cy="40" r="12" fill="#0d0e11"/><circle cx="26" cy="40" r="5" fill="#b9bdc7"/><circle cx="96" cy="41" r="11" fill="#0d0e11"/><circle cx="96" cy="41" r="4.500" fill="#b9bdc7"/></g>
+</svg>

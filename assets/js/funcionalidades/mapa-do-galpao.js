@@ -261,7 +261,7 @@ export function iniciarMapa(secao) {
 
   new ResizeObserver(() => {
     tela = ajustarCanvas(canvas);
-    escala = Math.min(tela.largura / 24, tela.altura / 19);
+    escala = Math.min(tela.largura / 22, tela.altura / 17.5);
     laco.acordar();
   }).observe(canvas);
 
