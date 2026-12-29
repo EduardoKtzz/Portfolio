@@ -24,6 +24,7 @@ site-cabecalho {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: min(100svh, 72rem);
+  overflow-x: clip; /* a esteira vai até a borda e passa por baixo da barra de rolagem */
   background: var(--faixa-forte);
 }
 
