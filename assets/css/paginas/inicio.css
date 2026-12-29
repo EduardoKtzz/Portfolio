@@ -7,6 +7,17 @@ site-cabecalho {
   margin: 0;
 }
 
+/* Só na metade do texto, na mesma coluna do nome: nada fica sobre a foto */
+@media (min-width: 56.01rem) {
+  .cabecalho {
+    left: 50%;
+  }
+
+  .cabecalho__medida {
+    width: min(100%, 38rem + var(--margem) * 2);
+  }
+}
+
 /* Metade foto, de ponta a ponta, e metade laranja com o nome */
 .abertura {
   position: relative;

@@ -1,18 +1,20 @@
 import { criar, doSite } from '../nucleo/pagina.js';
+import { iniciarMenuSuspenso } from '../funcionalidades/menu-suspenso.js';
 
 const PAGINAS = [
   { id: 'inicio', nome: 'Início', caminho: './' },
-  { id: 'ges', nome: 'GES', caminho: 'ges/' },
   { id: 'projetos', nome: 'Projetos', caminho: 'projetos/' },
+  { id: 'experiencia', nome: 'Experiência', caminho: 'experiencia/' },
   { id: 'sobre', nome: 'Sobre', caminho: 'sobre/' },
   { id: 'contato', nome: 'Contato', caminho: './#contato' },
 ];
 
 /**
- * <site-cabecalho pagina="ges">, igual em todas as páginas.
+ * <site-cabecalho pagina="projetos">, igual em todas as páginas.
  *
- * É uma etiqueta que acompanha a rolagem, à direita, para nunca ficar em cima
- * da foto da página inicial. Um marcador desliza até a página atual ou até o link sob o mouse.
+ * É uma etiqueta que acompanha a rolagem, alinhada à coluna do conteúdo. Um
+ * marcador desliza até a página atual ou até o link sob o mouse. Quando as
+ * abas não cabem, elas vão para um painel que o botão Menu abre.
  * O link que vem dentro do elemento no HTML é o que aparece sem JavaScript.
  */
 class Cabecalho extends HTMLElement {
@@ -21,9 +23,32 @@ class Cabecalho extends HTMLElement {
   #marcador = criar('span', 'cabecalho__marcador');
 
   connectedCallback() {
-    const barra = criar('header', 'cabecalho');
+    const cabecalho = criar('header', 'cabecalho');
+    const medida = criar('div', 'cabecalho__medida');
+    const barra = criar('div', 'cabecalho__barra');
+    const nav = this.#criarNav();
 
+    const abrir = criar('button', 'cabecalho__botao cabecalho__abrir', 'Menu');
+    abrir.type = 'button';
+    abrir.setAttribute('aria-controls', nav.id);
+    iniciarMenuSuspenso(abrir, nav);
+
+    barra.append(abrir, nav);
+    medida.append(barra);
+    cabecalho.append(medida);
+    this.replaceChildren(cabecalho);
+    this.marcar(this.getAttribute('pagina'));
+  }
+
+  /** Marca o item do menu com este id, ou nenhum. */
+  marcar(id) {
+    this.#atual = this.#links.get(id) ?? null;
+    this.#levarMarcador(this.#atual);
+  }
+
+  #criarNav() {
     const nav = criar('nav', 'cabecalho__paginas');
+    nav.id = 'paginas';
     nav.setAttribute('aria-label', 'Páginas');
     nav.append(this.#marcador, ...PAGINAS.map((pagina) => this.#criarLink(pagina)));
 
@@ -34,22 +59,13 @@ class Cabecalho extends HTMLElement {
     nav.addEventListener('pointerleave', () => this.#levarMarcador(this.#atual));
     // A letra do site chega depois e muda a largura dos links
     new ResizeObserver(() => this.#levarMarcador(this.#atual)).observe(nav);
-
-    barra.append(nav);
-    this.replaceChildren(barra);
-    this.marcar(this.getAttribute('pagina'));
-    this.#links.get(this.getAttribute('pagina'))?.setAttribute('aria-current', 'page');
-  }
-
-  /** Marca o item do menu com este id, ou nenhum. */
-  marcar(id) {
-    this.#atual = this.#links.get(id) ?? null;
-    this.#levarMarcador(this.#atual);
+    return nav;
   }
 
   #criarLink({ id, nome, caminho }) {
     const link = criar('a', '', nome);
     link.href = doSite(caminho);
+    if (link.href === location.origin + location.pathname) link.setAttribute('aria-current', 'page');
     this.#links.set(id, link);
     return link;
   }

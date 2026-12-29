@@ -172,7 +172,7 @@ site-cabecalho {
   align-items: flex-start;
   gap: 2rem;
   min-height: 27rem;
-  margin-top: 3rem;
+  margin-top: calc(var(--altura-cabecalho) + 1rem); /* abaixo da navbar */
 }
 
 .lote__nome {

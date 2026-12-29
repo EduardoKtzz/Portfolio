@@ -2,7 +2,7 @@ import { buscaTodos } from '../nucleo/pagina.js';
 
 /**
  * Enquanto a página inicial rola, o menu mostra em que parte ela está.
- * Cada seção diz a qual item do menu pertence com data-secao="ges".
+ * Cada seção diz a qual item do menu pertence com data-secao="projetos".
  */
 export function iniciarSecaoAtual(cabecalho) {
   if (!cabecalho) return;
@@ -10,10 +10,10 @@ export function iniciarSecaoAtual(cabecalho) {
   const observador = new IntersectionObserver(
     (entradas) => {
       for (const { isIntersecting, target } of entradas) {
-        if (isIntersecting) noMeio.add(target.dataset.secao);
-        else noMeio.delete(target.dataset.secao);
+        if (isIntersecting) noMeio.add(target);
+        else noMeio.delete(target);
       }
-      cabecalho.marcar([...noMeio].at(-1));
+      cabecalho.marcar([...noMeio].at(-1)?.dataset.secao);
     },
     // Só conta a seção que cruza a linha do meio da tela
     { rootMargin: '-50% 0px -50% 0px' },
