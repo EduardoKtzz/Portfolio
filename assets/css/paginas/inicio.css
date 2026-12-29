@@ -177,6 +177,7 @@ site-cabecalho {
 
 .abertura__foto::before {
   --passo: 27rem;
+  right: 4px; /* a ponta reta fica atrás da onda da frente */
   width: 6.5rem;
   background: var(--onda-de-tras);
 }
