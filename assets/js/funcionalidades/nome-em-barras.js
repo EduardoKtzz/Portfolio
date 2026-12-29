@@ -8,11 +8,14 @@ import { modulos } from '../logica/codigo-de-barras.js';
  * A tela é cortada em fatias verticais. Cada fatia vai de 0 (barra do código)
  * a 1 (pedaço da letra). O leitor passa e leva as fatias para 1; perto do
  * mouse elas voltam a ser barra. O código é um Code 128 real do próprio nome.
+ *
+ * O canvas avisa com os eventos "leitura-comecou" e "leitura-terminou", para a
+ * foto ao lado continuar a mesma passada de luz.
  */
 const FATIA = 2;
 const RAIO = 90;
 const LETRA = '"Sofia Sans Extra Condensed"';
-const DURACAO_LEITURA = 1.5;
+const DURACAO_LEITURA = 1.1;
 
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -131,6 +134,7 @@ export async function iniciarNomeEmBarras(canvas) {
   function ler() {
     lendo = true;
     leitor = 0;
+    canvas.dispatchEvent(new Event('leitura-comecou'));
     linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.alvo = 0)));
     laco.acordar();
   }
@@ -154,7 +158,10 @@ export async function iniciarNomeEmBarras(canvas) {
   function quadro(segundos) {
     if (lendo) {
       leitor = Math.min(1, leitor + segundos / DURACAO_LEITURA);
-      if (leitor === 1) lendo = false;
+      if (leitor === 1) {
+        lendo = false;
+        canvas.dispatchEvent(new Event('leitura-terminou'));
+      }
     }
     atualizarAlvos();
 

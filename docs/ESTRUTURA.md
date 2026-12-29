@@ -17,6 +17,7 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 | Arquivo | O que faz |
 | --- | --- |
 | `nome-em-barras.js` | O nome da abertura, entre código de barras e letra |
+| `foto-em-barras.js` | A foto da abertura, revelada pelo mesmo leitor |
 | `olhar-do-gorila.js` | Os olhos do gorila do GES |
 | `rolo-de-etiquetas.js` | A impressora de projetos e os códigos de barras |
 | `etiqueta-de-contato.js` | O formulário que preenche a etiqueta de envio |
@@ -53,7 +54,8 @@ canvas para quando sai da tela.
 | Pedidos dos lotes | `PEDIDOS`, em `assets/js/logica/lotes.js` |
 | Endereços da rota | `PEDIDO`, em `assets/js/funcionalidades/mapa-do-galpao.js` |
 | Meta da corrida | `META`, em `assets/js/funcionalidades/corrida.js` |
-| Foto | `assets/img/eduardo.jpg`, em 800 por 1000 pixels |
+| Foto da página inicial | `assets/img/eduardo-retrato.jpg`, em pé, com 1000 pixels de largura |
+| Foto da página Sobre | `assets/img/eduardo.jpg`, em 800 por 1000 pixels |
 
 ## Adicionar um projeto
 
