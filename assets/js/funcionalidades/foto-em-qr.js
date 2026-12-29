@@ -7,8 +7,7 @@ import { TAMANHO, qrCode } from '../logica/qr-code.js';
  *
  * Um canvas por cima da <img> desenha o código. Quando o leitor do nome
  * termina, a luz desce pela foto e cada quadradinho encolhe até sumir. O
- * código aparece uma vez só. Depois, cada clique solta uma onda de
- * quadradinhos em volta do ponto clicado, sem cobrir a foto.
+ * código aparece uma vez só.
  * A foto é uma imagem comum: sem JavaScript, ou com menos movimento, ela só
  * aparece.
  */
@@ -18,12 +17,6 @@ const DESCIDA = 1.1; // segundos da luz, de cima até embaixo
 const SUMICO = 0.4; // segundos de cada quadradinho encolhendo
 const ATRASO = 0.35; // variação entre vizinhos, para não sair em fileira
 const ESPERA_MAXIMA = 3500; // se o nome não avisar, a foto aparece sozinha
-
-// A onda do clique, em pixels da tela e segundos
-const ONDA_LADO = 13;
-const ONDA_RAIO = 115;
-const ONDA_VIAGEM = 0.4; // do ponto clicado até a borda
-const ONDA_VIDA = 0.38; // de cada quadradinho
 
 const suave = (t) => t * t * (3 - 2 * t);
 
@@ -37,7 +30,6 @@ export function iniciarFotoEmQr(moldura, nome) {
   const escuro = estilo.getPropertyValue('--tinta');
   const claro = estilo.getPropertyValue('--termico');
   const luzDoLeitor = estilo.getPropertyValue('--laser');
-  const coresDaOnda = [claro, estilo.getPropertyValue('--laranja'), escuro];
   const codigo = qrCode(ENDERECO);
   let quadradinhos = [];
   let lado = 0; // de cada quadradinho, em pixels do canvas
@@ -45,7 +37,6 @@ export function iniciarFotoEmQr(moldura, nome) {
   let tempo = 0;
   let prazo = 0;
   let densidade = 1;
-  let ondas = [];
 
   const laco = criarLaco(canvas, quadro);
 
@@ -88,7 +79,7 @@ export function iniciarFotoEmQr(moldura, nome) {
   function quadro(segundos) {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (estado === 'aberta') return desenharOndas(ctx, segundos);
+    if (estado === 'aberta') return false;
     if (estado === 'lendo') tempo += segundos;
 
     // Os claros primeiro, para nunca cobrirem um escuro vizinho
@@ -115,42 +106,6 @@ export function iniciarFotoEmQr(moldura, nome) {
     return tempo > 0;
   }
 
-  /** Sorteia os quadradinhos de um clique: cheios no centro, ralos na borda. */
-  function soltarOnda(x, y) {
-    const passos = Math.ceil(ONDA_RAIO / ONDA_LADO);
-    const pedacos = [];
-    for (let l = -passos; l <= passos; l++) {
-      for (let c = -passos; c <= passos; c++) {
-        const distancia = Math.hypot(l, c) / passos;
-        if (distancia > 1 || Math.random() < 0.25 + distancia * 0.6) continue;
-        pedacos.push({
-          x: (x + c * ONDA_LADO) * densidade,
-          y: (y + l * ONDA_LADO) * densidade,
-          quando: distancia * ONDA_VIAGEM,
-          tamanho: (1 - distancia * 0.45) * ONDA_LADO * densidade,
-          cor: coresDaOnda[Math.floor(Math.random() * coresDaOnda.length)],
-        });
-      }
-    }
-    ondas.push({ tempo: 0, pedacos });
-    laco.acordar();
-  }
-
-  function desenharOndas(ctx, segundos) {
-    for (const onda of ondas) {
-      onda.tempo += segundos;
-      for (const { x, y, quando, tamanho, cor } of onda.pedacos) {
-        const vida = (onda.tempo - quando) / ONDA_VIDA;
-        if (vida <= 0 || vida >= 1) continue;
-        const lado = tamanho * Math.sin(vida * Math.PI); // cresce e some
-        ctx.fillStyle = cor;
-        ctx.fillRect(x - lado / 2, y - lado / 2, lado, lado);
-      }
-    }
-    ondas = ondas.filter((onda) => onda.tempo < ONDA_VIAGEM + ONDA_VIDA);
-    return ondas.length > 0;
-  }
-
   function revelar() {
     if (estado !== 'coberta') return;
     clearTimeout(prazo);
@@ -159,11 +114,6 @@ export function iniciarFotoEmQr(moldura, nome) {
   }
 
   nome?.addEventListener('leitura-terminou', revelar);
-  moldura.addEventListener('click', (evento) => {
-    if (estado !== 'aberta') return;
-    const caixa = moldura.getBoundingClientRect();
-    soltarOnda(evento.clientX - caixa.left, evento.clientY - caixa.top);
-  });
 
   new ResizeObserver(() => {
     medir();

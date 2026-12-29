@@ -265,7 +265,6 @@ export async function iniciarNomeEmBarras(canvas) {
       mouse = null;
       laco.acordar();
     });
-    canvas.addEventListener('click', ler);
   }
 
   let larguraAnterior = tela.largura;

@@ -25,8 +25,9 @@ leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O fo
 
 | Onde | O que acontece |
 | --- | --- |
-| Início | O nome vira código de barras perto do mouse. Um clique lê de novo. |
-| Início | A foto aparece por baixo de um QR Code. Um clique nela solta quadradinhos em volta do mouse. |
+| Início | O nome vira código de barras perto do mouse. |
+| Início | A foto aparece por baixo de um QR Code. |
+| Início | Cada clique na abertura solta quadradinhos em volta do mouse. |
 | Todas | O menu acompanha a rolagem e um marcador desliza até a página ou a parte em que você está. |
 | Início | O gorila do GES acompanha o mouse com os olhos. |
 | GES | Um galpão 3D compara a ordem do pedido com a rota do sistema: 112 passos contra 56. |
