@@ -125,8 +125,8 @@ site-cabecalho {
 }
 
 /*
- * A borda ondulada: duas ondas laranja por cima da foto, uma mais clara e
- * mais lenta por trás. Cada uma é mais comprida que a foto e desliza o
+ * A borda ondulada: duas ondas por cima da foto, a de trás mais escura e
+ * mais lenta. Cada uma é mais comprida que a foto e desliza o
  * tamanho de uma onda, para a volta não aparecer.
  */
 .abertura__foto::before,
@@ -149,7 +149,7 @@ site-cabecalho {
 .abertura__foto::before {
   --passo: 27rem;
   width: 6.5rem;
-  opacity: 0.55;
+  background: var(--laranja-escuro);
 }
 
 @media (prefers-reduced-motion: no-preference) {
