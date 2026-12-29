@@ -25,16 +25,19 @@ export default {
   'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, full stack developer',
   'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Full stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
-  'Desenvolvedor full stack na GShield. Faço o GES, o sistema que leva o pedido da importação até o caminhão.':
-    'Full stack developer at GShield. I build GES, the system that takes an order from import to the truck.',
+  'Desenvolvedor full stack, responsável pelos processos do galpão da GShield.':
+    'Full stack developer in charge of the warehouse processes at GShield.',
+  'Acompanho o trabalho de perto, acho o que trava e escrevo o sistema que resolve, da importação do pedido até o caminhão.':
+    'I follow the work up close, find what gets stuck and write the system that fixes it, from order import to the truck.',
+  'O sistema do galpão, por dentro': 'The warehouse system, from the inside',
+  'WhatsApp ou e-mail': 'WhatsApp or email',
+  'Tecnologias que uso': 'Technologies I use',
+  'Parar a esteira': 'Stop the conveyor',
+  'Ligar a esteira': 'Start the conveyor',
   'Na tela': 'Front end',
   'No servidor': 'Back end',
   'Nos dados': 'Data',
   'No galpão': 'Warehouse',
-  'React, TypeScript e React Native': 'React, TypeScript and React Native',
-  'Node.js, Java e PHP com Laravel': 'Node.js, Java and PHP with Laravel',
-  'PostgreSQL, Supabase e SQL Server': 'PostgreSQL, Supabase and SQL Server',
-  'Etiquetas ZPL e leitores de código de barras': 'ZPL labels and barcode scanners',
   'Conhecer o GES': 'Discover GES',
   'Eduardo Klitzke, de óculos, camiseta preta e corrente dourada, com luzes desfocadas ao fundo no fim da tarde':
     'Eduardo Klitzke wearing glasses, a black T-shirt and a gold chain, with blurred evening lights behind him',

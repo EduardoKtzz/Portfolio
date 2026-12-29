@@ -25,16 +25,19 @@ export default {
   'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, desarrollador full stack',
   'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Desarrollador full stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
-  'Desenvolvedor full stack na GShield. Faço o GES, o sistema que leva o pedido da importação até o caminhão.':
-    'Desarrollador full stack en GShield. Hago GES, el sistema que lleva el pedido desde la importación hasta el camión.',
+  'Desenvolvedor full stack, responsável pelos processos do galpão da GShield.':
+    'Desarrollador full stack, responsable de los procesos del almacén de GShield.',
+  'Acompanho o trabalho de perto, acho o que trava e escrevo o sistema que resolve, da importação do pedido até o caminhão.':
+    'Sigo el trabajo de cerca, encuentro lo que lo frena y escribo el sistema que lo resuelve, desde la importación del pedido hasta el camión.',
+  'O sistema do galpão, por dentro': 'El sistema del almacén, por dentro',
+  'WhatsApp ou e-mail': 'WhatsApp o correo',
+  'Tecnologias que uso': 'Tecnologías que uso',
+  'Parar a esteira': 'Detener la cinta',
+  'Ligar a esteira': 'Encender la cinta',
   'Na tela': 'En pantalla',
   'No servidor': 'En el servidor',
   'Nos dados': 'En los datos',
   'No galpão': 'En el almacén',
-  'React, TypeScript e React Native': 'React, TypeScript y React Native',
-  'Node.js, Java e PHP com Laravel': 'Node.js, Java y PHP con Laravel',
-  'PostgreSQL, Supabase e SQL Server': 'PostgreSQL, Supabase y SQL Server',
-  'Etiquetas ZPL e leitores de código de barras': 'Etiquetas ZPL y lectores de código de barras',
   'Conhecer o GES': 'Conocer GES',
   'Eduardo Klitzke, de óculos, camiseta preta e corrente dourada, com luzes desfocadas ao fundo no fim da tarde':
     'Eduardo Klitzke con gafas, camiseta negra y cadena dorada, con luces desenfocadas al fondo al atardecer',

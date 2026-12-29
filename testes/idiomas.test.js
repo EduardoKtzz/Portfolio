@@ -7,7 +7,10 @@ import { PEDIDOS } from '../assets/js/logica/lotes.js';
 import { PAGINAS, arquivosJs, frasesDoCodigo, frasesDoHtml, lerArquivo } from './frases.js';
 
 // Iguais nos três idiomas: nomes próprios e listas sem palavra em português
-const IGUAIS = new Set(['Eduardo Klitzke', 'Eduardo Klitzke,', 'eduardoklitzkee@gmail.com', 'GES', 'FixCell', 'Lar Doce Jogo']);
+const IGUAIS = new Set([
+  'Eduardo Klitzke', 'Eduardo Klitzke,', 'eduardoklitzkee@gmail.com', 'GES', 'FixCell', 'Lar Doce Jogo',
+  'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Java', 'Supabase', 'React Native', 'Laravel', 'SQL Server', 'ZPL',
+]);
 
 const nomesDosMenus = ['cabecalho', 'rodape'].flatMap((arquivo) =>
   [...lerArquivo(`assets/js/componentes/${arquivo}.js`).matchAll(/nome: '([^']+)'/g)].map(([, nome]) => nome),
