@@ -12,8 +12,8 @@ import { modulos } from '../logica/codigo-de-barras.js';
 const CODIGO = 'EDUARDO KLITZKE';
 const DURACAO_LEITURA = 0.9;
 const ESPERA_MAXIMA = 3500; // se o nome não avisar, a foto se revela sozinha
-const RAIO = 110;
-const FORCA_DO_MOUSE = 0.18; // quanto as tiras voltam perto do mouse, de 0 a 1
+const RAIO = 150;
+const FORCA_DO_MOUSE = 0.15; // quanto as tiras voltam perto do mouse, de 0 a 1
 
 const suave = (t) => t * t * (3 - 2 * t);
 

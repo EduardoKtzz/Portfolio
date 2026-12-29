@@ -1,51 +1,36 @@
 /* Página inicial: abertura, GES, projetos e contato. */
 
 /* ---------- Abertura ---------- */
-/* À esquerda o nome e o texto; à direita a foto, na altura toda */
+/* O cabeçalho flutua sobre a abertura, sem ocupar espaço */
+site-cabecalho {
+  height: 0;
+}
+
+/* Metade laranja com o nome, metade foto, de ponta a ponta */
 .abertura {
   display: grid;
-  grid-template:
-    "nome foto" auto
-    "texto foto" 1fr
-    / minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(1.75rem, 4vh, 2.75rem) clamp(2rem, 5vw, 5rem);
-  margin-top: -1px; /* cobre a emenda com o cabeçalho */
-  min-height: min(calc(100svh - 5.5rem), 56rem);
-  padding-block: 0.75rem clamp(2rem, 5vh, 3.5rem);
-  padding-inline: max(var(--margem), (100% - var(--largura)) / 2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: min(100svh, 72rem);
   background: var(--laranja);
 }
 
+.abertura__lado {
+  display: grid;
+  gap: clamp(1.25rem, 3svh, 2rem);
+  align-content: center;
+  width: min(100%, 38rem + var(--margem) * 2);
+  margin-inline: auto;
+  padding: calc(var(--altura-cabecalho) + 0.5rem) var(--margem) 2.5rem;
+}
+
 .abertura__nome {
-  grid-area: nome;
   position: relative;
-  height: clamp(13rem, 38svh, 21rem);
-}
-
-.abertura__foto {
-  grid-area: foto;
-  position: relative;
-  min-height: 30rem;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-/* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
-.abertura__foto > * {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.abertura__foto img {
-  object-fit: cover;
-  object-position: 50% 15%;
+  height: clamp(8rem, 27svh, 16rem);
 }
 
 /* Sem o canvas, o nome aparece como título comum */
 .abertura__nome h1 {
-  font-size: var(--t-gigante);
+  font-size: var(--t-grande);
   font-weight: 900;
 }
 
@@ -66,25 +51,51 @@
   visibility: hidden;
 }
 
-.abertura__texto {
-  grid-area: texto;
-  display: grid;
-  gap: 1.75rem;
-  align-content: space-between;
-}
-
-.abertura__texto .destaque {
-  max-width: 36ch;
+.abertura__frase {
+  max-width: 38ch;
+  font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);
   font-weight: 600;
+  line-height: 1.35;
 }
 
-.abertura__lado {
-  display: grid;
-  gap: 1.1rem;
+.abertura__foto {
+  position: relative;
+  overflow: hidden;
+  background: #353338; /* o fundo do estúdio, enquanto a foto carrega */
 }
 
-.abertura__dica {
-  max-width: 44ch;
+/* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
+.abertura__foto > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.abertura__foto img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+/* A emenda: o laranja entra na foto em tiras de código de barras */
+.abertura__foto::after {
+  --l: var(--laranja);
+  --n: transparent;
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 6rem;
+  background: linear-gradient(
+    to right,
+    var(--l) 12%, var(--n) 0 17%,
+    var(--l) 0 29%, var(--n) 0 33%,
+    var(--l) 0 38%, var(--n) 0 46%,
+    var(--l) 0 54%, var(--n) 0 63%,
+    var(--l) 0 67%, var(--n) 0 78%,
+    var(--l) 0 82%, var(--n) 0 96%,
+    var(--l) 0
+  );
+  pointer-events: none;
 }
 
 /* ---------- GES ---------- */
@@ -240,19 +251,33 @@
 
 /* ---------- Telas menores ---------- */
 @media (max-width: 56rem) {
+  /* A foto vem primeiro, por trás do cabeçalho */
   .abertura {
-    grid-template: "nome" "foto" "texto" / minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
-  }
-
-  .abertura__nome {
-    height: clamp(9.5rem, 24svh, 15rem);
   }
 
   .abertura__foto {
-    min-height: 0;
-    aspect-ratio: 1;
+    order: -1;
+    height: clamp(20rem, 52svh, 34rem);
+  }
+
+  /* A emenda desce para a borda de baixo */
+  .abertura__foto::after {
+    inset: auto auto -1px 0;
+    width: 4rem;
+    height: 100vw;
+    rotate: -90deg;
+    transform-origin: 0 100%;
+    translate: 4rem 0;
+  }
+
+  .abertura__lado {
+    padding-block: 1.25rem 2.5rem;
+  }
+
+  .abertura__nome {
+    height: clamp(7.5rem, 20svh, 13rem);
   }
 
   .ges,
@@ -266,12 +291,5 @@
 
   .envio {
     rotate: none;
-  }
-}
-
-/* A dica fala do mouse: some onde não há um */
-@media (hover: none) {
-  .abertura__dica {
-    display: none;
   }
 }
