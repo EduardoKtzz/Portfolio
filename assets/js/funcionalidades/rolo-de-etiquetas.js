@@ -22,6 +22,8 @@ export function iniciarRolo(rolo) {
     while (fila.length) {
       const etiqueta = fila.shift();
       etiqueta.classList.add('impressa');
+      // Quem rolou depressa já passou por esta: não segura a próxima.
+      if (etiqueta.getBoundingClientRect().bottom < 0) continue;
       await Promise.all(etiqueta.getAnimations().map((a) => a.finished.catch(() => {})));
     }
     impressora?.classList.remove('imprimindo');
