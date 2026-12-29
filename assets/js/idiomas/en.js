@@ -28,8 +28,8 @@ export default {
   'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
     'Full stack developer in charge of the whole process, end to end.',
   'Do fornecedor à empresa, da empresa ao cliente.': 'From supplier to company, from company to customer.',
-  'Vejo onde o trabalho emperra e escrevo o sistema que destrava.':
-    'I find where the work gets stuck and write the system that fixes it.',
+  'Vejo onde o trabalho emperra': 'I find where the work gets stuck',
+  'e escrevo o sistema que destrava.': 'and write the system that fixes it.',
   'Tecnologias que uso': 'Technologies I use',
   'Na tela': 'Front end',
   'No servidor': 'Back end',

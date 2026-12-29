@@ -28,8 +28,8 @@ export default {
   'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
     'Desarrollador full stack, responsable de los procesos de una punta a la otra.',
   'Do fornecedor à empresa, da empresa ao cliente.': 'Del proveedor a la empresa, de la empresa al cliente.',
-  'Vejo onde o trabalho emperra e escrevo o sistema que destrava.':
-    'Veo dónde se frena el trabajo y escribo el sistema que lo resuelve.',
+  'Vejo onde o trabalho emperra': 'Veo dónde se frena el trabajo',
+  'e escrevo o sistema que destrava.': 'y escribo el sistema que lo resuelve.',
   'Tecnologias que uso': 'Tecnologías que uso',
   'Na tela': 'En pantalla',
   'No servidor': 'En el servidor',
