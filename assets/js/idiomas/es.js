@@ -25,11 +25,9 @@ export default {
   'Eduardo Klitzke, desenvolvedor full stack': 'Eduardo Klitzke, desarrollador full stack',
   'Desenvolvedor full stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Desarrollador full stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
-  'Desenvolvedor full stack, responsável pelos processos de uma ponta à outra.':
-    'Desarrollador full stack, responsable de los procesos de una punta a la otra.',
-  'Do fornecedor à empresa, da empresa ao cliente.': 'Del proveedor a la empresa, de la empresa al cliente.',
-  'Vejo onde o trabalho emperra': 'Veo dónde se frena el trabajo',
-  'e escrevo o sistema que destrava.': 'y escribo el sistema que lo resuelve.',
+  'Desenvolvedor full stack': 'Desarrollador full stack',
+  'Responsável pelos processos de uma ponta à outra,': 'Responsable de los procesos de una punta a la otra,',
+  'do fornecedor à empresa, da empresa ao cliente.': 'del proveedor a la empresa, de la empresa al cliente.',
   'Tecnologias que uso': 'Tecnologías que uso',
   'Na tela': 'En pantalla',
   'No servidor': 'En el servidor',
