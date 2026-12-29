@@ -1,6 +1,6 @@
 /*
- * Cabeçalho: uma etiqueta que acompanha a rolagem, alinhada à direita da
- * coluna do conteúdo. O elemento guarda o espaço no topo; a barra fica fixa.
+ * Cabeçalho: dois cards que acompanham a rolagem, um com as abas e outro com
+ * idioma e tema. O elemento guarda o espaço no topo; os cards ficam fixos.
  */
 site-cabecalho {
   display: block;
@@ -18,11 +18,15 @@ site-cabecalho {
   inset: 0 0 auto;
   z-index: 5;
   height: var(--altura-cabecalho);
-  pointer-events: none; /* só a etiqueta recebe clique */
+  pointer-events: none; /* só os cards recebem clique */
 }
 
-/* A mesma medida das faixas, para a barra terminar onde o texto termina */
+/*
+ * A mesma medida das faixas, para os cards terminarem onde o texto termina.
+ * É também o contêiner: as abas olham para o espaço que têm, não para a tela.
+ */
 .cabecalho__medida {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -35,27 +39,38 @@ site-cabecalho {
 .cabecalho__barra {
   position: relative;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.25rem;
+  gap: 0.5rem;
   width: min(100%, 38rem);
+  color: var(--barra-texto);
+}
+
+.cabecalho__paginas,
+.cabecalho__ajustes {
+  position: relative;
+  display: flex;
+  align-items: center;
   padding: 0.25rem;
   border-radius: 9px;
   background: var(--barra);
-  color: var(--barra-texto);
   box-shadow: 0 0 0 1px rgb(34 36 42 / 0.14), 0 0.5rem 1.25rem -0.75rem rgb(23 24 28 / 0.5);
   pointer-events: auto;
 }
 
+/* As abas dividem entre si o espaço que sobra */
 .cabecalho__paginas {
-  position: relative;
-  display: flex;
+  flex: 1;
+}
+
+.cabecalho__paginas a {
+  flex: 1 1 auto;
+  text-align: center;
 }
 
 .cabecalho__paginas a,
 .cabecalho__botao {
   position: relative;
-  padding: 0.45rem clamp(0.3rem, 2.4vw - 1.35rem, 0.9rem);
+  padding: 0.45rem 0.3rem;
   border: 0;
   border-radius: 6px;
   background: none;
@@ -78,7 +93,7 @@ site-cabecalho {
 
 .cabecalho__marcador {
   position: absolute;
-  inset-block: 0;
+  inset-block: 0.25rem;
   left: 0;
   width: var(--w, 0);
   border-radius: 6px;
@@ -90,11 +105,6 @@ site-cabecalho {
 
 .cabecalho__marcador.visivel {
   opacity: 1;
-}
-
-.cabecalho__ajustes {
-  display: flex;
-  align-items: center;
 }
 
 .cabecalho__ajustes .cabecalho__botao:hover {
@@ -114,16 +124,38 @@ site-cabecalho {
 
 .cabecalho__abrir {
   display: none;
-  min-width: 5.5rem;
 }
 
 /* Quando as abas não cabem ao lado dos botões, viram um painel */
-@media (max-width: 78rem) {
+@container (max-width: 31rem) {
   .cabecalho__abrir {
-    display: block;
-    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 9px;
     background: var(--marca);
     color: var(--marca-texto);
+    pointer-events: auto;
+  }
+
+  /* Dois traços, que se cruzam quando o painel abre */
+  .cabecalho__abrir::after {
+    content: "";
+    width: 1.1rem;
+    height: 0.6rem;
+    background:
+      linear-gradient(currentcolor 0 0) top / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) bottom / 100% 2px no-repeat;
+    transition: height 0.25s var(--saida), rotate 0.25s var(--saida);
+  }
+
+  .cabecalho__abrir[aria-expanded="true"]::after {
+    height: 1.1rem;
+    background:
+      linear-gradient(currentcolor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentcolor 0 0) center / 2px 100% no-repeat;
+    rotate: 45deg;
   }
 
   .cabecalho__paginas {
@@ -131,9 +163,8 @@ site-cabecalho {
     top: calc(100% + 0.5rem);
     inset-inline: 0;
     display: grid;
+    align-items: stretch;
     padding: 0.4rem;
-    border-radius: 9px;
-    background: var(--barra);
     box-shadow: 0 0 0 1px rgb(34 36 42 / 0.14), 0 1.25rem 2rem -1rem rgb(23 24 28 / 0.6);
     visibility: hidden;
     clip-path: inset(0 0 100% 0);
@@ -150,6 +181,7 @@ site-cabecalho {
   .cabecalho__paginas a {
     padding: 0.7rem 0.9rem;
     font-size: 1.1875rem;
+    text-align: left;
   }
 
   .cabecalho__paginas a.marcado {
@@ -161,7 +193,7 @@ site-cabecalho {
   }
 }
 
-/* Com a foto na largura toda, a barra ganha fundo para nada passar por trás */
+/* Com a foto na largura toda, a faixa ganha fundo para nada passar por trás */
 @media (max-width: 56rem) {
   :root {
     --altura-cabecalho: 4.25rem;

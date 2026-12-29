@@ -18,7 +18,7 @@ const PAGINAS = [
  * É uma etiqueta que acompanha a rolagem, alinhada à coluna do conteúdo. Um
  * marcador desliza até a página atual ou até o link sob o mouse. Quando as
  * abas não cabem, elas vão para um painel que o botão Menu abre.
- * À direita ficam os ajustes, idioma e tema.
+ * O card da direita tem os ajustes, idioma e tema.
  * O link que vem dentro do elemento no HTML é o que aparece sem JavaScript.
  */
 class Cabecalho extends HTMLElement {
