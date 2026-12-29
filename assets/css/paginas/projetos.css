@@ -1,0 +1,35 @@
+/* Página de projetos. O rolo de etiquetas está em componentes/. */
+.topo {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.topo h1 {
+  font-size: var(--t-gigante);
+  font-weight: 900;
+}
+
+.topo .destaque {
+  margin-top: 1.5rem;
+  /* alinha com o título, que ocupa a largura toda */
+  margin-inline: max(0px, (100% - var(--largura)) / 2) auto;
+  max-width: 44ch;
+  font-weight: 600;
+}
+
+.chamada {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.chamada > * {
+  width: 100%;
+}
+
+.chamada .botao {
+  width: fit-content;
+  margin-inline: max(0px, (100% - var(--largura)) / 2) auto;
+}
+
+.chamada .destaque {
+  max-width: var(--largura);
+}

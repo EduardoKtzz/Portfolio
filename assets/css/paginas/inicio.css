@@ -92,22 +92,6 @@
   color: var(--termico);
 }
 
-/* ---------- Projetos ---------- */
-.projetos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
-
-.projetos__titulo {
-  position: sticky;
-  top: 3rem;
-  display: grid;
-  gap: 1.5rem;
-  justify-items: start;
-}
-
 /* ---------- Contato ---------- */
 .contato {
   display: grid;
@@ -239,17 +223,12 @@
 
   .abertura__texto,
   .ges,
-  .projetos,
   .contato {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .gorila {
     max-width: 18rem;
-  }
-
-  .projetos__titulo {
-    position: static;
   }
 
   .envio {
