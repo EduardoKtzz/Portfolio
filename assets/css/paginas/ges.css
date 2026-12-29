@@ -1,6 +1,6 @@
 /* Página do GES: apresentação, três demonstrações e decisões. */
 site-cabecalho {
-  --cabecalho-fundo: var(--termico);
+  --cabecalho-fundo: var(--papel);
 }
 
 /* ---------- Apresentação ---------- */
@@ -35,11 +35,11 @@ site-cabecalho {
   gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
   margin-top: clamp(3rem, 6vw, 5rem);
   padding-top: 1.75rem;
-  border-top: 3px solid var(--tinta);
+  border-top: 3px solid var(--texto);
 }
 
 .ficha dt {
-  color: var(--chumbo);
+  color: var(--texto-suave);
 }
 
 .ficha dd {
@@ -196,7 +196,7 @@ site-cabecalho {
 }
 
 .lote--avulso:not(.lote--solto) {
-  border-top-color: var(--chumbo);
+  border-top-color: var(--texto-suave);
 }
 
 .pedido {
@@ -206,6 +206,7 @@ site-cabecalho {
   padding: 0.8rem 0.95rem;
   border-radius: 8px;
   background: var(--termico);
+  color: var(--tinta);
   font-size: var(--t-pequeno);
   line-height: 1.4;
 }
@@ -254,7 +255,7 @@ site-cabecalho {
   margin-top: 3rem;
   padding: 1rem clamp(1rem, 2.5vw, 2rem);
   border-radius: 14px;
-  background: var(--tinta);
+  background: var(--pista, var(--tinta));
   color: var(--termico);
 }
 

@@ -20,7 +20,6 @@
 }
 
 .faixa--tinta .etiqueta {
-  color: var(--tinta);
   border-bottom-color: var(--linha);
 }
 

@@ -6,7 +6,7 @@
   justify-content: space-between;
   max-width: none;
   margin-bottom: 1.25rem;
-  color: var(--chumbo);
+  color: var(--texto-suave);
 }
 
 .trabalhos {
@@ -25,7 +25,7 @@
 }
 
 .trabalho .nota {
-  color: var(--chumbo);
+  color: var(--texto-suave);
 }
 
 /* A fita do tempo: 13 meses, com barras de código nos meses de trabalho */
@@ -34,8 +34,8 @@
   width: 100%;
   height: 2.5rem;
   margin-block: 0.35rem 0.5rem;
-  background: repeating-linear-gradient(90deg, var(--linha) 0 1px, transparent 1px calc(100% / 13)) 0 100% / 100% 0.6rem no-repeat;
-  border-bottom: 1px solid var(--linha);
+  background: repeating-linear-gradient(90deg, var(--traco) 0 1px, transparent 1px calc(100% / 13)) 0 100% / 100% 0.6rem no-repeat;
+  border-bottom: 1px solid var(--traco);
 }
 
 .trabalho__fita::before {

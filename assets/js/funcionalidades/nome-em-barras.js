@@ -291,6 +291,13 @@ export async function iniciarNomeEmBarras(canvas) {
     });
   }
 
+  document.addEventListener('tema-mudou', () => {
+    medir();
+    // Sem transição: as letras já estavam prontas, só mudam de cor
+    if (!lendo) linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    laco.acordar();
+  });
+
   let larguraAnterior = tela.largura;
   new ResizeObserver(() => {
     // No celular a barra do navegador muda só a altura da janela: ignora.

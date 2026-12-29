@@ -5,11 +5,13 @@
 @layer base, componentes;
 
 @import url("base/variaveis.css") layer(base);
+@import url("base/temas.css") layer(base);
 @import url("base/reinicio.css") layer(base);
 @import url("base/tipografia.css") layer(base);
 @import url("base/estrutura.css") layer(base);
 @import url("base/movimento.css") layer(base);
 @import url("componentes/cabecalho.css") layer(componentes);
+@import url("componentes/tema.css") layer(componentes);
 @import url("componentes/rodape.css") layer(componentes);
 @import url("componentes/botao.css") layer(componentes);
 @import url("componentes/etiqueta.css") layer(componentes);

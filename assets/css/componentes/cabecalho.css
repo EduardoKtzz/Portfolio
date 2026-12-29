@@ -6,7 +6,7 @@ site-cabecalho {
   display: block;
   height: var(--altura-cabecalho);
   margin-bottom: -1px; /* cobre a emenda com a primeira faixa */
-  background: var(--cabecalho-fundo, var(--laranja));
+  background: var(--cabecalho-fundo, var(--faixa-forte));
 }
 
 .cabecalho {
@@ -92,6 +92,26 @@ site-cabecalho {
   opacity: 1;
 }
 
+.cabecalho__ajustes {
+  display: flex;
+  align-items: center;
+}
+
+.cabecalho__ajustes .cabecalho__botao:hover {
+  background: rgb(125 130 140 / 0.2);
+}
+
+[data-tema="escuro"] .cabecalho {
+  --barra: #2d3038;
+  --barra-texto: var(--termico);
+  --marca: var(--laranja);
+  --marca-texto: var(--tinta-funda);
+}
+
+[data-tema="escuro"] .cabecalho__barra :focus-visible {
+  outline-color: var(--termico);
+}
+
 .cabecalho__abrir {
   display: none;
   min-width: 5.5rem;
@@ -148,7 +168,7 @@ site-cabecalho {
   }
 
   .cabecalho {
-    background: var(--cabecalho-fundo, var(--laranja));
+    background: var(--cabecalho-fundo, var(--faixa-forte));
   }
 
   .cabecalho__barra {

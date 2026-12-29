@@ -1,6 +1,6 @@
 /* O esqueleto das páginas: faixas de cor na largura toda, conteúdo na medida. */
 body {
-  background: var(--galpao);
+  background: var(--pagina);
   overflow-x: clip;
 }
 
@@ -14,16 +14,20 @@ body {
 }
 
 .faixa--laranja {
-  background: var(--laranja);
+  background: var(--faixa-forte);
+}
+
+.faixa--laranja :is(h1, h2) {
+  color: var(--titulo-forte);
 }
 
 .faixa--tinta {
-  background: var(--tinta);
+  background: var(--noite);
   color: var(--termico);
 }
 
 .faixa--papel {
-  background: var(--termico);
+  background: var(--papel);
 }
 
 /* Só leitor de tela */

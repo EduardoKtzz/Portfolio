@@ -1,0 +1,38 @@
+/* O botão de tema: um sol que vira lua. */
+.tema {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.4rem;
+  padding: 0;
+}
+
+.tema svg {
+  overflow: visible;
+}
+
+.tema :is(.tema__disco, .tema__raios, .tema__sombra) {
+  transform-origin: 12px 12px;
+  transition: transform 0.5s var(--saida), opacity 0.3s;
+}
+
+.tema__sombra {
+  transform: translate(9px, -9px);
+}
+
+.tema:hover .tema__raios {
+  transform: rotate(45deg);
+}
+
+[data-tema="escuro"] .tema__disco {
+  transform: scale(1.75);
+}
+
+[data-tema="escuro"] .tema__sombra {
+  transform: none;
+}
+
+[data-tema="escuro"] .tema__raios {
+  opacity: 0;
+  transform: scale(0.4);
+}

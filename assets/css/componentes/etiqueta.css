@@ -7,7 +7,7 @@
   z-index: 1;
   height: 4.5rem;
   border-radius: 14px 14px 6px 6px;
-  background: var(--tinta);
+  background: var(--maquina);
 }
 
 /* A fenda por onde o papel sai */
@@ -53,7 +53,8 @@
   gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
   background: var(--termico);
-  border-bottom: 3px dashed var(--galpao);
+  color: var(--tinta); /* papel é claro nos dois temas */
+  border-bottom: 3px dashed var(--pagina);
 }
 
 .etiqueta:last-child {

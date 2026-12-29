@@ -21,9 +21,9 @@ export function iniciarOndaDeQuadradinhos(area) {
 
   const estilo = getComputedStyle(document.documentElement);
   const cor = (nome) => estilo.getPropertyValue(nome);
-  // O laranja some no fundo laranja, por isso ali ele é o escuro
+  // Ao lado da foto o fundo muda com o tema, e as cores que somem nele também
   const coresNaFoto = [cor('--termico'), cor('--laranja'), cor('--tinta')];
-  const coresNoLaranja = [cor('--termico'), cor('--laranja-escuro'), cor('--tinta')];
+  const coresNoTexto = () => [cor('--termico'), cor('--onda-de-tras'), cor('--laranja-escuro'), cor('--tinta')];
   let tela;
   let ondas = [];
 
@@ -72,7 +72,7 @@ export function iniciarOndaDeQuadradinhos(area) {
     if (evento.target.closest('a, button') || !getSelection().isCollapsed) return;
     const caixa = area.getBoundingClientRect();
     const naFoto = evento.target.closest('.abertura__foto');
-    soltar(evento.clientX - caixa.left, evento.clientY - caixa.top, naFoto ? coresNaFoto : coresNoLaranja);
+    soltar(evento.clientX - caixa.left, evento.clientY - caixa.top, naFoto ? coresNaFoto : coresNoTexto());
   });
 
   new ResizeObserver(() => {

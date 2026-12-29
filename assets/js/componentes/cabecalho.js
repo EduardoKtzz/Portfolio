@@ -1,4 +1,5 @@
 import { criar, doSite } from '../nucleo/pagina.js';
+import { criarBotaoDeTema } from '../funcionalidades/tema.js';
 import { iniciarMenuSuspenso } from '../funcionalidades/menu-suspenso.js';
 
 const PAGINAS = [
@@ -15,6 +16,7 @@ const PAGINAS = [
  * É uma etiqueta que acompanha a rolagem, alinhada à coluna do conteúdo. Um
  * marcador desliza até a página atual ou até o link sob o mouse. Quando as
  * abas não cabem, elas vão para um painel que o botão Menu abre.
+ * À direita ficam os ajustes: o tema.
  * O link que vem dentro do elemento no HTML é o que aparece sem JavaScript.
  */
 class Cabecalho extends HTMLElement {
@@ -33,7 +35,10 @@ class Cabecalho extends HTMLElement {
     abrir.setAttribute('aria-controls', nav.id);
     iniciarMenuSuspenso(abrir, nav);
 
-    barra.append(abrir, nav);
+    const ajustes = criar('div', 'cabecalho__ajustes');
+    ajustes.append(criarBotaoDeTema());
+
+    barra.append(abrir, nav, ajustes);
     medida.append(barra);
     cabecalho.append(medida);
     this.replaceChildren(cabecalho);

@@ -2,7 +2,7 @@
 site-rodape {
   display: block;
   padding: 3rem var(--margem);
-  background: var(--tinta-funda);
+  background: var(--fundo-do-rodape);
   color: var(--termico);
 }
 

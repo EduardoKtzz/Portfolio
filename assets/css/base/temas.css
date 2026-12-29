@@ -1,0 +1,27 @@
+/*
+ * Tema escuro: o galpão com a luz apagada. O fundo escurece, o laranja passa
+ * das paredes para as letras, e o que é papel (etiquetas, crachá) segue claro.
+ * O tema claro são os valores de variaveis.css.
+ */
+[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --pagina: #1e2026;
+  --papel: #25272e;
+  --noite: #17181c;
+  --faixa-forte: #17181c;
+  --texto: var(--termico);
+  --texto-inverso: var(--tinta-funda);
+  --texto-suave: var(--nevoa);
+  --traco: #474b56;
+  --titulo-forte: var(--laranja);
+  --onda-de-tras: var(--laranja);
+  --campo: #25272e;
+  --maquina: #3f434e;
+  --fundo-do-rodape: #101114;
+}
+
+/* A marca do GES tem uma versão para fundo escuro */
+[data-tema="escuro"] img[src$="ges/logo.svg"] {
+  content: url("../../logos/ges/logo-fundo-escuro.svg");
+}

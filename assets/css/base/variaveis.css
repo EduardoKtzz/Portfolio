@@ -12,6 +12,21 @@
   --nevoa: #b9bdc7;
   --laser: #ff2a1f; /* a luz dos leitores */
 
+  /* Para que serve cada cor. O tema escuro troca só estas (temas.css) */
+  --pagina: var(--galpao);
+  --papel: var(--termico);
+  --noite: var(--tinta);
+  --faixa-forte: var(--laranja);
+  --texto: var(--tinta);
+  --texto-inverso: var(--termico);
+  --texto-suave: var(--chumbo);
+  --traco: var(--linha);
+  --titulo-forte: var(--tinta);
+  --onda-de-tras: var(--laranja-escuro);
+  --campo: var(--termico);
+  --maquina: var(--tinta);
+  --fundo-do-rodape: var(--tinta-funda);
+
   /* Letras */
   --letra-titulo: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --letra-texto: "Sofia Sans", system-ui, sans-serif;

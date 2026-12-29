@@ -24,7 +24,7 @@ site-cabecalho {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   min-height: min(100svh, 72rem);
-  background: var(--laranja);
+  background: var(--faixa-forte);
 }
 
 /* A onda de quadradinhos de cada clique, por cima de tudo e sem atrapalhar */
@@ -53,6 +53,7 @@ site-cabecalho {
 
 /* Sem o canvas, o nome aparece como título comum */
 .abertura__nome h1 {
+  color: var(--titulo-forte);
   font-size: var(--t-grande);
   font-weight: 900;
 }
@@ -67,7 +68,7 @@ site-cabecalho {
   inset: 0;
   width: 100%;
   height: 100%;
-  color: var(--tinta);
+  color: var(--titulo-forte);
 }
 
 .abertura__nome:not(.em-barras) canvas {
@@ -88,11 +89,11 @@ site-cabecalho {
   grid-template-columns: 7rem minmax(0, 1fr);
   gap: 1rem;
   padding-block: clamp(0.25rem, 0.9svh, 0.5rem);
-  border-top: 2px solid var(--tinta);
+  border-top: 2px solid var(--texto);
 }
 
 .abertura__ficha > div:last-child {
-  border-bottom: 2px solid var(--tinta);
+  border-bottom: 2px solid var(--texto);
 }
 
 /* As linhas saem uma a uma, como numa impressora */
@@ -161,7 +162,7 @@ site-cabecalho {
   right: -1px;
   bottom: 0;
   width: 4.5rem;
-  background: var(--laranja);
+  background: var(--faixa-forte);
   -webkit-mask: var(--onda) 0 0 / 100% var(--passo) repeat-y;
   mask: var(--onda) 0 0 / 100% var(--passo) repeat-y;
   pointer-events: none;
@@ -170,7 +171,7 @@ site-cabecalho {
 .abertura__foto::before {
   --passo: 27rem;
   width: 6.5rem;
-  background: var(--laranja-escuro);
+  background: var(--onda-de-tras);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -253,9 +254,9 @@ site-cabecalho {
   width: 100%;
   min-height: 3.25rem;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--tinta);
+  border: 2px solid var(--texto);
   border-radius: 6px;
-  background: var(--termico);
+  background: var(--campo);
   font-weight: 400;
   resize: vertical;
 }
@@ -265,6 +266,7 @@ site-cabecalho {
   display: grid;
   grid-template-columns: 1fr 1fr;
   background: var(--termico);
+  color: var(--tinta); /* papel é claro nos dois temas */
   border-radius: 12px;
   rotate: 2.5deg;
   box-shadow: 0 1.5rem 3rem -1.5rem rgb(80 25 0 / 0.55);
