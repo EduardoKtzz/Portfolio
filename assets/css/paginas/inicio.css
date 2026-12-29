@@ -73,9 +73,9 @@ site-cabecalho {
   border-bottom: 2px solid var(--tinta);
 }
 
-/* As linhas saem uma a uma, na cola do leitor que passa pelo nome */
+/* As linhas saem uma a uma, como numa impressora */
 .js .abertura__ficha > div {
-  animation: linha 0.7s var(--saida) calc(0.9s + var(--ordem, 0) * 0.12s) both;
+  animation: linha 0.7s var(--saida) calc(0.15s + var(--ordem, 0) * 0.12s) both;
 }
 
 .abertura__ficha > :nth-child(2) {
