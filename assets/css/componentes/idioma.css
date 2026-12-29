@@ -11,6 +11,12 @@
   padding-inline: 0.6rem;
 }
 
+/* A letra fica alta na própria linha: desce até o meio dos ícones */
+.idioma__botao span {
+  position: relative;
+  top: 1px;
+}
+
 .idioma__lista {
   position: absolute;
   top: calc(100% + 0.6rem);
