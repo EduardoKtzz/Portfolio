@@ -1,0 +1,231 @@
+import { ajustarCanvas, criarLaco } from '../nucleo/canvas.js';
+import { menosMovimento } from '../nucleo/pagina.js';
+import { modulos } from '../logica/codigo-de-barras.js';
+
+/**
+ * O nome que nasce de um código de barras.
+ *
+ * A tela é cortada em fatias verticais. Cada fatia vai de 0 (barra do código)
+ * a 1 (pedaço da letra). O leitor passa e leva as fatias para 1; perto do
+ * mouse elas voltam a ser barra. O código é um Code 128 real do próprio nome.
+ */
+const FATIA = 2;
+const RAIO = 130;
+const LETRA = '"Sofia Sans Extra Condensed"';
+const DURACAO_LEITURA = 1.5;
+
+const mistura = (a, b, t) => a + (b - a) * t;
+const suave = (t) => t * t * (3 - 2 * t);
+
+/** Desenha a linha de texto esticada para preencher a caixa inteira. */
+function preencherComTexto(ctx, texto, x, y, largura, altura) {
+  ctx.font = `900 200px ${LETRA}, "Arial Narrow", sans-serif`;
+  const m = ctx.measureText(texto);
+  const larguraTexto = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+  const alturaTexto = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(largura / larguraTexto, altura / alturaTexto);
+  ctx.fillText(texto, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
+  ctx.restore();
+}
+
+/** Os trechos com tinta numa coluna da imagem: [[começo, fim], ...]. */
+function trechosDaColuna(dados, larguraImagem, coluna, altura) {
+  const trechos = [];
+  let comeco = -1;
+  for (let y = 0; y <= altura; y++) {
+    const tinta = y < altura && dados[(y * larguraImagem + coluna) * 4 + 3] > 127;
+    if (tinta && comeco < 0) comeco = y;
+    if (!tinta && comeco >= 0) {
+      trechos.push([comeco, y]);
+      comeco = -1;
+    }
+  }
+  return trechos;
+}
+
+function montarLinha(texto, largura, altura, densidade, cor) {
+  // Uma cópia em tamanho de tela para medir e outra nítida para mostrar.
+  const medida = document.createElement('canvas');
+  medida.width = Math.ceil(largura);
+  medida.height = Math.ceil(altura);
+  const mctx = medida.getContext('2d', { willReadFrequently: true });
+  preencherComTexto(mctx, texto, 0, 0, largura, altura);
+  const { data } = mctx.getImageData(0, 0, medida.width, medida.height);
+
+  const nitida = document.createElement('canvas');
+  nitida.width = Math.ceil(largura * densidade);
+  nitida.height = Math.ceil(altura * densidade);
+  const nctx = nitida.getContext('2d');
+  nctx.scale(densidade, densidade);
+  nctx.fillStyle = cor;
+  preencherComTexto(nctx, texto, 0, 0, largura, altura);
+
+  const codigo = modulos(texto);
+  const fatias = Array.from({ length: Math.ceil(largura / FATIA) }, (_, i) => {
+    const x = i * FATIA;
+    const coluna = Math.min(medida.width - 1, x + 1);
+    return {
+      x,
+      barra: codigo[Math.min(codigo.length - 1, Math.floor((x / largura) * codigo.length))],
+      trechos: trechosDaColuna(data, medida.width, coluna, medida.height),
+      agora: 0,
+      alvo: 0,
+    };
+  });
+  return { nitida, fatias };
+}
+
+/** Uma fatia a caminho entre a barra e a letra. */
+function desenharFatia(ctx, { x, barra, trechos, agora }, topo, altura) {
+  const t = suave(agora);
+  if (barra && trechos.length === 0) {
+    const h = altura * (1 - t);
+    ctx.fillRect(x, topo + (altura - h) / 2, FATIA + 0.4, h);
+    return;
+  }
+  trechos.forEach(([y0, y1], i) => {
+    // A barra se parte no meio dos vãos; o espaço cresce do meio da letra.
+    const meio = (y0 + y1) / 2;
+    const de = barra ? (i ? (trechos[i - 1][1] + y0) / 2 : 0) : meio;
+    const ate = barra ? (trechos[i + 1] ? (y1 + trechos[i + 1][0]) / 2 : altura) : meio;
+    const a = mistura(de, y0, t);
+    const b = mistura(ate, y1, t);
+    ctx.fillRect(x, topo + a, FATIA + 0.4, b - a);
+  });
+}
+
+export async function iniciarNomeEmBarras(canvas) {
+  if (!canvas) return;
+  const nome = canvas.dataset.nome;
+  await document.fonts.load(`900 200px ${LETRA}`, nome).catch(() => {});
+
+  let tela;
+  let linhas = [];
+  let alturaLinha = 0;
+  let leitor = 0; // 0 a 1 durante a leitura
+  let lendo = false;
+  let mouse = null;
+
+  const laco = criarLaco(canvas, quadro);
+
+  function medir() {
+    tela = ajustarCanvas(canvas);
+    const textos = tela.largura < 720 ? nome.split(' ') : [nome];
+    const vao = textos.length > 1 ? 14 : 0;
+    alturaLinha = (tela.altura - vao * (textos.length - 1)) / textos.length;
+    const cor = getComputedStyle(canvas).color;
+    linhas = textos.map((texto, i) => ({
+      topo: i * (alturaLinha + vao),
+      ...montarLinha(texto, tela.largura, alturaLinha, tela.densidade, cor),
+    }));
+    tela.ctx.fillStyle = cor;
+  }
+
+  function ler() {
+    lendo = true;
+    leitor = 0;
+    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.alvo = 0)));
+    laco.acordar();
+  }
+
+  function atualizarAlvos() {
+    const luz = suave(leitor) * tela.largura;
+    linhas.forEach(({ topo, fatias }) => {
+      const naLinha = mouse && mouse.y >= topo - 20 && mouse.y <= topo + alturaLinha + 20;
+      for (const fatia of fatias) {
+        if (lendo) {
+          fatia.alvo = fatia.x <= luz ? 1 : 0;
+        } else if (naLinha) {
+          fatia.alvo = suave(Math.min(1, Math.abs(fatia.x - mouse.x) / RAIO));
+        } else {
+          fatia.alvo = 1;
+        }
+      }
+    });
+  }
+
+  function quadro(segundos) {
+    if (lendo) {
+      leitor = Math.min(1, leitor + segundos / DURACAO_LEITURA);
+      if (leitor === 1) lendo = false;
+    }
+    atualizarAlvos();
+
+    const { ctx, largura, altura, densidade } = tela;
+    const ritmo = 1 - Math.exp(-segundos * 11);
+    let mexendo = lendo;
+    ctx.clearRect(0, 0, largura, altura);
+
+    for (const { topo, nitida, fatias } of linhas) {
+      let prontas = -1; // começo de uma sequência de letras já formadas
+      const soltar = (ate) => {
+        if (prontas < 0) return;
+        const x = prontas * densidade;
+        const w = Math.min((ate - prontas) * densidade, nitida.width - x);
+        ctx.drawImage(nitida, x, 0, w, nitida.height, prontas, topo, w / densidade, alturaLinha);
+        prontas = -1;
+      };
+      for (const fatia of fatias) {
+        fatia.agora = mistura(fatia.agora, fatia.alvo, ritmo);
+        if (Math.abs(fatia.alvo - fatia.agora) < 0.004) fatia.agora = fatia.alvo;
+        else mexendo = true;
+
+        if (fatia.agora === 1) {
+          if (prontas < 0) prontas = fatia.x;
+        } else {
+          soltar(fatia.x);
+          desenharFatia(ctx, fatia, topo, alturaLinha);
+        }
+      }
+      soltar(largura);
+    }
+
+    if (lendo) {
+      const x = suave(leitor) * largura;
+      ctx.save();
+      ctx.shadowColor = '#fff';
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(x - 1.5, 0, 3, altura);
+      ctx.restore();
+    }
+    return mexendo;
+  }
+
+  medir();
+  canvas.parentElement.classList.add('em-barras');
+  if (menosMovimento()) {
+    laco.acordar();
+  } else {
+    // Um instante parado como código, para dar tempo de ver que é um.
+    linhas.forEach((l) => l.fatias.forEach((f) => desenharFatia(tela.ctx, f, l.topo, alturaLinha)));
+    setTimeout(ler, 650);
+  }
+
+  if (!menosMovimento()) {
+    canvas.addEventListener('pointermove', (evento) => {
+      if (evento.pointerType === 'touch') return;
+      const caixa = canvas.getBoundingClientRect();
+      mouse = { x: evento.clientX - caixa.left, y: evento.clientY - caixa.top };
+      if (!lendo) laco.acordar();
+    });
+    canvas.addEventListener('pointerleave', () => {
+      mouse = null;
+      laco.acordar();
+    });
+    canvas.addEventListener('click', ler);
+  }
+
+  let larguraAnterior = tela.largura;
+  new ResizeObserver(() => {
+    // No celular a barra do navegador muda só a altura da janela: ignora.
+    if (Math.abs(canvas.clientWidth - larguraAnterior) < 1) return;
+    larguraAnterior = canvas.clientWidth;
+    lendo = false;
+    medir();
+    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    laco.acordar();
+  }).observe(canvas);
+}
