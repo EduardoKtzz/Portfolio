@@ -64,11 +64,17 @@ site-cabecalho {
 }
 
 .abertura__nome canvas {
+  --janela-do-codigo: var(--tinta-funda);
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   color: var(--titulo-forte);
+}
+
+/* No escuro, o grafite dos cards da navbar destaca a janela do fundo */
+[data-tema="escuro"] .abertura__nome canvas {
+  --janela-do-codigo: #2d3038;
 }
 
 .abertura__nome:not(.em-barras) canvas {

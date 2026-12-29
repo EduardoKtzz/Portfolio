@@ -12,8 +12,8 @@ import { modulos } from '../logica/codigo-de-barras.js';
  * a 1 (pedaço da letra). O código é um só e atravessa as duas linhas do nome,
  * por isso cada linha recebe as mesmas barras.
  *
- * Depois, o mouse abre uma janela por cima das letras: o pedaço da etiqueta
- * que está ali embaixo, com a luz do leitor no ponto do mouse.
+ * Depois, o mouse abre uma janela preta por cima das letras: o pedaço do código
+ * que está ali embaixo, em negativo, com a luz do leitor no ponto do mouse.
  *
  * O canvas avisa com o evento "leitura-terminou", para a foto ao lado
  * continuar a mesma passada de luz.
@@ -26,7 +26,7 @@ const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
 const CANTO = 10;
 const JANELA = 0.3; // largura da janela do mouse, em parte do nome
 const VAO = 6; // entre a janela e as letras
-const BORDA = 8; // papel dos lados do código, dentro da janela
+const BORDA = 8; // fundo livre dos lados do código, dentro da janela
 
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
@@ -128,6 +128,7 @@ export async function iniciarNomeEmBarras(canvas) {
   let mouse = null; // posição na horizontal
   const janela = { x: 0, abertura: 0 };
   let codigo;
+  let fundoDaJanela; // muda com o tema, para não sumir no fundo da página
 
   const estilo = getComputedStyle(document.documentElement);
   const tinta = estilo.getPropertyValue('--tinta');
@@ -141,6 +142,7 @@ export async function iniciarNomeEmBarras(canvas) {
     const vao = Math.max(8, tela.altura * 0.045);
     alturaLinha = (tela.altura - vao * (textos.length - 1)) / textos.length;
     const cor = getComputedStyle(canvas).color;
+    fundoDaJanela = getComputedStyle(canvas).getPropertyValue('--janela-do-codigo');
     codigo = medirCodigo(nome, tela.largura);
     linhas = textos.map((texto, i) => ({
       topo: i * (alturaLinha + vao),
@@ -149,20 +151,20 @@ export async function iniciarNomeEmBarras(canvas) {
     tela.ctx.fillStyle = cor;
   }
 
-  /** Um pedaço da etiqueta, de cantos redondos. O código não sai do lugar. */
-  function desenharEtiqueta(x, largura) {
+  /** Um pedaço do código, de cantos redondos. As barras não saem do lugar. */
+  function desenharEtiqueta(x, largura, fundo = papel, barra = tinta) {
     const { ctx, altura } = tela;
     const respiro = altura * RESPIRO;
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(x, 0, largura, altura, Math.min(CANTO, largura / 2));
     ctx.clip();
-    ctx.fillStyle = papel;
+    ctx.fillStyle = fundo;
     ctx.fillRect(x, 0, largura, altura);
     ctx.beginPath();
     ctx.rect(x + BORDA, 0, Math.max(0, largura - BORDA * 2), altura);
     ctx.clip();
-    ctx.fillStyle = tinta;
+    ctx.fillStyle = barra;
     const { codigo: barras, modulo, inicio } = codigo;
     for (let i = 0; i < barras.length; i++) {
       if (!barras[i]) continue;
@@ -204,7 +206,7 @@ export async function iniciarNomeEmBarras(canvas) {
     const { ctx, altura } = tela;
     const vao = VAO * janela.abertura;
     ctx.clearRect(x - vao, 0, largura + vao * 2, altura + 1);
-    desenharEtiqueta(x, largura);
+    desenharEtiqueta(x, largura, fundoDaJanela, papel);
     desenharLuz(janela.x);
     return janela.abertura !== alvo || (alvo === 1 && janela.x !== mouse);
   }
