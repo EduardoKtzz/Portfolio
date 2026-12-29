@@ -66,7 +66,7 @@ canvas para quando sai da tela.
 | Pedidos dos lotes | `PEDIDOS`, em `assets/js/logica/lotes.js` |
 | Endereços da rota | `PEDIDO`, em `assets/js/funcionalidades/mapa-do-galpao.js` |
 | Meta da corrida | `META`, em `assets/js/funcionalidades/corrida.js` |
-| Foto da página inicial | Em `assets/img/`: `eduardo-retrato-largo.jpg` (1400 pixels) e `eduardo-retrato-largo-grande.jpg` (2274 pixels) para telas largas, e `eduardo-retrato.jpg` (1200 pixels), mais fechada, para o celular |
+| Foto da página inicial | Em `assets/img/`: `eduardo-retrato-largo.jpg` (1400 pixels) e `eduardo-retrato-largo-grande.jpg` (2134 pixels) para telas largas, e `eduardo-retrato.jpg` (1200 pixels), mais fechada, para o celular |
 | Foto da página Sobre | `assets/img/eduardo.jpg`, em 800 por 1000 pixels |
 
 ## Adicionar um projeto
