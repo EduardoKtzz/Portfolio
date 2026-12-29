@@ -20,6 +20,9 @@ import { modulos } from '../logica/codigo-de-barras.js';
  */
 const FATIA = 1;
 const LETRA = '"Sofia Sans Extra Condensed"';
+const FONTE = `900 200px ${LETRA}, "Arial Narrow", sans-serif`;
+const ENTRE_LETRAS = 0.005; // espaço mínimo entre letras, em parte da largura
+const ALARGAR = 1.07; // quanto a linha curta pode alargar as letras
 const DURACAO_LEITURA = 1.1;
 const MARGEM = 10; // módulos claros dos dois lados, como o leitor exige
 const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
@@ -31,16 +34,42 @@ const BORDA = 8; // fundo livre dos lados do código, dentro da janela
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
 
-/** Desenha a linha de texto esticada para preencher a caixa inteira. */
-function preencherComTexto(ctx, texto, x, y, largura, altura) {
-  ctx.font = `900 200px ${LETRA}, "Arial Narrow", sans-serif`;
-  const m = ctx.measureText(texto);
-  const larguraTexto = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
-  const alturaTexto = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+/**
+ * Mede as linhas juntas, para o nome e o sobrenome saírem do mesmo tamanho.
+ *
+ * Todas usam a mesma altura de letra. Na largura, a linha mais comprida manda, e
+ * a mais curta chega lá abrindo o espaço entre as letras, quase sem alargá-las.
+ */
+function medirLetras(ctx, textos, largura) {
+  ctx.font = FONTE;
+  const juntas = ctx.measureText(textos.join(''));
+  const medidas = textos.map((texto) => {
+    const m = ctx.measureText(texto);
+    return { recuo: m.actualBoundingBoxLeft, natural: m.actualBoundingBoxLeft + m.actualBoundingBoxRight };
+  });
+  const livre = (i) => largura * (1 - ENTRE_LETRAS * (textos[i].length - 1));
+  const base = Math.min(...medidas.map(({ natural }, i) => livre(i) / natural));
+  return medidas.map(({ recuo, natural }, i) => {
+    const escala = Math.min(base * ALARGAR, livre(i) / natural);
+    return {
+      recuo,
+      escala,
+      vao: (largura - natural * escala) / (textos[i].length - 1),
+      subida: juntas.actualBoundingBoxAscent,
+      alturaTotal: juntas.actualBoundingBoxAscent + juntas.actualBoundingBoxDescent,
+    };
+  });
+}
+
+/** Desenha a linha letra por letra, no tamanho medido acima. */
+function desenharTexto(ctx, texto, { recuo, escala, vao, subida, alturaTotal }, altura) {
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(largura / larguraTexto, altura / alturaTexto);
-  ctx.fillText(texto, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
+  ctx.font = FONTE;
+  ctx.scale(escala, altura / alturaTotal);
+  [...texto].forEach((letra, i) => {
+    const x = ctx.measureText(texto.slice(0, i + 1)).width - ctx.measureText(letra).width;
+    ctx.fillText(letra, recuo + x + (vao / escala) * i, subida);
+  });
   ctx.restore();
 }
 
@@ -66,13 +95,13 @@ function medirCodigo(texto, largura) {
   return { codigo, modulo, inicio: MARGEM * modulo };
 }
 
-function montarLinha(texto, { codigo, modulo, inicio }, largura, altura, densidade, cor) {
+function montarLinha(texto, letras, { codigo, modulo, inicio }, largura, altura, densidade, cor) {
   // Uma cópia em tamanho de tela para medir e outra nítida para mostrar.
   const medida = document.createElement('canvas');
   medida.width = Math.ceil(largura);
   medida.height = Math.ceil(altura);
   const mctx = medida.getContext('2d', { willReadFrequently: true });
-  preencherComTexto(mctx, texto, 0, 0, largura, altura);
+  desenharTexto(mctx, texto, letras, altura);
   const { data } = mctx.getImageData(0, 0, medida.width, medida.height);
 
   const nitida = document.createElement('canvas');
@@ -81,7 +110,7 @@ function montarLinha(texto, { codigo, modulo, inicio }, largura, altura, densida
   const nctx = nitida.getContext('2d');
   nctx.scale(densidade, densidade);
   nctx.fillStyle = cor;
-  preencherComTexto(nctx, texto, 0, 0, largura, altura);
+  desenharTexto(nctx, texto, letras, altura);
 
   const fatias = Array.from({ length: Math.ceil(largura / FATIA) }, (_, i) => {
     const x = i * FATIA;
@@ -144,9 +173,10 @@ export async function iniciarNomeEmBarras(canvas) {
     const cor = getComputedStyle(canvas).color;
     fundoDaJanela = getComputedStyle(canvas).getPropertyValue('--janela-do-codigo');
     codigo = medirCodigo(nome, tela.largura);
+    const letras = medirLetras(tela.ctx, textos, tela.largura);
     linhas = textos.map((texto, i) => ({
       topo: i * (alturaLinha + vao),
-      ...montarLinha(texto, codigo, tela.largura, alturaLinha, tela.densidade, cor),
+      ...montarLinha(texto, letras[i], codigo, tela.largura, alturaLinha, tela.densidade, cor),
     }));
     tela.ctx.fillStyle = cor;
   }
