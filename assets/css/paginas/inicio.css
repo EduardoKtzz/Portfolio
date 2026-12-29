@@ -130,11 +130,10 @@ site-cabecalho {
   order: -1; /* no HTML o nome vem antes, por ser o título da página */
   position: relative;
   overflow: hidden;
-  background: #2f434b; /* o azul do fundo, enquanto a foto carrega */
 }
 
 /* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
-.abertura__foto > * {
+.abertura__foto :is(img, canvas) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -142,8 +141,16 @@ site-cabecalho {
 }
 
 .abertura__foto img {
+  background: #2f434b; /* o azul do fundo, enquanto a foto carrega */
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 55% 30%;
+}
+
+/* A foto termina atrás da onda, para não aparecer um fio na emenda com o texto */
+@media (min-width: 56.01rem) {
+  .abertura__foto :is(img, canvas) {
+    width: calc(100% - 4px);
+  }
 }
 
 /*

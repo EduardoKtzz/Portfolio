@@ -48,12 +48,17 @@
           </div>
         </div>
         <div class="abertura__foto">
-          <img
-            src="assets/img/eduardo-retrato.jpg"
-            srcset="assets/img/eduardo-retrato.jpg 1200w, assets/img/eduardo-retrato-grande.jpg 1614w"
-            sizes="(max-width: 56rem) 100vw, 50vw"
-            width="1200" height="1680" fetchpriority="high"
-            alt="Eduardo Klitzke, de óculos, camiseta preta e corrente dourada, com luzes desfocadas ao fundo no fim da tarde" />
+          <!-- Telas largas recebem a foto com mais fundo em volta; o celular, a mais fechada -->
+          <picture>
+            <source
+              media="(min-width: 40rem)"
+              srcset="assets/img/eduardo-retrato-largo.jpg 1400w, assets/img/eduardo-retrato-largo-grande.jpg 2274w"
+              sizes="(max-width: 56rem) 100vw, max(50vw, 98vh)" />
+            <img
+              src="assets/img/eduardo-retrato.jpg"
+              width="1200" height="1624" fetchpriority="high"
+              alt="Eduardo Klitzke, de óculos, camiseta preta e corrente dourada, com luzes desfocadas ao fundo no fim da tarde" />
+          </picture>
         </div>
       </section>
 
