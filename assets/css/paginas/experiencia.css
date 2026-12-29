@@ -1,0 +1,75 @@
+/* Página de experiência: os sistemas da GShield e o caminho até aqui. */
+
+/* ---------- Sistemas ---------- */
+.trabalhos__meses {
+  display: flex;
+  justify-content: space-between;
+  max-width: none;
+  margin-bottom: 1.25rem;
+  color: var(--chumbo);
+}
+
+.trabalhos {
+  display: grid;
+  gap: clamp(2.75rem, 5vw, 4rem);
+}
+
+.trabalho {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.trabalho__quando {
+  font-weight: 700;
+}
+
+.trabalho .nota {
+  color: var(--chumbo);
+}
+
+/* A fita do tempo: 13 meses, com barras de código nos meses de trabalho */
+.trabalho__fita {
+  position: relative;
+  width: 100%;
+  height: 2.5rem;
+  margin-block: 0.35rem 0.5rem;
+  background: repeating-linear-gradient(90deg, var(--linha) 0 1px, transparent 1px calc(100% / 13)) 0 100% / 100% 0.6rem no-repeat;
+  border-bottom: 1px solid var(--linha);
+}
+
+.trabalho__fita::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--de) * 100% / 13);
+  width: calc(var(--meses) * 100% / 13);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--laranja) 0 4px, transparent 4px 6px, var(--laranja) 6px 7px, transparent 7px 10px,
+    var(--laranja) 10px 12px, transparent 12px 14px, var(--laranja) 14px 20px, transparent 20px 23px
+  );
+}
+
+/* Entra da esquerda para a direita, na ordem em que o tempo passou */
+.js .trabalho__fita::before {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js .trabalho__fita.lida::before {
+  clip-path: inset(0);
+  transition: clip-path 1s var(--saida) 0.15s;
+}
+
+/* ---------- Caminho ---------- */
+/* A fita que liga as paradas */
+.caminho__lista {
+  display: grid;
+  gap: 2.5rem;
+  padding-left: 2rem;
+  border-left: 6px solid var(--laranja);
+}
+
+.caminho__lista p {
+  margin-top: 0.6rem;
+}

@@ -14,3 +14,5 @@
 @import url("componentes/botao.css") layer(componentes);
 @import url("componentes/etiqueta.css") layer(componentes);
 @import url("componentes/projetos.css") layer(componentes);
+@import url("componentes/colunas.css") layer(componentes);
+@import url("componentes/topo.css") layer(componentes);

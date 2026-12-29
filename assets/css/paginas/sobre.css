@@ -1,4 +1,4 @@
-/* Página sobre: crachá, caminho e ferramentas. */
+/* Página sobre: crachá e ferramentas. */
 .perfil {
   padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
@@ -72,30 +72,6 @@
   }
 }
 
-.caminho {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  align-items: start;
-}
-
-.caminho h2 {
-  position: sticky;
-  top: 3rem;
-}
-
-/* A fita que liga as paradas */
-.caminho__lista {
-  display: grid;
-  gap: 2.5rem;
-  padding-left: 2rem;
-  border-left: 6px solid var(--laranja);
-}
-
-.caminho__lista p {
-  margin-top: 0.6rem;
-}
-
 .uso {
   display: grid;
   gap: 1.75rem;
@@ -114,16 +90,11 @@
 }
 
 @media (max-width: 56rem) {
-  .perfil__grade,
-  .caminho {
+  .perfil__grade {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .cracha {
     max-width: 18rem;
-  }
-
-  .caminho h2 {
-    position: static;
   }
 }

@@ -1,4 +1,4 @@
-/* Página de projetos. O rolo de etiquetas está em componentes/. */
+/* A abertura e a chamada final das páginas de projetos e de experiência. */
 .topo {
   padding-top: clamp(1.5rem, 4vw, 3rem);
 }
@@ -25,7 +25,7 @@
   width: 100%;
 }
 
-.chamada .botao {
+.chamada > :is(.botao, .acoes) {
   width: fit-content;
   margin-inline: max(0px, (100% - var(--largura)) / 2) auto;
 }
