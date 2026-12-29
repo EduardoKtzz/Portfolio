@@ -10,7 +10,7 @@ import { modulos } from '../logica/codigo-de-barras.js';
  * mouse elas voltam a ser barra. O código é um Code 128 real do próprio nome.
  */
 const FATIA = 2;
-const RAIO = 130;
+const RAIO = 90;
 const LETRA = '"Sofia Sans Extra Condensed"';
 const DURACAO_LEITURA = 1.5;
 
@@ -117,8 +117,8 @@ export async function iniciarNomeEmBarras(canvas) {
 
   function medir() {
     tela = ajustarCanvas(canvas);
-    const textos = tela.largura < 720 ? nome.split(' ') : [nome];
-    const vao = textos.length > 1 ? 14 : 0;
+    const textos = nome.split(' ');
+    const vao = Math.max(8, tela.altura * 0.045);
     alturaLinha = (tela.altura - vao * (textos.length - 1)) / textos.length;
     const cor = getComputedStyle(canvas).color;
     linhas = textos.map((texto, i) => ({

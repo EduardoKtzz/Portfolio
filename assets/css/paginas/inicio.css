@@ -1,19 +1,46 @@
 /* Página inicial: abertura, GES, projetos e contato. */
 
 /* ---------- Abertura ---------- */
+/* À esquerda o nome e o texto; à direita a foto, na altura toda */
 .abertura {
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: clamp(1.75rem, 4vh, 3rem);
+  grid-template:
+    "nome foto" auto
+    "texto foto" 1fr
+    / minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vh, 2.75rem) clamp(2rem, 5vw, 5rem);
   margin-top: -1px; /* cobre a emenda com o cabeçalho */
-  min-height: calc(100svh - 5.5rem);
-  padding: 0.75rem var(--margem) clamp(2rem, 5vh, 3.5rem);
+  min-height: min(calc(100svh - 5.5rem), 56rem);
+  padding-block: 0.75rem clamp(2rem, 5vh, 3.5rem);
+  padding-inline: max(var(--margem), (100% - var(--largura)) / 2);
   background: var(--laranja);
 }
 
 .abertura__nome {
+  grid-area: nome;
   position: relative;
-  min-height: 15rem;
+  height: clamp(13rem, 38svh, 21rem);
+}
+
+.abertura__foto {
+  grid-area: foto;
+  position: relative;
+  min-height: 30rem;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Fora do fluxo, para a foto seguir a altura da abertura e não o contrário */
+.abertura__foto > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.abertura__foto img {
+  object-fit: cover;
+  object-position: 50% 15%;
 }
 
 /* Sem o canvas, o nome aparece como título comum */
@@ -40,10 +67,10 @@
 }
 
 .abertura__texto {
+  grid-area: texto;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 1.5rem clamp(2rem, 6vw, 6rem);
-  align-items: start;
+  gap: 1.75rem;
+  align-content: space-between;
 }
 
 .abertura__texto .destaque {
@@ -214,14 +241,20 @@
 /* ---------- Telas menores ---------- */
 @media (max-width: 56rem) {
   .abertura {
+    grid-template: "nome" "foto" "texto" / minmax(0, 1fr);
+    gap: 1.5rem;
     min-height: 0;
   }
 
   .abertura__nome {
-    height: clamp(17rem, 46svh, 26rem);
+    height: clamp(9.5rem, 24svh, 15rem);
   }
 
-  .abertura__texto,
+  .abertura__foto {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
   .ges,
   .contato {
     grid-template-columns: minmax(0, 1fr);
