@@ -92,7 +92,10 @@ else comparar();
 async function abrir({ id }) {
   document.documentElement.classList.add(`v-${id}`);
   const pagina = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
-  busca('#conteudo').append(document.importNode(busca('.abertura', pagina), true));
+  // A seção seguinte vem junto, para dar para rolar a página
+  for (const parte of ['.abertura', '.faixa']) {
+    busca('#conteudo').append(document.importNode(busca(parte, pagina), true));
+  }
   const cabecalho = criar('site-cabecalho');
   cabecalho.setAttribute('pagina', 'inicio');
   document.body.prepend(cabecalho);
