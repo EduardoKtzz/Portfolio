@@ -5,11 +5,22 @@ import { iniciarLetreiro } from '/assets/js/funcionalidades/letreiro.js';
 import { iniciarNomeEmBarras } from './nome.js';
 import { iniciarFotoEmQr } from './foto.js';
 import { iniciarBorda } from './borda.js';
-import { acalmarLetreiro, criarLuz, frear } from './movimento.js';
+import { acalmarLetreiro, criarLuz, empurrarLetreiro, frear } from './movimento.js';
 
 const DEMONSTRACAO = 'ges/';
 const VERSOES = [
   { id: 'hoje', nome: 'Como está hoje', mudou: ['A abertura atual, para comparar.'] },
+  {
+    id: 'sua',
+    nome: 'A sua versão',
+    mudou: [
+      'Uma luz só cruza a tela e revela o nome e a foto juntos.',
+      'Os nomes das tecnologias passam sozinhos, e a rolagem da página empurra eles.',
+      'O texto do recrutador, sem citar a empresa.',
+      'O nome falha sozinho, com menos força: só um pedaço vira código, por menos tempo.',
+      'O resto fica como hoje: onda, botões e rastro do mouse. Sem currículo no Início.',
+    ],
+  },
   {
     id: 'arte',
     nome: '1. Diretor de arte',
@@ -64,6 +75,7 @@ const VERSOES = [
 ];
 
 const TEXTOS = {
+  sua: { linhas: ['Sou o principal autor de um sistema', 'que leva cada pedido da importação ao caminhão.'] },
   arte: { linhas: ['Cuido dos processos com IA, de uma ponta à outra,', 'do fornecedor à empresa, da empresa ao cliente.'] },
   redator: {
     linhas: ['Transformo papel e planilha em sistema,', 'com IA do código à revisão.'],
@@ -110,7 +122,7 @@ async function abrir({ id }) {
   const nome = busca('[data-nome]');
   const letreiro = busca('.letreiro:not(.letreiro--parado)');
   const emBarras = id === 'arte' || id === 'tudo';
-  const luzUnica = id === 'animacao' || id === 'tudo';
+  const luzUnica = id === 'sua' || id === 'animacao' || id === 'tudo';
 
   const borda = emBarras ? iniciarBorda(foto) : null;
   if (borda) nome.addEventListener('falha', ({ detail }) => borda.falhar(detail));
@@ -122,11 +134,16 @@ async function abrir({ id }) {
     // A fonte primeiro, para a luz não passar antes do nome existir
     await document.fonts.load('900 200px "Sofia Sans Extra Condensed"', 'EDUARDO').catch(() => {});
     const ondas = foto.getAnimations({ subtree: true }).filter((a) => a.animationName?.startsWith('ondular'));
-    ondas.forEach((a) => a.pause());
-    const luz = criarLuz(abertura, () => (borda ? borda.tremer() : frear(ondas, 1, 14)));
+    const sua = id === 'sua';
+    if (!sua) ondas.forEach((a) => a.pause());
+    const luz = criarLuz(abertura, () => {
+      if (borda) borda.tremer();
+      else if (!sua) frear(ondas, 1, 14);
+    });
     iniciarFotoEmQr(foto, nome, luz(foto));
-    iniciarNomeEmBarras(nome, { luz: luz(nome), falha: 'mouse' });
-    if (letreiro) acalmarLetreiro(letreiro);
+    iniciarNomeEmBarras(nome, { luz: luz(nome), ...(sua ? { leve: true, entre: [7, 12] } : { falha: 'mouse' }) });
+    if (sua) empurrarLetreiro(letreiro);
+    else if (letreiro) acalmarLetreiro(letreiro);
   } else {
     iniciarFotoEmQr(foto, nome);
     iniciarNomeEmBarras(nome, id === 'arte' ? { entre: [8, 10] } : {});
@@ -188,7 +205,7 @@ function montarBarra(id) {
 
 function comparar() {
   document.documentElement.classList.add('comparar');
-  const titulo = criar('h1', '', 'A nota 10 de cada um');
+  const titulo = criar('h1', '', 'Prévias da abertura');
   const nota = criar('p', '', 'Clique numa versão para abrir no tamanho real. Lá, as setas do teclado trocam de uma para outra.');
   const grade = criar('div', 'grade');
   for (const { id, nome, mudou } of VERSOES) {

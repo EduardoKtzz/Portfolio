@@ -47,6 +47,16 @@ const FALHA = [
   { dura: 0.06, codigo: 0, tortas: 1 },
 ];
 
+// A falha menor: só um pedaço do nome vira código, e tudo dura 0,3 segundo.
+// "seguidas" é quantas faixas vizinhas viram código.
+const FALHA_LEVE = [
+  { dura: 0.04, seguidas: 0, tortas: 1, desvio: 0.01 },
+  { dura: 0.05, seguidas: 2, tortas: 1, desvio: 0.01 },
+  { dura: 0.12, seguidas: 4, tortas: 1, desvio: 0.01 },
+  { dura: 0.05, seguidas: 2, tortas: 1, desvio: 0.01 },
+  { dura: 0.04, seguidas: 0, tortas: 1, desvio: 0.01 },
+];
+
 const mistura = (a, b, t) => a + (b - a) * t;
 const suave = (t) => t * t * (3 - 2 * t);
 const sorteio = (de, ate) => mistura(de, ate, Math.random());
@@ -143,10 +153,15 @@ function montarLinha(texto, letras, { codigo, modulo, inicio }, largura, altura,
 }
 
 /** Sorteia o que cada faixa mostra num momento da falha. */
-function sortearFaixas({ codigo, tortas }) {
-  const faixas = Array.from({ length: FAIXAS }, () => ({ codigo: Math.random() < codigo, desvio: 0 }));
+function sortearFaixas({ codigo = 0, seguidas = 0, tortas, desvio = DESVIO }, meio) {
+  const faixas = Array.from({ length: FAIXAS }, () => ({
+    codigo: Math.random() < codigo,
+    desvio: 0,
+  }));
+  const primeira = meio - Math.floor(seguidas / 2);
+  for (let i = primeira; i < primeira + seguidas; i++) faixas[i].codigo = true;
   for (let i = 0; i < tortas; i++) {
-    faixas[Math.floor(Math.random() * FAIXAS)].desvio = sorteio(-DESVIO, DESVIO);
+    faixas[Math.floor(Math.random() * FAIXAS)].desvio = sorteio(-desvio, desvio);
   }
   return faixas;
 }
@@ -172,6 +187,7 @@ function desenharFatia(ctx, { x, barra, trechos, agora }, topo, altura) {
 
 /** opcoes: luz() → x da luz dentro do canvas; falha: "sozinha" ou "mouse"; entre: [de, até] */
 export async function iniciarNomeEmBarras(canvas, opcoes = {}) {
+  const momentos = opcoes.leve ? FALHA_LEVE : FALHA;
   if (!canvas) return;
   const nome = canvas.dataset.nome;
   await document.fonts.load(`900 200px ${LETRA}`, nome).catch(() => {});
@@ -278,8 +294,9 @@ export async function iniciarNomeEmBarras(canvas, opcoes = {}) {
     falha.resta -= segundos;
     if (falha.resta <= 0) {
       const momento = falha.momento + 1;
-      falha = FALHA[momento]
-        ? { momento, resta: FALHA[momento].dura, faixas: sortearFaixas(FALHA[momento]) }
+      const { meio } = falha;
+      falha = momentos[momento]
+        ? { momento, meio, resta: momentos[momento].dura, faixas: sortearFaixas(momentos[momento], meio) }
         : null;
       canvas.dispatchEvent(new CustomEvent('falha', { detail: falha ? momento : -1 }));
     }
@@ -311,7 +328,8 @@ export async function iniciarNomeEmBarras(canvas, opcoes = {}) {
   }
 
   function comecarFalha() {
-    falha = { momento: 0, resta: FALHA[0].dura, faixas: sortearFaixas(FALHA[0]) };
+    const meio = 2 + Math.floor(Math.random() * (FAIXAS - 4)); // onde o código aparece
+    falha = { momento: 0, meio, resta: momentos[0].dura, faixas: sortearFaixas(momentos[0], meio) };
     canvas.dispatchEvent(new CustomEvent('falha', { detail: 0 }));
     laco.acordar();
   }

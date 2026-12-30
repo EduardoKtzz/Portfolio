@@ -36,6 +36,20 @@ export function frear(animacoes, segundos, velocidade) {
   })();
 }
 
+/** O letreiro continua andando sozinho, e a rolagem da página empurra os nomes. */
+export function empurrarLetreiro(letreiro) {
+  if (menosMovimento()) return;
+  const animacoes = letreiro.getAnimations({ subtree: true });
+  const largura = letreiro.firstElementChild.offsetWidth;
+  animacoes.forEach((a) => (a.currentTime = 45000 * 100)); // folga para andar para trás
+  let rolagem = scrollY;
+  addEventListener('scroll', () => {
+    const tempo = (((scrollY - rolagem) * 0.6) / largura) * 45000;
+    animacoes.forEach((a) => (a.currentTime += tempo));
+    rolagem = scrollY;
+  }, { passive: true });
+}
+
 /** O letreiro desliza, freia em 2 s e depois só anda com a rolagem ou arrastado. */
 export function acalmarLetreiro(letreiro) {
   if (menosMovimento()) return;
