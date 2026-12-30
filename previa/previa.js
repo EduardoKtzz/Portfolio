@@ -16,7 +16,7 @@ const VERSOES = [
     mudou: [
       'Uma luz só cruza a tela e revela o nome e a foto juntos.',
       'Os nomes das tecnologias passam sozinhos, e a rolagem da página empurra eles.',
-      'O texto do recrutador, sem citar a empresa.',
+      'Texto novo, sobre os processos mais importantes das empresas.',
       'O nome falha sozinho, com menos força: só um pedaço vira código, por menos tempo.',
       'O resto fica como hoje: onda, botões e rastro do mouse. Sem currículo no Início.',
     ],
@@ -75,7 +75,7 @@ const VERSOES = [
 ];
 
 const TEXTOS = {
-  sua: { linhas: ['Sou o principal autor de um sistema', 'que leva cada pedido da importação ao caminhão.'] },
+  sua: { linhas: ['Desenvolvo sistemas responsáveis', 'pelos processos mais importantes das empresas.'] },
   arte: { linhas: ['Cuido dos processos com IA, de uma ponta à outra,', 'do fornecedor à empresa, da empresa ao cliente.'] },
   redator: {
     linhas: ['Transformo papel e planilha em sistema,', 'com IA do código à revisão.'],
