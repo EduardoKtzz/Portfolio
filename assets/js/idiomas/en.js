@@ -23,8 +23,8 @@ export default {
 
   // Página inicial
   'Eduardo Klitzke, desenvolvedor Full Stack': 'Eduardo Klitzke, Full Stack developer',
-  'Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
-    'Full Stack developer at GShield. I build GES, the system that locates, picks, prints and checks the warehouse orders.',
+  'Desenvolvo sistemas para os processos mais importantes das empresas.':
+    'I build systems for the processes that matter most to companies.',
   'Engenheiro de Software Full Stack': 'Full Stack Software Engineer',
   'Desenvolvo sistemas para os processos': 'I build systems for the processes',
   'mais importantes das empresas.': 'that matter most to companies.',

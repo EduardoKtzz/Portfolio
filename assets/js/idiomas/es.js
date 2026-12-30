@@ -23,8 +23,8 @@ export default {
 
   // Página inicial
   'Eduardo Klitzke, desenvolvedor Full Stack': 'Eduardo Klitzke, desarrollador Full Stack',
-  'Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
-    'Desarrollador Full Stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
+  'Desenvolvo sistemas para os processos mais importantes das empresas.':
+    'Desarrollo sistemas para los procesos más importantes de las empresas.',
   'Engenheiro de Software Full Stack': 'Ingeniero de Software Full Stack',
   'Desenvolvo sistemas para os processos': 'Desarrollo sistemas para los procesos',
   'mais importantes das empresas.': 'más importantes de las empresas.',
