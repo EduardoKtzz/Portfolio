@@ -75,7 +75,7 @@ const VERSOES = [
 ];
 
 const TEXTOS = {
-  sua: { linhas: ['Desenvolvo sistemas responsáveis', 'pelos processos mais importantes das empresas.'] },
+  sua: { linhas: ['Desenvolvo sistemas para os processos', 'mais importantes das empresas.'] },
   arte: { linhas: ['Cuido dos processos com IA, de uma ponta à outra,', 'do fornecedor à empresa, da empresa ao cliente.'] },
   redator: {
     linhas: ['Transformo papel e planilha em sistema,', 'com IA do código à revisão.'],
