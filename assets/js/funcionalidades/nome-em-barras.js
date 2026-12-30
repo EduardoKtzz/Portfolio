@@ -5,8 +5,8 @@ import { modulos } from '../logica/codigo-de-barras.js';
 /**
  * O nome que nasce de um código de barras.
  *
- * Começa como uma etiqueta branca com um Code 128 real do nome inteiro. O
- * leitor passa, a etiqueta some atrás da luz e as barras viram letras.
+ * Começa como uma etiqueta branca com um Code 128 real do nome inteiro. A luz
+ * da abertura passa, a etiqueta some atrás dela e as barras viram letras.
  *
  * A tela é cortada em fatias verticais. Cada fatia vai de 0 (barra do código)
  * a 1 (pedaço da letra). O código é um só e atravessa as duas linhas do nome,
@@ -15,36 +15,32 @@ import { modulos } from '../logica/codigo-de-barras.js';
  * Depois, o mouse abre uma janela preta por cima das letras: o pedaço do código
  * que está ali embaixo, em negativo, com a luz do leitor no ponto do mouse.
  *
- * De tempos em tempos o nome falha, como sinal ruim: por meio segundo umas
- * faixas saem do lugar e o código de barras aparece, na cor das letras.
- *
- * O canvas avisa com o evento "leitura-terminou", para a foto ao lado
- * continuar a mesma passada de luz.
+ * De tempos em tempos o nome falha, como sinal ruim: por um instante, um pedaço
+ * dele vira código de barras, na cor das letras.
  */
 const FATIA = 1;
 const LETRA = '"Sofia Sans Extra Condensed"';
 const FONTE = `900 200px ${LETRA}, "Arial Narrow", sans-serif`;
 const ENTRE_LETRAS = 0.012; // espaço mínimo entre letras, em parte da largura
 const ALARGAR = 1.09; // quanto a linha curta pode alargar as letras
-const DURACAO_LEITURA = 1.1;
 const MARGEM = 10; // módulos claros dos dois lados, como o leitor exige
 const RESPIRO = 0.1; // papel acima e abaixo das barras, em parte da altura
 const CANTO = 10;
 const JANELA = 0.3; // largura da janela do mouse, em parte do nome
 const VAO = 6; // entre a janela e as letras
 const BORDA = 8; // fundo livre dos lados do código, dentro da janela
-const ENTRE_FALHAS = [5, 9]; // segundos de nome parado, sorteados entre os dois
+const ENTRE_FALHAS = [7, 12]; // segundos de nome parado, sorteados entre os dois
 const FAIXAS = 14; // em quantas faixas deitadas o nome se parte na falha
-const DESVIO = 0.025; // quanto uma faixa pode sair do lugar, em parte da largura
+const DESVIO = 0.01; // quanto uma faixa pode sair do lugar, em parte da largura
 
-// Os momentos da falha: quanto dura, quanto do nome vira código e quantas
-// faixas saem do lugar. O código aparece uma vez só, para não piscar.
+// Os momentos da falha: quanto dura e quantas faixas vizinhas viram código. Em
+// cada um, uma faixa sai do lugar. O código aparece uma vez só, para não piscar.
 const FALHA = [
-  { dura: 0.06, codigo: 0, tortas: 2 },
-  { dura: 0.07, codigo: 0.4, tortas: 3 },
-  { dura: 0.2, codigo: 1, tortas: 2 },
-  { dura: 0.07, codigo: 0.4, tortas: 3 },
-  { dura: 0.06, codigo: 0, tortas: 1 },
+  { dura: 0.04, seguidas: 0 },
+  { dura: 0.05, seguidas: 2 },
+  { dura: 0.12, seguidas: 4 },
+  { dura: 0.05, seguidas: 2 },
+  { dura: 0.04, seguidas: 0 },
 ];
 
 const mistura = (a, b, t) => a + (b - a) * t;
@@ -142,12 +138,14 @@ function montarLinha(texto, letras, { codigo, modulo, inicio }, largura, altura,
   return { nitida, fatias };
 }
 
-/** Sorteia o que cada faixa mostra num momento da falha. */
-function sortearFaixas({ codigo, tortas }) {
-  const faixas = Array.from({ length: FAIXAS }, () => ({ codigo: Math.random() < codigo, desvio: 0 }));
-  for (let i = 0; i < tortas; i++) {
-    faixas[Math.floor(Math.random() * FAIXAS)].desvio = sorteio(-DESVIO, DESVIO);
-  }
+/** O que cada faixa mostra num momento da falha. O código cresce em volta do meio. */
+function montarFaixas({ seguidas }, meio) {
+  const primeira = meio - seguidas / 2;
+  const faixas = Array.from({ length: FAIXAS }, (_, i) => ({
+    codigo: i >= primeira && i < primeira + seguidas,
+    desvio: 0,
+  }));
+  faixas[Math.floor(Math.random() * FAIXAS)].desvio = sorteio(-DESVIO, DESVIO);
   return faixas;
 }
 
@@ -170,19 +168,25 @@ function desenharFatia(ctx, { x, barra, trechos, agora }, topo, altura) {
   });
 }
 
-export async function iniciarNomeEmBarras(canvas) {
+/** Espera a letra do nome. O canvas não troca de letra sozinho se ela chegar depois. */
+export const carregarLetra = (canvas) =>
+  document.fonts.load(`900 200px ${LETRA}`, canvas.dataset.nome).catch(() => {});
+
+/**
+ * Chame depois de `carregarLetra`. `luz()` diz onde a luz da abertura está, na
+ * horizontal, vista de dentro do canvas. Sem ela, o nome já começa pronto.
+ */
+export function iniciarNomeEmBarras(canvas, luz) {
   if (!canvas) return;
   const nome = canvas.dataset.nome;
-  await document.fonts.load(`900 200px ${LETRA}`, nome).catch(() => {});
 
   let tela;
   let linhas = [];
   let alturaLinha = 0;
-  let leitor = 0; // 0 a 1 durante a leitura
-  let lendo = false;
+  let lendo = Boolean(luz);
   let mouse = null; // posição na horizontal
   const janela = { x: 0, abertura: 0 };
-  let falha = null; // { momento, resta, faixas } enquanto o nome falha
+  let falha = null; // { momento, resta, meio, faixas } enquanto o nome falha
   let codigo;
   let fundoDaJanela; // muda com o tema, para não sumir no fundo da página
 
@@ -272,15 +276,17 @@ export async function iniciarNomeEmBarras(canvas) {
     return janela.abertura !== alvo || (alvo === 1 && janela.x !== mouse);
   }
 
+  /** Entra num momento da falha, ou termina se não houver mais nenhum. */
+  function falhar(momento, meio) {
+    falha = FALHA[momento]
+      ? { momento, meio, resta: FALHA[momento].dura, faixas: montarFaixas(FALHA[momento], meio) }
+      : null;
+  }
+
   /** Redesenha as faixas que falham, por cima do nome pronto. */
   function desenharFalha(segundos) {
     falha.resta -= segundos;
-    if (falha.resta <= 0) {
-      const momento = falha.momento + 1;
-      falha = FALHA[momento]
-        ? { momento, resta: FALHA[momento].dura, faixas: sortearFaixas(FALHA[momento]) }
-        : null;
-    }
+    if (falha.resta <= 0) falhar(falha.momento + 1, falha.meio);
     if (!falha) return;
 
     const { ctx, largura, altura } = tela;
@@ -312,37 +318,25 @@ export async function iniciarNomeEmBarras(canvas) {
   function marcarFalha() {
     setTimeout(() => {
       if (!lendo && mouse === null && !janela.abertura && !document.hidden && !menosMovimento()) {
-        falha = { momento: 0, resta: FALHA[0].dura, faixas: sortearFaixas(FALHA[0]) };
+        falhar(0, 2 + Math.floor(Math.random() * (FAIXAS - 4))); // o código cabe inteiro no nome
         laco.acordar();
       }
       marcarFalha();
     }, sorteio(...ENTRE_FALHAS) * 1000);
   }
 
-  function ler() {
-    lendo = true;
-    leitor = 0;
-    laco.acordar();
-  }
-
   function quadro(segundos) {
-    if (lendo) {
-      leitor = Math.min(1, leitor + segundos / DURACAO_LEITURA);
-      if (leitor === 1) {
-        lendo = false;
-        canvas.dispatchEvent(new Event('leitura-terminou'));
-      }
-    }
-
     const { ctx, largura, altura, densidade } = tela;
     const ritmo = 1 - Math.exp(-segundos * 11);
+    // A luz vem da direita: à esquerda dela ainda é etiqueta
+    const lido = lendo ? Math.min(largura, Math.max(0, luz())) : 0;
+    lendo = lido > 0;
     let mexendo = lendo;
     ctx.clearRect(0, 0, largura + 1, altura + 1);
-    const luz = lendo ? suave(leitor) * largura : largura;
     if (lendo) {
       ctx.save();
       ctx.beginPath();
-      ctx.rect(luz, 0, largura - luz, altura);
+      ctx.rect(0, 0, lido, altura);
       ctx.clip();
       desenharEtiqueta(0, largura);
       ctx.restore();
@@ -358,8 +352,7 @@ export async function iniciarNomeEmBarras(canvas) {
         prontas = -1;
       };
       for (const fatia of fatias) {
-        // À frente da luz quem aparece é a etiqueta
-        if (lendo && fatia.x > luz) break;
+        if (fatia.x < lido) continue;
         fatia.agora = mistura(fatia.agora, 1, ritmo);
         if (fatia.agora > 0.996) fatia.agora = 1;
         else mexendo = true;
@@ -371,32 +364,25 @@ export async function iniciarNomeEmBarras(canvas) {
           desenharFatia(ctx, fatia, topo, alturaLinha);
         }
       }
-      soltar(luz);
+      soltar(largura);
     }
 
-    if (lendo) desenharLuz(luz);
-    else if (desenharJanela(segundos)) mexendo = true;
+    if (!lendo && desenharJanela(segundos)) mexendo = true;
     if (falha) desenharFalha(segundos);
     return mexendo || falha !== null;
   }
 
-  medir();
-  // Se a fonte demorou, o nome já apareceu: entra pronto, sem sumir de novo
-  const atrasado = !document.documentElement.classList.contains('abrindo');
-  canvas.parentElement.classList.add('em-barras');
-  document.documentElement.classList.remove('abrindo'); // antes-de-pintar.js escondeu o nome e a foto
-  if (menosMovimento()) {
-    laco.acordar();
-  } else if (atrasado) {
-    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
-    laco.acordar();
-    marcarFalha();
-  } else {
-    // Um instante parado como código, para dar tempo de ver que é um.
-    desenharEtiqueta(0, tela.largura);
-    setTimeout(ler, 650);
-    marcarFalha();
+  /** As letras prontas, sem o caminho desde a barra. */
+  function completar() {
+    linhas.forEach(({ fatias }) => fatias.forEach((fatia) => (fatia.agora = 1)));
   }
+
+  medir();
+  canvas.parentElement.classList.add('em-barras');
+  if (!lendo) completar();
+  quadro(0); // já, para não ficar um instante sem nome
+  laco.acordar();
+  marcarFalha();
 
   if (!menosMovimento()) {
     canvas.addEventListener('pointermove', (evento) => {
@@ -414,7 +400,7 @@ export async function iniciarNomeEmBarras(canvas) {
   document.addEventListener('tema-mudou', () => {
     medir();
     // Sem transição: as letras já estavam prontas, só mudam de cor
-    if (!lendo) linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    if (!lendo) completar();
     laco.acordar();
   });
 
@@ -427,7 +413,7 @@ export async function iniciarNomeEmBarras(canvas) {
     lendo = false;
     falha = null;
     medir();
-    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    completar();
     quadro(0); // já, para o nome não piscar enquanto a janela muda de tamanho
     laco.acordar();
   }).observe(canvas);

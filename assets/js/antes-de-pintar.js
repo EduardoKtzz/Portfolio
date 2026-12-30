@@ -14,7 +14,7 @@
     // Sem acesso ao armazenamento, vale o que está no endereço
   }
   // Na abertura, o nome e a foto esperam o código que os cobre (inicio.css).
-  // Quem tira a espera é nome-em-barras.js; o limite vale se ele não carregar.
+  // Quem tira a espera é luz-da-abertura.js; o limite vale se ele não carregar.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     html.classList.add('abrindo');
     setTimeout(function () {

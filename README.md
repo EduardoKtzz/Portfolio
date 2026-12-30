@@ -13,22 +13,22 @@
   <a href="https://eduardoktzz.github.io/Portfolio/"><strong>Abrir o site</strong></a>
 </p>
 
-![Página inicial: à esquerda a foto com a borda ondulada; à direita, no laranja, o nome Eduardo Klitzke e o que ele usa](docs/imagens/inicio.jpg)
+![Página inicial: à esquerda a foto com a borda ondulada; à direita, no laranja, o nome Eduardo Klitzke, a frase e os botões](docs/imagens/inicio.jpg)
 
 ## A ideia
 
 Trabalho com etiquetas, leitores e prateleiras, então o site é feito disso. O nome da abertura é um
-código de barras Code 128 de verdade, numa etiqueta, e a foto começa como um QR Code que abre o próprio site. Um
-leitor passa e revela os dois. Os projetos saem de uma impressora térmica. O formulário de contato preenche uma etiqueta de envio.
+código de barras Code 128 de verdade, numa etiqueta, e a foto começa como um QR Code que abre o próprio site. Uma
+luz só atravessa a tela e revela os dois. Os projetos saem de uma impressora térmica. O formulário de contato preenche uma etiqueta de envio.
 
 ## O que dá para fazer nele
 
 | Onde | O que acontece |
 | --- | --- |
 | Início | O mouse abre no nome uma janela com o código de barras que está por baixo. |
-| Início | De tempos em tempos o nome falha por meio segundo e deixa ver o código de barras. |
+| Início | De tempos em tempos um pedaço do nome falha e deixa ver o código de barras. |
 | Início | A foto aparece por baixo de um QR Code. |
-| Início | As tecnologias passam num letreiro, que para com o mouse em cima. |
+| Início | As tecnologias passam num letreiro. A rolagem da página empurra os nomes, e o mouse em cima para. |
 | Início | O mouse esquenta a página, e ela marca como papel de impressora térmica. |
 | Início | Cada clique na abertura solta quadradinhos em volta do mouse. |
 | Todas | O botão do sol troca entre o tema claro e o escuro. |

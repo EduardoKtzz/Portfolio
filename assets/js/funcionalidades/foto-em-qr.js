@@ -1,27 +1,24 @@
 import { ajustarCanvas, criarLaco } from '../nucleo/canvas.js';
-import { criar, menosMovimento } from '../nucleo/pagina.js';
+import { criar } from '../nucleo/pagina.js';
 import { TAMANHO, qrCode } from '../logica/qr-code.js';
 
 /**
  * A foto da abertura começa como um QR Code que abre este site.
  *
- * Um canvas por cima da <img> desenha o código. Quando o leitor do nome
- * termina, a luz desce pela foto e cada quadradinho encolhe até sumir. O
- * código aparece uma vez só.
- * A foto é uma imagem comum: sem JavaScript, ou com menos movimento, ela só
- * aparece.
+ * Um canvas por cima da <img> desenha o código. Quando a luz da abertura passa
+ * por um quadradinho, ele encolhe até sumir. O código aparece uma vez só.
+ * A foto é uma imagem comum: sem JavaScript, ou sem a luz, ela só aparece.
  */
 const ENDERECO = 'https://eduardoktzz.github.io/Portfolio/';
 const MARGEM = 4; // módulos claros em volta, que o leitor exige
-const DESCIDA = 1.1; // segundos da luz, de cima até embaixo
 const SUMICO = 0.4; // segundos de cada quadradinho encolhendo
-const ATRASO = 0.35; // variação entre vizinhos, para não sair em fileira
-const ESPERA_MAXIMA = 3500; // se o nome não avisar, a foto aparece sozinha
+const ATRASO = 0.2; // variação entre vizinhos, para não sair em fileira
 
 const suave = (t) => t * t * (3 - 2 * t);
 
-export function iniciarFotoEmQr(moldura, nome) {
-  if (!moldura || menosMovimento()) return;
+/** `luz()` diz onde a luz está, na horizontal, vista de dentro da foto. */
+export function iniciarFotoEmQr(moldura, luz) {
+  if (!moldura || !luz) return;
   const canvas = criar('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   moldura.append(canvas);
@@ -29,13 +26,11 @@ export function iniciarFotoEmQr(moldura, nome) {
   const estilo = getComputedStyle(document.documentElement);
   const escuro = estilo.getPropertyValue('--tinta');
   const claro = estilo.getPropertyValue('--termico');
-  const luzDoLeitor = estilo.getPropertyValue('--laser');
   const codigo = qrCode(ENDERECO);
   let quadradinhos = [];
   let lado = 0; // de cada quadradinho, em pixels do canvas
-  let estado = 'coberta'; // coberta, lendo ou aberta
+  let aberta = false;
   let tempo = 0;
-  let prazo = 0;
   let densidade = 1;
 
   const laco = criarLaco(canvas, quadro);
@@ -65,12 +60,11 @@ export function iniciarFotoEmQr(moldura, nome) {
     quadradinhos = [];
     for (let l = -Math.ceil(y0 / lado); y0 + l * lado < height; l++) {
       for (let c = -Math.ceil(x0 / lado); x0 + c * lado < width; c++) {
-        const y = y0 + l * lado;
         quadradinhos.push({
           x: x0 + c * lado,
-          y,
+          y: y0 + l * lado,
           escuro: codigo[l]?.[c] === true,
-          quando: (Math.max(0, y) / height) * DESCIDA + Math.random() * ATRASO,
+          quando: Infinity, // a luz marca a hora quando passa
         });
       }
     }
@@ -79,8 +73,13 @@ export function iniciarFotoEmQr(moldura, nome) {
   function quadro(segundos) {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (estado === 'aberta') return false;
-    if (estado === 'lendo') tempo += segundos;
+    if (aberta) return false;
+    tempo += segundos;
+
+    const x = luz() * densidade;
+    for (const q of quadradinhos) {
+      if (q.quando === Infinity && q.x >= x) q.quando = tempo + Math.random() * ATRASO;
+    }
 
     // Os claros primeiro, para nunca cobrirem um escuro vizinho
     for (const cor of [false, true]) {
@@ -95,25 +94,9 @@ export function iniciarFotoEmQr(moldura, nome) {
       }
     }
 
-    if (tempo > 0 && tempo < DESCIDA) {
-      ctx.save();
-      ctx.shadowColor = ctx.fillStyle = luzDoLeitor;
-      ctx.shadowBlur = 24;
-      ctx.fillRect(0, (tempo / DESCIDA) * canvas.height - 2, canvas.width, 4);
-      ctx.restore();
-    }
-    if (tempo >= DESCIDA + ATRASO + SUMICO) estado = 'aberta';
-    return tempo > 0;
+    aberta = quadradinhos.every(({ quando }) => tempo >= quando + SUMICO);
+    return !aberta;
   }
-
-  function revelar() {
-    if (estado !== 'coberta') return;
-    clearTimeout(prazo);
-    estado = 'lendo';
-    laco.acordar();
-  }
-
-  nome?.addEventListener('leitura-terminou', revelar);
 
   new ResizeObserver(() => {
     medir();
@@ -123,6 +106,5 @@ export function iniciarFotoEmQr(moldura, nome) {
 
   medir();
   quadro(0); // já, para a foto não aparecer antes do código
-  prazo = setTimeout(revelar, ESPERA_MAXIMA);
   laco.acordar();
 }

@@ -26,8 +26,8 @@ export default {
   'Desenvolvedor Full Stack na GShield. Faço o GES, o sistema que endereça, separa, imprime e confere os pedidos do galpão.':
     'Desarrollador Full Stack en GShield. Hago GES, el sistema que ubica, separa, imprime y verifica los pedidos del almacén.',
   'Engenheiro de Software Full Stack': 'Ingeniero de Software Full Stack',
-  'Responsável pelos processos de uma ponta à outra,': 'Responsable de los procesos de una punta a la otra,',
-  'do fornecedor à empresa, da empresa ao cliente.': 'del proveedor a la empresa, de la empresa al cliente.',
+  'Desenvolvo sistemas para os processos': 'Desarrollo sistemas para los procesos',
+  'mais importantes das empresas.': 'más importantes de las empresas.',
   'Testes automáticos com IA': 'Pruebas automáticas con IA',
   'Agentes de IA': 'Agentes de IA',
   'Revisão de código com IA': 'Revisión de código con IA',

@@ -108,6 +108,17 @@ site-cabecalho {
   background: var(--termico); /* o papel do QR */
 }
 
+/* A luz que passa uma vez, lendo o nome e a foto */
+.abertura__luz {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 -1.5px;
+  width: 3px;
+  background: var(--laser);
+  box-shadow: 0 0 20px 2px var(--laser);
+  pointer-events: none;
+}
+
 /* Centralizado e mais estreito que o nome, para o conjunto não virar um bloco */
 .abertura__texto {
   display: grid;

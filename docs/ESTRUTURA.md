@@ -17,13 +17,14 @@ Cada funcionalidade recebe o elemento onde trabalha. Se ele não existe na pági
 
 | Arquivo | O que faz |
 | --- | --- |
+| `luz-da-abertura.js` | A entrada da abertura: a luz que revela o nome e a foto |
 | `nome-em-barras.js` | O nome da abertura, entre código de barras e letra |
 | `tema.js` | O botão de tema claro e escuro |
 | `idioma.js` | O botão de idioma e a lista que ele abre |
 | `menu-suspenso.js` | Abre e fecha o menu do celular e a lista de idiomas |
 | `secao-atual.js` | O item do menu que acende conforme a página inicial rola |
 | `foto-em-qr.js` | A foto da abertura, que começa como QR Code do site |
-| `letreiro.js` | O letreiro de tecnologias da abertura |
+| `letreiro.js` | O letreiro de tecnologias da abertura, que a rolagem empurra |
 | `onda-de-quadradinhos.js` | Os quadradinhos que saem de cada clique na abertura |
 | `rastro-termico.js` | As marcas de impressora térmica que aparecem por onde o mouse passa na abertura |
 | `olhar-do-gorila.js` | Os olhos do gorila do GES |
