@@ -1,4 +1,4 @@
-import { busca, buscaTodos, criar } from '/assets/js/nucleo/pagina.js';
+import { busca, buscaTodos, criar, menosMovimento } from '/assets/js/nucleo/pagina.js';
 import { iniciarOndaDeQuadradinhos } from '/assets/js/funcionalidades/onda-de-quadradinhos.js';
 import { iniciarRastroTermico } from '/assets/js/funcionalidades/rastro-termico.js';
 import { iniciarLetreiro } from '/assets/js/funcionalidades/letreiro.js';
@@ -130,12 +130,21 @@ async function abrir({ id }) {
   iniciarOndaDeQuadradinhos(abertura);
   if (!emBarras && id !== 'recrutador') iniciarRastroTermico(abertura, foto, nome);
 
+  // Com menos movimento, ou se a fonte demorou e tudo já apareceu, não há entrada
+  const semEntrada = () => menosMovimento() || !document.documentElement.classList.contains('abrindo');
+
   if (luzUnica) {
     // A fonte primeiro, para a luz não passar antes do nome existir
     await document.fonts.load('900 200px "Sofia Sans Extra Condensed"', 'EDUARDO').catch(() => {});
     const ondas = foto.getAnimations({ subtree: true }).filter((a) => a.animationName?.startsWith('ondular'));
     const sua = id === 'sua';
     if (!sua) ondas.forEach((a) => a.pause());
+    if (semEntrada()) {
+      iniciarNomeEmBarras(nome, sua ? { leve: true, entre: [7, 12] } : { falha: 'mouse' });
+      if (sua) empurrarLetreiro(letreiro);
+      if (!pedido.has('mini')) montarBarra(id);
+      return;
+    }
     const luz = criarLuz(abertura, () => {
       if (borda) borda.tremer();
       else if (!sua) frear(ondas, 1, 14);

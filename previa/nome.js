@@ -412,10 +412,16 @@ export async function iniciarNomeEmBarras(canvas, opcoes = {}) {
   }
 
   medir();
+  // Se a fonte demorou, o nome já apareceu: entra pronto, sem sumir de novo
+  const atrasado = !document.documentElement.classList.contains('abrindo');
   canvas.parentElement.classList.add('em-barras');
   document.documentElement.classList.remove('abrindo'); // antes-de-pintar.js escondeu o nome e a foto
   if (menosMovimento()) {
     laco.acordar();
+  } else if (atrasado) {
+    linhas.forEach(({ fatias }) => fatias.forEach((f) => (f.agora = 1)));
+    laco.acordar();
+    if (opcoes.falha !== 'mouse') marcarFalha();
   } else {
     // Um instante parado como código, para dar tempo de ver que é um.
     desenharEtiqueta(0, tela.largura);
