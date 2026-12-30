@@ -13,6 +13,14 @@
   } catch (erro) {
     // Sem acesso ao armazenamento, vale o que está no endereço
   }
+  // Na abertura, o nome e a foto esperam o código que os cobre (inicio.css).
+  // Quem tira a espera é nome-em-barras.js; o limite vale se ele não carregar.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    html.classList.add('abrindo');
+    setTimeout(function () {
+      html.classList.remove('abrindo');
+    }, 3000);
+  }
   if (idioma !== 'en' && idioma !== 'es') return;
   html.dataset.idioma = idioma;
   // Esconde o português até a tradução chegar, com um limite de espera

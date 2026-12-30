@@ -128,6 +128,7 @@ export function iniciarFotoEmQr(moldura, nome, luz) {
   }).observe(moldura);
 
   medir();
+  quadro(0); // já, para a foto não aparecer antes do código
   prazo = setTimeout(revelar, ESPERA_MAXIMA);
   laco.acordar();
 }

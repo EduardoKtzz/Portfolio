@@ -98,6 +98,16 @@ site-cabecalho {
   visibility: hidden;
 }
 
+/* Até o código estar pronto, nada do que ele vai cobrir aparece */
+.abrindo .abertura__nome h1,
+.abrindo .abertura__foto img {
+  opacity: 0;
+}
+
+.abrindo .abertura__foto {
+  background: var(--termico); /* o papel do QR */
+}
+
 /* Centralizado e mais estreito que o nome, para o conjunto não virar um bloco */
 .abertura__texto {
   display: grid;

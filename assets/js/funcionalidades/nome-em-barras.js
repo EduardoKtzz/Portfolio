@@ -382,6 +382,7 @@ export async function iniciarNomeEmBarras(canvas) {
 
   medir();
   canvas.parentElement.classList.add('em-barras');
+  document.documentElement.classList.remove('abrindo'); // antes-de-pintar.js escondeu o nome e a foto
   if (menosMovimento()) {
     laco.acordar();
   } else {
